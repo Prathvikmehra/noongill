@@ -11,3 +11,4 @@
 9. Do not override the tab bar's height or padding; use React Navigation's defaults and set only colours. (A previous build clipped the tab labels on 3-button Android navigation.)
 10. Never use new Date(someString). Dates are stored as 'YYYY-MM-DD' text and handled by one small helper.
 11. Report only real command output. Anything you did not run is "not tested". Never claim a push unless `git ls-remote origin` shows the hash. Never delete or weaken a test to make a change pass.
+12. FRESH-CLONE CHECK. Before reporting any task as done, clone the repo into a temporary folder OUTSIDE the project, run npm ci in frontend/ and backend/, run the checks there, then delete the temporary folder. Passing checks on your working copy proves nothing.
