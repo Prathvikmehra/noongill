@@ -9,6 +9,7 @@
 - `frontend/scripts/sync-content.js`: Build script copying backend JSON into frontend bundle.
 - `frontend/scripts/check-content.js`: Verification script ensuring bundled content matches backend.
 - `frontend/data/content/*.json`: Bundled offline copies of verified contacts, ladders, places, keywords.
+- `frontend/data/strings/`: Sub-dictionaries (`common.js`, `fix.js`, `find.js`, `settings.js`) merged by `strings.js`.
 - `frontend/utils/content.js`: 3-tier content loader (network -> AsyncStorage -> bundled JSON).
 - `frontend/utils/useContent.js`: React hook returning live content, updatedOn, source, and loading state.
 - `frontend/app.json`: Native Expo configuration, splash colors, and permission restrictions.
@@ -29,8 +30,8 @@
 
 ## 2. Where the Content Comes From (3-Tier Fallback)
 Public guides and helplines flow through three defensive levels in `frontend/utils/content.js`:
-1. **The Internet (Network)**: The app attempts to fetch the latest JSON from `GET /api/content/:name` with a 3-second timeout. If successful, it caches the fresh data to phone storage (`AsyncStorage`) and returns it.
-2. **Saved Copy on Phone (Cache)**: If network fetch fails, times out, or the phone is offline, the app loads previously cached data from `AsyncStorage`.
+1. **The Internet (Network)**: If `process.env.EXPO_PUBLIC_API_URL` is set, the app attempts to fetch the latest JSON from `GET /api/content/:name` with a 3-second timeout. If successful, it caches fresh data to phone storage (`AsyncStorage`) and returns it. If the URL is empty or unconfigured, this network step is skipped completely.
+2. **Saved Copy on Phone (Cache)**: If network fetch fails, times out, or is skipped, the app loads previously cached data from `AsyncStorage`.
 3. **Built into App (Bundled JSON)**: On a brand new phone with no internet connection, the app loads the bundled copy from `frontend/data/content/:name.json`. The app is never blank.
 
 ## 3. How Data is Saved Locally (`frontend/utils/storage.js`)
@@ -45,7 +46,7 @@ Public guides and helplines flow through three defensive levels in `frontend/uti
 - Safe JSON content is read from disk and served with CORS headers. Zero user data is received.
 
 ## 5. How to Add a New Screen in 5 Steps
-1. Add user-facing strings to `frontend/data/strings.js` under a descriptive screen key.
+1. Add user-facing strings to the appropriate `frontend/data/strings/*.js` module.
 2. Create the file in `frontend/app/(tabs)/[tab]/[screen].jsx` with the mandatory 3-line comment.
 3. Import `Screen`, `Card`, `AppText`, `Button`, and string helper `t`.
 4. Register the route title in `_layout.jsx` of that tab's folder.
@@ -56,4 +57,5 @@ Public guides and helplines flow through three defensive levels in `frontend/uti
 - **AsyncStorage**: Persistent, unencrypted key-value storage running offline on the device.
 - **Bundled Content**: Static JSON files packaged directly into the mobile app binary for offline readiness.
 - **Hook**: Special function (like `useContent` or `useState`) that provides reactive state.
+- **Named Export**: Functions exported with their specific name (`export function x`) and imported with `{ x }`.
 - **Three-tier Fallback**: Architecture checking network first, cache second, and bundle third.

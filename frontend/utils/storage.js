@@ -12,7 +12,7 @@ export async function saveData(key, value) {
     const jsonValue = JSON.stringify(value);
     await AsyncStorage.setItem(key, jsonValue);
     return true;
-  } catch (error) {
+  } catch {
     // If the storage operation fails, we log silently and return false
     return false;
   }
@@ -25,7 +25,7 @@ export async function loadData(key, fallback = null) {
       return JSON.parse(jsonValue);
     }
     return fallback;
-  } catch (error) {
+  } catch {
     // If retrieval fails or parsing errors occur, return the safe fallback
     return fallback;
   }

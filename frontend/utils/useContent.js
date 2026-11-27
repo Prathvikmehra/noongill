@@ -3,6 +3,7 @@
 // It is used by screens to display up-to-date public guidance and update status.
 
 import { useState, useEffect } from 'react';
+// Named import: uses curly braces { loadContent } to import an exact function by name rather than a default export.
 import { loadContent } from './content';
 
 export default function useContent(name) {

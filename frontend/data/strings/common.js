@@ -1,0 +1,15 @@
+// This file stores shared string definitions used across multiple screens in Dastak.
+// It exports a plain JavaScript object grouped by category.
+// It is imported and merged by data/strings.js.
+
+const common = {
+  appName: 'Dastak',
+  settings: 'Settings',
+  back: 'Back',
+  tabs: {
+    fix: 'Fix',
+    find: 'Find',
+  },
+};
+
+export default common;

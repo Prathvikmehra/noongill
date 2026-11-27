@@ -15,35 +15,39 @@ const BUNDLED = {
   keywords: bundledKeywords,
 };
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+// Empty string by default: if no URL is configured, we skip network fetch and rely on offline copies.
+const API_URL = process.env.EXPO_PUBLIC_API_URL || '';
 
-export default async function loadContent(name) {
+// Named export: imported with matching name inside curly braces like { loadContent }, avoiding default export confusion.
+export async function loadContent(name) {
   const fallback = BUNDLED[name] || { items: [], updatedOn: null };
   const storageKey = `content_${name}`;
 
-  // Level 1: Try fetching fresh data from the public backend server
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3000);
+  // Level 1: Try fetching fresh data from the public backend server only if API_URL is provided
+  if (API_URL) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
 
-  try {
-    const response = await fetch(`${API_URL}/api/content/${name}`, {
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
+    try {
+      const response = await fetch(`${API_URL}/api/content/${name}`, {
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
 
-    if (response.ok) {
-      const data = await response.json();
-      // Persist the newly fetched data on device so it is available offline later
-      await saveData(storageKey, data);
-      return {
-        items: data.items,
-        updatedOn: data.updatedOn,
-        source: 'network',
-        ...(data.safetyTip ? { safetyTip: data.safetyTip } : {}),
-      };
+      if (response.ok) {
+        const data = await response.json();
+        // Persist the newly fetched data on device so it is available offline later
+        await saveData(storageKey, data);
+        return {
+          items: data.items,
+          updatedOn: data.updatedOn,
+          source: 'network',
+          ...(data.safetyTip ? { safetyTip: data.safetyTip } : {}),
+        };
+      }
+    } catch {
+      clearTimeout(timer);
     }
-  } catch {
-    clearTimeout(timer);
   }
 
   // Level 2: Try loading previously saved copy from device AsyncStorage
