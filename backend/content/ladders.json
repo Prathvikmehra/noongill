@@ -1,5 +1,89 @@
 {
   "version": 1,
   "updatedOn": "2026-11-27",
-  "items": []
+  "items": [
+    {
+      "issue": "refund",
+      "title": "Failed online refund",
+      "evidence": ["Order ID", "Invoice or screenshot", "Chat or email with seller", "Promised delivery date"],
+      "steps": [
+        {
+          "id": "refund-step-0", "dayOffset": 0, "who": "Seller grievance officer",
+          "how": "Send the complaint to the seller grievance officer and ask for resolution within 7 days. Keep a copy of your email or chat.",
+          "request": "I request a full refund of the amount within 7 days.", "contactId": null, "scriptId": null
+        },
+        {
+          "id": "refund-step-7", "dayOffset": 7, "who": "National Consumer Helpline",
+          "how": "Call 1915, send a message on WhatsApp to 8800001915, or register your dispute on the National Consumer Helpline portal. You can speak Hindi or Gujarati on 1915.",
+          "request": "I request a full refund of the amount within 7 days.", "contactId": "nch-phone", "scriptId": "nch1915"
+        },
+        {
+          "id": "refund-step-30", "dayOffset": 30, "who": "e-Jagriti consumer commission",
+          "how": "File a formal consumer dispute online through the government e-Jagriti portal, which can order a refund.",
+          "request": "I request a full refund of the amount within 7 days.", "contactId": "e-jagriti", "scriptId": null
+        }
+      ]
+    },
+    {
+      "issue": "fraud",
+      "title": "UPI and payment fraud",
+      "evidence": ["Transaction ID", "Screenshots of messages or calls", "Scammer number or UPI ID", "Bank SMS alert"],
+      "steps": [
+        {
+          "id": "fraud-step-0", "dayOffset": 0, "who": "Cybercrime helpline",
+          "how": "Call 1930 immediately today, then tell your bank. Reporting within 24 hours improves the chance of recovery before the scammer withdraws the money. Write down the acknowledgement number you are given. Also tell your bank. Reporting to 1930 does not replace telling your bank.",
+          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.", "contactId": "cybercrime-1930", "scriptId": "cyber1930"
+        },
+        {
+          "id": "fraud-step-1", "dayOffset": 1, "who": "Cybercrime portal",
+          "how": "Register your formal financial fraud complaint on the National Cyber Crime portal with transaction IDs and call screenshots.",
+          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.", "contactId": "cybercrime-portal", "scriptId": null
+        },
+        {
+          "id": "fraud-step-30", "dayOffset": 30, "who": "RBI Ombudsman",
+          "how": "Complain to your bank in writing and keep the proof. If they do not reply in 30 days (some fraud and card cases have longer limits), or you are not happy with the reply, you can complain to the RBI Ombudsman for free at cms.rbi.org.in. Do this within 90 days. Not every company is covered. For help, call RBI on 14448.",
+          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.", "contactId": "rbi-cms", "scriptId": "rbi14448"
+        }
+      ]
+    },
+    {
+      "issue": "bank",
+      "title": "Bank account dispute",
+      "evidence": ["Account or card last 4 digits", "Statement showing the issue", "Complaint reference from the bank"],
+      "steps": [
+        {
+          "id": "bank-step-0", "dayOffset": 0, "who": "Bank grievance team",
+          "how": "Submit your written dispute to your bank grievance team or nodal desk and collect a reference ticket number.",
+          "request": "I request you to investigate this matter, correct the error, and reply to me in writing.", "contactId": null, "scriptId": null
+        },
+        {
+          "id": "bank-step-30", "dayOffset": 30, "who": "RBI Ombudsman",
+          "how": "Complain to your bank in writing and keep the proof. If they do not reply in 30 days (some fraud and card cases have longer limits), or you are not happy with the reply, you can complain to the RBI Ombudsman for free at cms.rbi.org.in. Do this within 90 days. Not every company is covered. For help, call RBI on 14448.",
+          "request": "I request you to investigate this matter, correct the error, and reply to me in writing.", "contactId": "rbi-cms", "scriptId": "rbi14448"
+        }
+      ]
+    },
+    {
+      "issue": "insurance",
+      "title": "Insurance claim rejection",
+      "evidence": ["Policy number", "Claim number", "Rejection letter", "Medical or loss documents"],
+      "steps": [
+        {
+          "id": "insurance-step-0", "dayOffset": 0, "who": "Insurer grievance officer",
+          "how": "Send a formal reconsideration letter to your insurance company grievance officer quoting your policy number and doctor reports.",
+          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.", "contactId": null, "scriptId": null
+        },
+        {
+          "id": "insurance-step-15", "dayOffset": 15, "who": "IRDAI Bima Bharosa",
+          "how": "Register a complaint on the IRDAI Bima Bharosa portal if the insurer rejects without valid reason or does not respond within 15 days.",
+          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.", "contactId": "bimabharosa", "scriptId": null
+        },
+        {
+          "id": "insurance-step-45", "dayOffset": 45, "who": "Insurance Ombudsman",
+          "how": "File a complaint with the Insurance Ombudsman in your state for an independent hearing, which can order the insurer to pay.",
+          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.", "contactId": "cioins", "scriptId": null
+        }
+      ]
+    }
+  ]
 }

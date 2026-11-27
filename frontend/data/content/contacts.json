@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "updatedOn": "2026-11-27",
+  "items": [
+    {
+      "id": "nch-phone", "name": "National Consumer Helpline", "phone": "1915", "website": null,
+      "hours": "Daily except national holidays, 8:00 AM to 8:00 PM", "languages": "17 languages including Hindi and Gujarati",
+      "note": "Toll-free 1915 or 1800114000; WhatsApp +91 8800001915; SMS to 8800001915",
+      "verifiedOn": "2026-11-26", "verifiedAgainst": "https://consumerhelpline.gov.in/public/contact"
+    },
+    {
+      "id": "nch-portal", "name": "National Consumer Helpline Portal", "phone": null,
+      "website": "https://consumerhelpline.gov.in", "hours": null, "languages": "17 languages",
+      "note": "Central consumer grievance registration portal",
+      "verifiedOn": "2026-11-26", "verifiedAgainst": "https://consumerhelpline.gov.in/public/contact"
+    },
+    {
+      "id": "e-jagriti", "name": "e-Jagriti Consumer Commission", "phone": null,
+      "website": "https://e-jagriti.gov.in", "hours": null, "languages": null,
+      "note": "Operational since 1 January 2025, replacing e-Daakhil",
+      "verifiedOn": "2026-11-26", "verifiedAgainst": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269994"
+    },
+    {
+      "id": "cybercrime-1930", "name": "National Cyber Crime Helpline", "phone": "1930", "website": null,
+      "hours": "24x7", "languages": null, "note": "National financial cyber fraud reporting helpline (MHA / I4C)",
+      "verifiedOn": "2026-11-26", "verifiedAgainst": "https://cybercrime.gov.in"
+    },
+    {
+      "id": "cybercrime-portal", "name": "National Cyber Crime Reporting Portal", "phone": null,
+      "website": "https://cybercrime.gov.in", "hours": null, "languages": null,
+      "note": "National channel for financial cyber fraud complaints",
+      "verifiedOn": "2026-11-26", "verifiedAgainst": "https://cybercrime.gov.in"
+    },
+    {
+      "id": "rbi-cms", "name": "Reserve Bank of India (CMS)", "phone": null,
+      "website": "https://cms.rbi.org.in", "hours": null, "languages": null,
+      "note": "Reserve Bank - Integrated Ombudsman Scheme",
+      "verifiedOn": "2026-11-26", "verifiedAgainst": "https://www.rbi.org.in/scripts/FAQDisplay.aspx?Id=153"
+    },
+    {
+      "id": "rbi-14448", "name": "Reserve Bank of India Contact Centre", "phone": "14448", "website": null,
+      "hours": "24-hour automated line; staff 8:00 AM to 10:00 PM, Monday to Saturday except national holidays",
+      "languages": "Includes Hindi, English, and Gujarati", "note": "Toll-free contact centre for banking guidance",
+      "verifiedOn": "2026-11-26", "verifiedAgainst": "https://www.rbi.org.in/scripts/FAQDisplay.aspx?Id=153"
+    },
+    {
+      "id": "bimabharosa", "name": "IRDAI Bima Bharosa", "phone": null, "website": "https://bimabharosa.irdai.gov.in",
+      "hours": null, "languages": null, "note": "Insurance Regulatory and Development Authority portal",
+      "verifiedOn": null, "verifiedAgainst": null
+    },
+    {
+      "id": "cioins", "name": "Council for Insurance Ombudsmen", "phone": null, "website": "https://cioins.co.in",
+      "hours": null, "languages": null, "note": "Independent insurance ombudsman adjudication across India",
+      "verifiedOn": null, "verifiedAgainst": null
+    },
+    {
+      "id": "udgam", "name": "RBI UDGAM", "phone": null, "website": "https://udgam.rbi.org.in",
+      "hours": null, "languages": null, "note": "Centralized unclaimed bank deposits search portal",
+      "verifiedOn": null, "verifiedAgainst": null
+    },
+    {
+      "id": "mfcentral", "name": "MF Central (MITRA)", "phone": null, "website": "https://www.mfcentral.com",
+      "hours": null, "languages": null, "note": "Unclaimed mutual fund redemptions and dividends platform",
+      "verifiedOn": null, "verifiedAgainst": null
+    },
+    {
+      "id": "iepf", "name": "IEPF Authority", "phone": null, "website": "https://www.iepf.gov.in",
+      "hours": null, "languages": null, "note": "Unclaimed shares and unpaid dividends search and refund portal",
+      "verifiedOn": null, "verifiedAgainst": null
+    },
+    {
+      "id": "epfo", "name": "EPFO Member Portal", "phone": null, "website": "https://unifiedportal-mem.epfindia.gov.in",
+      "hours": null, "languages": null, "note": "Inoperative and un-transferred provident fund accounts portal",
+      "verifiedOn": null, "verifiedAgainst": null
+    },
+    {
+      "id": "postoffice", "name": "Department of Posts", "phone": null, "website": null,
+      "hours": null, "languages": null, "note": "Visit nearest Head Post Office for older passbooks or certificates",
+      "verifiedOn": null, "verifiedAgainst": null
+    },
+    {
+      "id": "janaushadhi", "name": "Pradhan Mantri Bhartiya Janaushadhi", "phone": null, "website": "https://janaushadhi.gov.in",
+      "hours": null, "languages": null, "note": "Official portal for generic medicines and Kendra store locator",
+      "verifiedOn": null, "verifiedAgainst": null
+    }
+  ]
+}

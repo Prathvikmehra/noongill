@@ -1,22 +1,20 @@
 // This file guides users through checking unclaimed deposits, insurance, and shares.
-// It uses useState from React, Screen, Card, AppText, Field, and Button.
-// It is accessed from the Find tab home screen to organize asset searches.
+// It uses useContent hook, Screen, Card, AppText, Field, and Button.
+// It is accessed from the Find tab home screen to view verified search portals.
 
 import React, { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
 import Field from '../../../components/Field';
 import Button from '../../../components/Button';
+import useContent from '../../../utils/useContent';
 import { t } from '../../../data/strings';
 
 export default function MoneyGuideScreen() {
   const [personName, setPersonName] = useState('');
-
-  const handleTrack = () => {
-    // In future versions, this adds a new search target person
-  };
+  const { items: places, safetyTip } = useContent('places');
 
   return (
     <Screen>
@@ -29,6 +27,33 @@ export default function MoneyGuideScreen() {
         </AppText>
       </Card>
 
+      {safetyTip ? (
+        <Card>
+          <AppText bold size="caption">
+            {'SAFETY TIP'}
+          </AppText>
+          <AppText size="body" style={styles.tipText}>
+            {safetyTip}
+          </AppText>
+        </Card>
+      ) : null}
+
+      <Card>
+        <AppText bold size="subtitle">
+          {'Official Portals'}
+        </AppText>
+        {(places || []).map((place) => (
+          <View key={place.id} style={styles.placeItem}>
+            <AppText bold size="body">
+              {place.name}
+            </AppText>
+            <AppText size="caption" style={styles.placeCovers}>
+              {place.covers}
+            </AppText>
+          </View>
+        ))}
+      </Card>
+
       <Field
         label={t('money.personLabel')}
         onChangeText={setPersonName}
@@ -37,7 +62,7 @@ export default function MoneyGuideScreen() {
       />
 
       <Button
-        onPress={handleTrack}
+        onPress={() => {}}
         title={t('money.searchButton')}
         variant="primary"
       />
@@ -48,5 +73,14 @@ export default function MoneyGuideScreen() {
 const styles = StyleSheet.create({
   subtitle: {
     marginTop: 8,
+  },
+  tipText: {
+    marginTop: 4,
+  },
+  placeItem: {
+    marginTop: 8,
+  },
+  placeCovers: {
+    marginTop: 2,
   },
 });

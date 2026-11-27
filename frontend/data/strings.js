@@ -70,13 +70,17 @@ const strings = {
   settings: {
     title: 'Settings & Privacy',
     subtitle:
-      'All your data stays 100% on this phone. We never send it anywhere.',
+      'Public guidance updates automatically. Your personal data stays on this device.',
     aboutTitle: 'About Dastak',
     aboutBody:
       'Dastak helps Indian households resolve disputes and recover money.',
     privacyTitle: 'Your Privacy',
     privacyBody:
-      'No account, no login, no remote tracking. Your phone is your vault.',
+      "The app contacts the server to check for updated helplines and guides; the server sees the phone's IP address (like any website) but receives zero information about cases, searches, medicines or people; all personal data stays on the phone.",
+    updateInfo: 'Information last updated:',
+    sourceInternet: 'from the internet',
+    sourceSaved: 'saved on this phone',
+    sourceBundled: 'built into the app',
   },
 };
 

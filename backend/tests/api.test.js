@@ -1,43 +1,38 @@
-// This file tests the backend API routes using Node.js built-in test runner.
+// This file tests the backend API routes and validates all served public JSON content.
 // It uses node:test, node:assert, and Node's native fetch against a local test server.
-// It is run via "npm test" to verify health, content allow-lists, and method restrictions.
+// It is run via "npm test" to verify health, routing security, and content validity.
 
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert';
 import app from '../server.js';
 
-describe('Dastak Backend API Tests', () => {
+describe('Dastak Backend API & Content Tests', () => {
   let server;
   let baseUrl;
 
   before(async () => {
-    // Start server on an ephemeral random port assigned by the OS
     await new Promise((resolve) => {
       server = app.listen(0, () => {
-        const port = server.address().port;
-        baseUrl = `http://127.0.0.1:${port}`;
+        baseUrl = `http://127.0.0.1:${server.address().port}`;
         resolve();
       });
     });
   });
 
   after(async () => {
-    // Gracefully shut down the test server
     await new Promise((resolve) => server.close(resolve));
   });
 
   test('GET /api/health returns status ok', async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.deepStrictEqual(data, { status: 'ok' });
+    assert.deepStrictEqual(await res.json(), { status: 'ok' });
   });
 
   test('GET /api/content/:name returns valid JSON for all allowed files', async () => {
-    const allowed = ['contacts', 'ladders', 'places', 'keywords'];
-    for (const name of allowed) {
+    for (const name of ['contacts', 'ladders', 'places', 'keywords']) {
       const res = await fetch(`${baseUrl}/api/content/${name}`);
-      assert.strictEqual(res.status, 200, `Expected 200 for ${name}`);
+      assert.strictEqual(res.status, 200);
       const data = await res.json();
       assert.strictEqual(typeof data.version, 'number');
       assert.ok(Array.isArray(data.items));
@@ -55,17 +50,59 @@ describe('Dastak Backend API Tests', () => {
   });
 
   test('POST, PUT, DELETE to routes are rejected with 404 or 405', async () => {
-    const routes = ['/api/health', '/api/content/contacts', '/unknown-route'];
-    const methods = ['POST', 'PUT', 'DELETE'];
-
-    for (const route of routes) {
-      for (const method of methods) {
-        const res = await fetch(`${baseUrl}${route}`, { method });
-        assert.ok(
-          res.status === 404 || res.status === 405,
-          `Expected 404 or 405 for ${method} ${route}, got ${res.status}`
-        );
+    for (const r of ['/api/health', '/api/content/contacts', '/unknown']) {
+      for (const m of ['POST', 'PUT', 'DELETE']) {
+        const res = await fetch(`${baseUrl}${r}`, { method: m });
+        assert.ok(res.status === 404 || res.status === 405);
       }
     }
+  });
+
+  test('contacts.json items have valid schema and verification rules', async () => {
+    const { items } = await (await fetch(`${baseUrl}/api/content/contacts`)).json();
+    const ids = new Set();
+    const fields = ['id', 'name', 'phone', 'website', 'hours', 'languages', 'note', 'verifiedOn', 'verifiedAgainst'];
+    for (const c of items) {
+      fields.forEach((f) => assert.ok(f in c, `Missing field ${f} in ${c.id}`));
+      assert.ok(!ids.has(c.id), `Duplicate contact id ${c.id}`);
+      ids.add(c.id);
+      if (c.phone !== null) assert.match(c.phone, /^\d+$/, `Phone ${c.phone} must be digits only`);
+      if (c.website !== null) assert.ok(c.website.startsWith('https://'), `Website must be https`);
+      if (c.verifiedOn !== null) {
+        assert.match(c.verifiedOn, /^\d{4}-\d{2}-\d{2}$/, `verifiedOn must be YYYY-MM-DD`);
+        assert.ok(c.verifiedAgainst && c.verifiedAgainst.startsWith('https://'), `verifiedAgainst must be https`);
+      }
+    }
+  });
+
+  test('ladders.json has 4 issues, valid steps, scriptIds, and valid contactIds', async () => {
+    const contacts = (await (await fetch(`${baseUrl}/api/content/contacts`)).json()).items;
+    const contactIds = new Set(contacts.map((c) => c.id));
+    const { items } = await (await fetch(`${baseUrl}/api/content/ladders`)).json();
+    const issues = new Set(items.map((l) => l.issue));
+    ['refund', 'fraud', 'bank', 'insurance'].forEach((i) => assert.ok(issues.has(i), `Missing ladder ${i}`));
+    const allowedScripts = new Set(['cyber1930', 'nch1915', 'rbi14448']);
+    for (const l of items) {
+      for (const s of l.steps) {
+        assert.ok(s.who && s.how && s.request, `Empty step fields in ${s.id}`);
+        if (s.contactId !== null) assert.ok(contactIds.has(s.contactId), `Unknown contactId ${s.contactId}`);
+        if (s.scriptId !== null) assert.ok(allowedScripts.has(s.scriptId), `Invalid scriptId ${s.scriptId}`);
+      }
+    }
+  });
+
+  test('places.json and keywords.json validate required constraints', async () => {
+    const contacts = (await (await fetch(`${baseUrl}/api/content/contacts`)).json()).items;
+    const contactIds = new Set(contacts.map((c) => c.id));
+    const places = await (await fetch(`${baseUrl}/api/content/places`)).json();
+    const ending = 'If the official site says something different, follow the official site.';
+    assert.strictEqual(typeof places.safetyTip, 'string');
+    for (const p of places.items) {
+      assert.ok(contactIds.has(p.contactId), `Unknown place contactId ${p.contactId}`);
+      assert.strictEqual(p.howToClaim[p.howToClaim.length - 1], ending);
+    }
+    const keywords = await (await fetch(`${baseUrl}/api/content/keywords`)).json();
+    const kwIssues = new Set(keywords.items.map((k) => k.issue));
+    ['refund', 'fraud', 'bank', 'insurance'].forEach((i) => assert.ok(kwIssues.has(i), `Missing kw issue ${i}`));
   });
 });

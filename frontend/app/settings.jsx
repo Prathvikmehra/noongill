@@ -1,5 +1,5 @@
 // This file displays app settings and clear privacy information to reassure users.
-// It uses Screen, Card, AppText, Button, and router from expo-router.
+// It uses Screen, Card, AppText, Button, router from expo-router, and useContent hook.
 // It is accessed via the gear icon in the header of Fix and Find home screens.
 
 import React from 'react';
@@ -9,9 +9,19 @@ import Screen from '../components/Screen';
 import Card from '../components/Card';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
+import useContent from '../utils/useContent';
 import { t } from '../data/strings';
 
 export default function SettingsScreen() {
+  const { updatedOn, source } = useContent('contacts');
+
+  const sourceLabel =
+    source === 'network'
+      ? t('settings.sourceInternet')
+      : source === 'cache'
+        ? t('settings.sourceSaved')
+        : t('settings.sourceBundled');
+
   return (
     <Screen>
       <Card>
@@ -19,7 +29,7 @@ export default function SettingsScreen() {
           {t('settings.title')}
         </AppText>
         <AppText size="body" style={styles.subtitle}>
-          {t('settings.subtitle')}
+          {t('settings.updateInfo')} {updatedOn || '2026-03-31'} ({sourceLabel})
         </AppText>
       </Card>
 

@@ -5,7 +5,9 @@
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "sync-content": "node scripts/sync-content.js",
+    "check-content": "node scripts/check-content.js"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
