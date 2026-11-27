@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Expo & Metro
+.expo/
+dist/
+web-build/
+
+# Native / Prebuild temporary folders
+android/
+ios/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Editor
+.env*.local
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+# Project Rules
+
+1. JavaScript only. Screens and components are .jsx, plain helpers are .js. No TypeScript, interfaces, generics or classes.
+2. Function components with useState, useEffect and useContext only. No abstraction layers: no ports, adapters, coordinators, factories or service classes.
+3. No file longer than 120 lines. One idea per file.
+4. Every file starts with a 3-line plain-English comment: what it does, what it uses, who uses it. Add a one-line comment on every block a beginner might not understand. Explain a new concept (Context, AsyncStorage, routes) the first time it appears.
+5. Do not add a dependency that is not listed in this brief without asking the owner.
+6. Never state a fact we have not verified. Every helpline, phone number or website in content files carries verifiedOn (an ISO date or null) and verifiedAgainst (a source URL or null). Unverified items stay null and the app will say so.
+7. Scripts and letters may only state facts the person entered. Never reuse a field for a different meaning (the incident date is not the complaint date). If a fact is missing, leave the sentence out; never print "undefined" or placeholders.
+8. Forms with more than three fields are full screens, never pop-ups. Modals are only for short confirmations.
+9. Do not override the tab bar's height or padding; use React Navigation's defaults and set only colours. (A previous build clipped the tab labels on 3-button Android navigation.)
+10. Never use new Date(someString). Dates are stored as 'YYYY-MM-DD' text and handled by one small helper.
+11. Report only real command output. Anything you did not run is "not tested". Never claim a push unless `git ls-remote origin` shows the hash. Never delete or weaken a test to make a change pass.
