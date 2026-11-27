@@ -10,21 +10,18 @@ This is the mobile application for Dastak, built with React Native and Expo Rout
 
 ## Project Structure
 
-- `app/_layout.jsx`: Root stack layout.
-- `app/(tabs)/_layout.jsx`: Bottom tab bar with two tabs: Fix and Find.
-- `app/(tabs)/fix/`: Screens for resolving complaints, fraud, and payment issues.
+- `app/_layout.jsx`: Root stack layout wrapped in `CasesProvider`.
+- `app/(tabs)/fix/`: Real dispute tracking (`index.jsx`, `new-case.jsx`, `case.jsx`, `my-cases.jsx`).
 - `app/(tabs)/find/`: Screens for finding unclaimed funds and tracking medicine expenses.
-- `app/settings.jsx`: Settings and privacy information screen.
-- `components/`: Accessible UI building blocks (`Screen`, `AppText`, `Button`, `Card`, `Field`).
-- `data/colors.js`: Strict high-contrast color palette.
-- `data/strings.js`: Centralized string catalog for easy future Hindi/Gujarati localization.
+- `app/settings.jsx`: Settings, content update status, and privacy policy.
+- `components/`: UI components (`Screen`, `AppText`, `Button`, `Card`, `Field`, `DateField`).
+- `data/strings/`: Modular string definitions (`common.js`, `fix.js`, `find.js`, `settings.js`).
 - `data/content/`: Bundled offline JSON files synchronized from backend.
-- `scripts/sync-content.js`: Script to copy backend content into `data/content/`.
-- `scripts/check-content.js`: Script to verify bundled content matches backend.
-- `utils/storage.js`: Local persistence helpers using AsyncStorage.
+- `utils/CasesContext.jsx`: React Context managing saved cases on the device.
+- `utils/dates.js`: Safe numeric date calculations and ISO validation.
+- `utils/money.js`: Indian Rupee formatting and amount parser.
+- `utils/steps.js`: Escalation step calculator based on elapsed calendar days.
 - `utils/content.js`: 3-tier content loader (network -> storage -> bundled).
-- `utils/useContent.js`: React hook for accessing loaded content.
-- `assets/`: App icons, adaptive icons, and splash screens.
 
 ## How to Run
 
@@ -34,11 +31,11 @@ This is the mobile application for Dastak, built with React Native and Expo Rout
 npm install
 ```
 
-### Sync & Verify Content
+### Run Checks
 
 ```bash
-npm run sync-content
 npm run check-content
+npm run lint
 ```
 
 ### Start Expo Dev Server

@@ -1,0 +1,75 @@
+// This file provides a shared React Context to store and manage user complaint cases offline.
+// Context allows any screen in the app to access and update cases without manual prop passing.
+// It uses createContext, useContext, useState, useEffect from React and saveData/loadData from storage.js.
+
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { saveData, loadData } from './storage';
+import { todayText } from './dates';
+
+const STORAGE_KEY = 'cases';
+
+const CasesContext = createContext(null);
+
+export function CasesProvider({ children }) {
+  const [cases, setCases] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+
+  // Load existing cases from phone storage on initial application startup
+  useEffect(() => {
+    async function init() {
+      const stored = await loadData(STORAGE_KEY, []);
+      if (Array.isArray(stored)) {
+        setCases(stored);
+      }
+      setLoaded(true);
+    }
+    init();
+  }, []);
+
+  // Save the full list to phone storage whenever any case changes
+  useEffect(() => {
+    if (loaded) {
+      saveData(STORAGE_KEY, cases);
+    }
+  }, [cases, loaded]);
+
+  const addCase = (draft) => {
+    const id = draft.id || Date.now().toString();
+    const newCase = {
+      id,
+      issue: draft.issue || 'refund',
+      company: draft.company || '',
+      amount: draft.amount || '',
+      reference: draft.reference || '',
+      incidentDate: draft.incidentDate || '',
+      fraudWhen: draft.fraudWhen || '',
+      note: draft.note || '',
+      createdOn: draft.createdOn || todayText(),
+      evidence: draft.evidence || {},
+      resolvedOn: draft.resolvedOn || '',
+      recovered: draft.recovered || '',
+    };
+    setCases((prev) => [newCase, ...prev]);
+    return id;
+  };
+
+  const updateCase = (id, updates) => {
+    setCases((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...updates } : item))
+    );
+  };
+
+  return (
+    <CasesContext.Provider value={{ cases, loaded, addCase, updateCase }}>
+      {children}
+    </CasesContext.Provider>
+  );
+}
+
+export function useCases() {
+  const context = useContext(CasesContext);
+  if (!context) {
+    throw new Error('useCases must be used within a CasesProvider');
+  }
+  return context;
+}

@@ -1,0 +1,83 @@
+// This file renders selectable issue cards and fraud timeline chips with large touch targets.
+// It uses TouchableOpacity, View, and AppText from react-native and theme tokens from colors.js.
+// It is used by the new-case creation form to configure problem category and timing.
+
+import React from 'react';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import AppText from './AppText';
+import colors from '../data/colors';
+import { t } from '../data/strings';
+
+const ISSUES = ['refund', 'fraud', 'bank', 'insurance'];
+const FRAUD_CHOICES = [
+  { id: 'hour', label: 'In the last hour' },
+  { id: 'today', label: 'Earlier today' },
+  { id: 'yesterday', label: 'Yesterday' },
+  { id: 'earlier', label: 'More than 2 days ago' },
+];
+
+export default function IssueSelector({
+  issue,
+  onSelectIssue,
+  fraudWhen,
+  onSelectFraudWhen,
+}) {
+  return (
+    <View style={styles.container}>
+      <AppText bold size="caption" style={styles.label}>
+        {t('newCase.selectIssue')}
+      </AppText>
+      <View style={styles.row}>
+        {ISSUES.map((key) => (
+          <TouchableOpacity
+            key={key}
+            onPress={() => onSelectIssue(key)}
+            style={[styles.chip, issue === key && styles.chipActive]}
+          >
+            <AppText bold size="caption">
+              {t(`fix.issues.${key}`)}
+            </AppText>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {issue === 'fraud' ? (
+        <View style={styles.fraudBlock}>
+          <AppText bold size="caption" style={styles.label}>
+            {t('newCase.fraudWhenTitle')}
+          </AppText>
+          <View style={styles.row}>
+            {FRAUD_CHOICES.map((f) => (
+              <TouchableOpacity
+                key={f.id}
+                onPress={() => onSelectFraudWhen(f.id)}
+                style={[styles.chip, fraudWhen === f.id && styles.chipActive]}
+              >
+                <AppText size="caption">{f.label}</AppText>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { marginBottom: 6 },
+  label: { marginBottom: 8, marginTop: 4 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+  chip: {
+    backgroundColor: colors.surface,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.border,
+    minHeight: 48,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
+  fraudBlock: { marginTop: 4 },
+});

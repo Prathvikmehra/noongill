@@ -1,72 +1,128 @@
-// This file renders the full-screen form for registering a new consumer problem case.
-// It uses useState from React, Screen, Card, AppText, Field, and Button.
-// It is accessed from the Fix tab home screen to input case facts.
+// This file displays the full-screen new problem case form with adaptive issue labels.
+// KeyboardAvoidingView with behavior undefined on Android allows the system window resize to work cleanly.
+// It uses Screen, Card, AppText, Field, Button, DateField, IssueSelector, and useCases.
 
 import React, { useState } from 'react';
-import { StyleSheet } from 'react-native';
-import { router } from 'expo-router';
+import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
 import Field from '../../../components/Field';
 import Button from '../../../components/Button';
+import DateField from '../../../components/DateField';
+import IssueSelector from '../../../components/IssueSelector';
 import { t } from '../../../data/strings';
+import { useCases } from '../../../utils/CasesContext';
 
 export default function NewCaseScreen() {
+  const params = useLocalSearchParams();
+  const { addCase } = useCases();
+
+  const [issue, setIssue] = useState(params.issue || 'refund');
   const [company, setCompany] = useState('');
   const [amount, setAmount] = useState('');
-  const [date, setDate] = useState('');
+  const [reference, setReference] = useState('');
+  const [incidentDate, setIncidentDate] = useState('');
+  const [fraudWhen, setFraudWhen] = useState('');
+  const [note, setNote] = useState(params.note || '');
 
-  const handleCreate = () => {
-    // Navigate to action plan screen
-    router.push('/fix/case');
+  const labelConfig = {
+    refund: {
+      c: t('newCase.labels.companyRefund'),
+      r: t('newCase.labels.refRefund'),
+    },
+    fraud: {
+      c: t('newCase.labels.companyFraud'),
+      r: t('newCase.labels.refFraud'),
+    },
+    bank: {
+      c: t('newCase.labels.companyBank'),
+      r: t('newCase.labels.refBank'),
+    },
+    insurance: {
+      c: t('newCase.labels.companyInsurance'),
+      r: t('newCase.labels.refInsurance'),
+    },
+  }[issue] || {
+    c: t('newCase.labels.companyDefault'),
+    r: t('newCase.labels.refDefault'),
+  };
+
+  const handleSave = () => {
+    const id = addCase({
+      issue,
+      company,
+      amount,
+      reference,
+      incidentDate,
+      fraudWhen,
+      note,
+    });
+    router.replace({ pathname: '/fix/case', params: { id } });
   };
 
   return (
-    <Screen>
-      <Card>
-        <AppText bold size="title">
-          {t('newCase.title')}
-        </AppText>
-        <AppText size="body" style={styles.subtitle}>
-          {t('newCase.subtitle')}
-        </AppText>
-      </Card>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      style={styles.container}
+    >
+      <Screen>
+        <Card>
+          <AppText bold size="title">
+            {t('newCase.title')}
+          </AppText>
+          <AppText size="body" style={styles.subtitle}>
+            {t('newCase.subtitle')}
+          </AppText>
+        </Card>
 
-      <Field
-        label={t('newCase.companyLabel')}
-        onChangeText={setCompany}
-        placeholder={t('newCase.companyPlaceholder')}
-        value={company}
-      />
+        <IssueSelector
+          fraudWhen={fraudWhen}
+          issue={issue}
+          onSelectFraudWhen={setFraudWhen}
+          onSelectIssue={setIssue}
+        />
 
-      <Field
-        keyboardType="numeric"
-        label={t('newCase.amountLabel')}
-        onChangeText={setAmount}
-        placeholder={t('newCase.amountPlaceholder')}
-        value={amount}
-      />
+        <Field
+          label={labelConfig.c}
+          onChangeText={setCompany}
+          value={company}
+        />
+        <Field
+          keyboardType="numeric"
+          label={t('newCase.labels.amount')}
+          onChangeText={setAmount}
+          value={amount}
+        />
+        <Field
+          label={labelConfig.r}
+          onChangeText={setReference}
+          value={reference}
+        />
+        <DateField onChangeDate={setIncidentDate} value={incidentDate} />
+        <Field
+          label={t('newCase.labels.note')}
+          onChangeText={setNote}
+          value={note}
+        />
 
-      {/* Dates are stored as plain YYYY-MM-DD text per project rules */}
-      <Field
-        label={t('newCase.dateLabel')}
-        onChangeText={setDate}
-        placeholder={t('newCase.datePlaceholder')}
-        value={date}
-      />
-
-      <Button
-        onPress={handleCreate}
-        title={t('newCase.createButton')}
-        variant="primary"
-      />
-    </Screen>
+        <Button
+          onPress={handleSave}
+          title={t('newCase.saveButton')}
+          variant="primary"
+        />
+        <Button
+          onPress={() => router.back()}
+          title={t('common.back')}
+          variant="quiet"
+        />
+      </Screen>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  subtitle: {
-    marginTop: 8,
-  },
+  container: { flex: 1 },
+  subtitle: { marginTop: 4 },
 });

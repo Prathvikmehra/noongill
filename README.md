@@ -25,9 +25,10 @@ Dastak ("a knock on the door") is an Android-first helper app for Indian househo
 ```
 
 ## Structure
-- `frontend/scripts/`: Build-time content synchronization and validation scripts.
-- `frontend/data/content/`: Bundled verified JSON files for 100% offline usage.
-- `frontend/utils/`: Storage, 3-tier content loader, and React hooks.
+- `frontend/app/(tabs)/fix/`: Full offline complaint tracking and escalation workflows.
+- `frontend/components/`: Accessible UI elements including `DateField.jsx` (>=48dp touch targets).
+- `frontend/data/strings/`: Modular string definitions (`common`, `fix`, `find`, `settings`).
+- `frontend/utils/`: `CasesContext`, dates, money, steps, and 3-tier content loader.
 - `backend/content/`: Verified source of truth for helplines, ladders, and guides.
 
 ## Running the Project
@@ -36,6 +37,7 @@ Dastak ("a knock on the door") is an Android-first helper app for Indian househo
 ```bash
 cd backend
 npm install
+npm test
 npm run dev
 ```
 
@@ -43,7 +45,7 @@ npm run dev
 ```bash
 cd frontend
 npm install
-npm run sync-content
 npm run check-content
+npm run lint
 npx expo start
 ```

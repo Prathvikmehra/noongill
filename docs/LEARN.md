@@ -1,61 +1,33 @@
 # Student Tour of Dastak
 
 ## 1. Folder Map
-- `AGENTS.md`: Briefing instruction for AI agents working in this repository.
-- `README.md`: High-level system architecture and terminal run instructions.
-- `docs/PROJECT_BRIEF.md`: Verbatim project product, architectural, and design brief.
-- `docs/RULES.md`: Core engineering constraints, fresh-clone check, and 120-line file limit.
-- `docs/LEARN.md`: This student guide and code walkthrough.
-- `frontend/scripts/sync-content.js`: Build script copying backend JSON into frontend bundle.
-- `frontend/scripts/check-content.js`: Verification script ensuring bundled content matches backend.
-- `frontend/data/content/*.json`: Bundled offline copies of verified contacts, ladders, places, keywords.
-- `frontend/data/strings/`: Sub-dictionaries (`common.js`, `fix.js`, `find.js`, `settings.js`) merged by `strings.js`.
-- `frontend/utils/content.js`: 3-tier content loader (network -> AsyncStorage -> bundled JSON).
-- `frontend/utils/useContent.js`: React hook returning live content, updatedOn, source, and loading state.
-- `frontend/app.json`: Native Expo configuration, splash colors, and permission restrictions.
-- `frontend/app/_layout.jsx`: Root Stack navigator coordinating tabs and modal views.
-- `frontend/app/(tabs)/_layout.jsx`: Bottom tab bar configuring the Fix and Find tabs.
-- `frontend/app/(tabs)/fix/`: Screens for resolving complaints, fraud, and payment issues.
-- `frontend/app/(tabs)/find/`: Screens for finding unclaimed funds and tracking medicine expenses.
-- `frontend/app/settings.jsx`: Privacy policy reassurance and content update status.
-- `frontend/components/`: Accessible UI building blocks (`Screen`, `AppText`, `Button`, `Card`, `Field`).
-- `frontend/data/colors.js`: Standard color tokens ensuring WCAG high contrast.
-- `frontend/data/strings.js`: Centralized text catalog enabling future Hindi/Gujarati support.
-- `frontend/utils/storage.js`: Offline persistence wrapper over device AsyncStorage.
-- `backend/server.js`: HTTP server setup, CORS, and strict read-only method filtering.
-- `backend/routes/health.js` & `routes/content.js`: Public read-only endpoints.
-- `backend/content/*.json`: Verified source data for contacts, ladders, places, keywords.
-- `backend/content/README.md`: Field-by-field explanation of all content data.
-- `backend/tests/api.test.js`: Test suite validating routes, security, and content schemas.
+- `frontend/utils/CasesContext.jsx`: React Context managing the offline list of customer cases.
+- `frontend/utils/dates.js`: Pure numeric calendar calculations and ISO date validation.
+- `frontend/utils/money.js`: Indian Rupee formatting (e.g. ₹1,00,000) and numeric input parsing.
+- `frontend/utils/steps.js`: Calculates active steps, next steps, and days remaining.
+- `frontend/components/DateField.jsx`: Preset chips and 3-box date input with validation.
+- `frontend/data/strings/`: Strings split into `common.js`, `fix.js`, `find.js`, `settings.js`.
+- `frontend/app/(tabs)/fix/`: Real case workflows (`index.jsx`, `new-case.jsx`, `case.jsx`, `my-cases.jsx`).
 
-## 2. Where the Content Comes From (3-Tier Fallback)
-Public guides and helplines flow through three defensive levels in `frontend/utils/content.js`:
-1. **The Internet (Network)**: If `process.env.EXPO_PUBLIC_API_URL` is set, the app attempts to fetch the latest JSON from `GET /api/content/:name` with a 3-second timeout. If successful, it caches fresh data to phone storage (`AsyncStorage`) and returns it. If the URL is empty or unconfigured, this network step is skipped completely.
-2. **Saved Copy on Phone (Cache)**: If network fetch fails, times out, or is skipped, the app loads previously cached data from `AsyncStorage`.
-3. **Built into App (Bundled JSON)**: On a brand new phone with no internet connection, the app loads the bundled copy from `frontend/data/content/:name.json`. The app is never blank.
+## 2. Managing Cases Offline with React Context
+React Context (`CasesContext.jsx`) acts as a global broadcast channel for state:
+- When the app starts, it reads saved cases from `AsyncStorage` into memory via `useState`.
+- `CasesProvider` in `app/_layout.jsx` wraps the entire app, making `cases`, `addCase`, and `updateCase` accessible anywhere via `useCases()`.
+- Every time a case is created or ticked, `useEffect` saves the full list back to device storage so progress survives app restarts.
 
-## 3. How Data is Saved Locally (`frontend/utils/storage.js`)
-- `AsyncStorage`: An offline key-value store built into mobile devices.
-- `saveData(key, value)`: Serializes JavaScript objects to JSON and writes to disk.
-- `loadData(key, fallback)`: Reads and deserializes JSON text, returning a fallback if missing.
+## 3. Where the Content Comes From (3-Tier Fallback)
+1. **Network**: If `process.env.EXPO_PUBLIC_API_URL` is set, fetches latest public facts. If empty, skips network.
+2. **Cache**: If network fails or is skipped, reads previously cached facts from `AsyncStorage`.
+3. **Bundled JSON**: If storage is empty, uses bundled files in `data/content/`. The app never crashes.
 
-## 4. How the Backend Serves Content (`server.js` & `routes/content.js`)
-- Client sends `GET /api/content/:name`.
-- `server.js` checks method is `GET` (all other methods return HTTP 405 Method Not Allowed).
-- `routes/content.js` matches `name` against `ALLOWED_CONTENT` (rejecting unknown names with 404).
-- Safe JSON content is read from disk and served with CORS headers. Zero user data is received.
+## 4. How the Form Stays Usable Above the Keyboard
+`new-case.jsx` uses `KeyboardAvoidingView` with a scrollable container:
+- On Android, Expo's `windowSoftInputMode` resizes the screen automatically; passing `behavior={Platform.OS === 'ios' ? 'padding' : undefined}` avoids double-padding bugs.
+- Wrapping form fields in `<Screen>` lets the user scroll easily while typing, keeping the Save button reachable.
 
-## 5. How to Add a New Screen in 5 Steps
-1. Add user-facing strings to the appropriate `frontend/data/strings/*.js` module.
-2. Create the file in `frontend/app/(tabs)/[tab]/[screen].jsx` with the mandatory 3-line comment.
-3. Import `Screen`, `Card`, `AppText`, `Button`, and string helper `t`.
-4. Register the route title in `_layout.jsx` of that tab's folder.
-5. Link to your new screen from an existing button using `router.push('/tab/screen')`.
-
-## 6. Glossary
-- **Allow-list**: A security technique that only permits approved values and rejects all else.
-- **AsyncStorage**: Persistent, unencrypted key-value storage running offline on the device.
-- **Bundled Content**: Static JSON files packaged directly into the mobile app binary for offline readiness.
-- **Hook**: Special function (like `useContent` or `useState`) that provides reactive state.
-- **Named Export**: Functions exported with their specific name (`export function x`) and imported with `{ x }`.
-- **Three-tier Fallback**: Architecture checking network first, cache second, and bundle third.
+## 5. Glossary & New Concepts
+- **Context**: A React feature to share data across all screens without passing props through every layer.
+- **Route Parameters**: Key-value values passed in screen URLs (e.g., `/fix/case?id=123`) read via `useLocalSearchParams()`.
+- **KeyboardAvoidingView**: A component that shifts its layout upwards so software keyboards do not cover text fields.
+- **Pure Helpers**: Functions that only calculate and return values without side effects, network calls, or hidden state.
+- **Named Export**: A function exported by exact name (`export function x`) and imported with `{ x }`.

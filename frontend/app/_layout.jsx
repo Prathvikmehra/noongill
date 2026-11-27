@@ -1,17 +1,18 @@
-// This file defines the root navigation stack for the entire application.
-// It uses Stack from expo-router to coordinate between the main tab bar and modal screens.
-// It is the top-level layout component loaded automatically by Expo Router.
+// This file defines the root navigation stack and wraps the app in CasesProvider.
+// Context makes problem cases available everywhere in the app without passing props manually.
+// It uses Stack from expo-router, StatusBar from expo-status-bar, and CasesProvider.
 
 import React from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import colors from '../data/colors';
+import { CasesProvider } from '../utils/CasesContext';
 
-// In Expo Router, a Stack navigator manages a stack of screens where new screens
-// are pushed on top and popped off when navigating back.
+// In Expo Router, a Stack navigator manages screen transitions and headers.
+// CasesProvider wraps the stack so all nested screens share one offline case list.
 export default function RootLayout() {
   return (
-    <>
+    <CasesProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -20,11 +21,9 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.background },
         }}
       >
-        {/* The tabs group holds our two primary bottom tabs: Fix and Find */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        {/* Settings is presented as a card stack screen */}
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
       </Stack>
-    </>
+    </CasesProvider>
   );
 }
