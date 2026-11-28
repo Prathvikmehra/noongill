@@ -5,7 +5,8 @@
 // Examples:
 // showRupees(100000) -> '₹1,00,000'
 // showRupees(null) -> ''
-// parseAmount('₹ 1,50,000') -> 150000
+// parseAmount('Rs. 1,500') -> 1500
+// parseAmount('INR 99') -> 99
 // parseAmount('abc') -> null
 
 export function showRupees(n) {
@@ -23,8 +24,8 @@ export function parseAmount(text) {
     if (typeof text === 'number' && !isNaN(text)) return text;
     return null;
   }
-  // Strip Rupee symbol, commas, and all whitespaces
-  const cleaned = text.replace(/[₹,\s]/g, '');
+  // Strip currency prefixes (Rs., Rs, INR, ₹), commas, and spaces
+  const cleaned = text.replace(/rs\.?|inr|[₹,\s]/gi, '');
   if (!cleaned) return null;
   const num = Number(cleaned);
   return isNaN(num) || num < 0 ? null : num;

@@ -12,44 +12,34 @@ import Field from '../../../components/Field';
 import Button from '../../../components/Button';
 import DateField from '../../../components/DateField';
 import IssueSelector from '../../../components/IssueSelector';
+import colors from '../../../data/colors';
 import { t } from '../../../data/strings';
 import { useCases } from '../../../utils/CasesContext';
 
-const ISSUE_LABELS = {
-  refund: ['companyRefund', 'refRefund'],
-  fraud: ['companyFraud', 'refFraud'],
-  bank: ['companyBank', 'refBank'],
-  insurance: ['companyInsurance', 'refInsurance'],
+const SUFFIX = {
+  refund: 'Refund',
+  fraud: 'Fraud',
+  bank: 'Bank',
+  insurance: 'Insurance',
 };
 
 export default function NewCaseScreen() {
   const params = useLocalSearchParams();
   const { addCase } = useCases();
-
-  const [issue, setIssue] = useState(params.issue || 'refund');
-  const [company, setCompany] = useState('');
-  const [amount, setAmount] = useState('');
-  const [reference, setReference] = useState('');
-  const [incidentDate, setIncidentDate] = useState('');
-  const [fraudWhen, setFraudWhen] = useState('');
-  const [note, setNote] = useState(params.note || '');
-
-  const [companyKey, refKey] = ISSUE_LABELS[issue] || [
-    'companyDefault',
-    'refDefault',
-  ];
-
+  const [form, setForm] = useState({
+    issue: SUFFIX[params.issue] ? params.issue : '',
+    company: '',
+    amount: '',
+    reference: '',
+    incidentDate: '',
+    fraudWhen: '',
+    note: params.note || '',
+  });
+  const set = (key) => (val) => setForm((prev) => ({ ...prev, [key]: val }));
+  const suffix = SUFFIX[form.issue] || 'Default';
   const handleSave = () => {
-    const id = addCase({
-      issue,
-      company,
-      amount,
-      reference,
-      incidentDate,
-      fraudWhen,
-      note,
-    });
-    router.replace({ pathname: '/fix/case', params: { id } });
+    const id = addCase(form);
+    if (id) router.replace({ pathname: '/fix/case', params: { id } });
   };
 
   return (
@@ -68,36 +58,45 @@ export default function NewCaseScreen() {
         </Card>
 
         <IssueSelector
-          fraudWhen={fraudWhen}
-          issue={issue}
-          onSelectFraudWhen={setFraudWhen}
-          onSelectIssue={setIssue}
+          fraudWhen={form.fraudWhen}
+          issue={form.issue}
+          onSelectFraudWhen={set('fraudWhen')}
+          onSelectIssue={set('issue')}
         />
 
         <Field
-          label={t(`fix.newCase.labels.${companyKey}`)}
-          onChangeText={setCompany}
-          value={company}
+          label={t(`fix.newCase.labels.company${suffix}`)}
+          onChangeText={set('company')}
+          value={form.company}
         />
         <Field
           keyboardType="numeric"
           label={t('fix.newCase.labels.amount')}
-          onChangeText={setAmount}
-          value={amount}
+          onChangeText={set('amount')}
+          value={form.amount}
         />
         <Field
-          label={t(`fix.newCase.labels.${refKey}`)}
-          onChangeText={setReference}
-          value={reference}
+          label={t(`fix.newCase.labels.ref${suffix}`)}
+          onChangeText={set('reference')}
+          value={form.reference}
         />
-        <DateField onChangeDate={setIncidentDate} value={incidentDate} />
+        <DateField
+          onChangeDate={set('incidentDate')}
+          value={form.incidentDate}
+        />
         <Field
           label={t('fix.newCase.labels.note')}
-          onChangeText={setNote}
-          value={note}
+          onChangeText={set('note')}
+          value={form.note}
         />
 
+        {!form.issue ? (
+          <AppText size="caption" style={styles.hint}>
+            {t('fix.newCase.pickIssueHint')}
+          </AppText>
+        ) : null}
         <Button
+          disabled={!form.issue}
           onPress={handleSave}
           title={t('fix.newCase.saveButton')}
           variant="primary"
@@ -115,4 +114,5 @@ export default function NewCaseScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   subtitle: { marginTop: 4 },
+  hint: { color: colors.muted, textAlign: 'center', marginBottom: 4 },
 });

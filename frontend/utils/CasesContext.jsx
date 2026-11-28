@@ -7,6 +7,7 @@ import { saveData, loadData } from './storage';
 import { todayText } from './dates';
 
 const STORAGE_KEY = 'cases';
+const VALID_ISSUES = ['refund', 'fraud', 'bank', 'insurance'];
 
 const CasesContext = createContext(null);
 
@@ -34,10 +35,15 @@ export function CasesProvider({ children }) {
   }, [cases, loaded]);
 
   const addCase = (draft) => {
+    // Refuse to create a case without one of the four valid issue types
+    if (!draft || !VALID_ISSUES.includes(draft.issue)) {
+      return null;
+    }
     const id = draft.id || Date.now().toString();
+    // Date.now() returns real elapsed milliseconds since 1970, used for accurate 24-hour urgency checks
     const newCase = {
       id,
-      issue: draft.issue || 'refund',
+      issue: draft.issue,
       company: draft.company || '',
       amount: draft.amount || '',
       reference: draft.reference || '',
@@ -45,6 +51,8 @@ export function CasesProvider({ children }) {
       fraudWhen: draft.fraudWhen || '',
       note: draft.note || '',
       createdOn: draft.createdOn || todayText(),
+      createdAtMs:
+        typeof draft.createdAtMs === 'number' ? draft.createdAtMs : Date.now(),
       evidence: draft.evidence || {},
       resolvedOn: draft.resolvedOn || '',
       recovered: draft.recovered || '',

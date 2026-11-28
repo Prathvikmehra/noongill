@@ -24,6 +24,7 @@ const fix = {
     subtitle:
       'Enter the details of what went wrong to get your step-by-step plan.',
     selectIssue: 'Select what happened',
+    pickIssueHint: 'Pick the one that fits best.',
     labels: {
       companyDefault: 'Company or Bank Name',
       companyRefund: 'Seller or app',
