@@ -1,36 +1,33 @@
-// This file aggregates string modules across the application into one lookup helper.
-// It imports sub-dictionaries from strings/ and exposes the t(path) lookup function.
-// It is used across all frontend components and screens to display text.
+// This file merges all string files into one nested object and exposes t(path).
+// A dot path like 'fix.dateField.today' is the route through strings.fix.dateField.today.
+// It is used by every screen and component so languages can be swapped in one place later.
 
-import common from './strings/common';
-import fix from './strings/fix';
-import find from './strings/find';
-import settings from './strings/settings';
+import common from './strings/common.js';
+import fix from './strings/fix.js';
+import find from './strings/find.js';
+import settings from './strings/settings.js';
 
 const strings = {
   common,
-  tabs: common.tabs,
   fix,
   find,
-  money: find.money,
-  medicine: find.medicine,
   settings,
-  // Flat backwards compatibility aliases for existing screens
-  newCase: fix.newCase,
-  caseDetails: fix.caseDetails,
-  myCases: fix.myCases,
 };
 
-// t looks up a nested string using a dot-separated path like 'fix.title'
+// Walk the nested objects by splitting path on '.' and warn loudly if a key is missing or not a string
 export function t(path) {
-  const keys = path.split('.');
   let current = strings;
-  for (const key of keys) {
+  for (const key of path.split('.')) {
     if (current && typeof current === 'object' && key in current) {
       current = current[key];
     } else {
-      return path; // Fallback to key path if string is missing
+      console.warn(`Missing string: ${path}`);
+      return path;
     }
+  }
+  if (typeof current !== 'string') {
+    console.warn(`Missing string: ${path}`);
+    return path;
   }
   return current;
 }

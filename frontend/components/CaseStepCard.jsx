@@ -13,7 +13,7 @@ export default function CaseStepCard({ active, upcoming, daysLeft, loading }) {
   return (
     <Card>
       <AppText bold size="caption" style={styles.doNow}>
-        {t('caseDetails.doThisNow')}
+        {t('fix.caseDetails.doThisNow')}
       </AppText>
       {loading ? (
         <AppText size="body" style={styles.activeHow}>
@@ -21,7 +21,7 @@ export default function CaseStepCard({ active, upcoming, daysLeft, loading }) {
         </AppText>
       ) : !active ? (
         <AppText size="body" style={styles.activeHow}>
-          {t('caseDetails.stepsNotLoaded')}
+          {t('fix.caseDetails.stepsNotLoaded')}
         </AppText>
       ) : (
         <>
@@ -33,8 +33,8 @@ export default function CaseStepCard({ active, upcoming, daysLeft, loading }) {
           </AppText>
           <AppText size="caption" style={styles.hint}>
             {upcoming
-              ? `${t('caseDetails.nextStepIn')} ${daysLeft} ${t('caseDetails.days')}: ${upcoming.who}`
-              : t('caseDetails.lastStep')}
+              ? `${t('fix.caseDetails.nextStepIn')} ${daysLeft} ${t('fix.caseDetails.days')}: ${upcoming.who}`
+              : t('fix.caseDetails.lastStep')}
           </AppText>
         </>
       )}

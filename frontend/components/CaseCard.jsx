@@ -24,28 +24,28 @@ export default function CaseCard({ item, ladder, laddersLoading, onPress }) {
   const nextLine = laddersLoading
     ? t('common.loading')
     : days === null
-      ? t('myCases.dateMissing')
+      ? t('fix.myCases.dateMissing')
       : !active
-        ? t('caseDetails.stepsNotLoaded')
+        ? t('fix.caseDetails.stepsNotLoaded')
         : left !== null
-          ? `${left} ${t('caseDetails.days')} to next step`
-          : t('caseDetails.lastStep');
+          ? `${left} ${t('fix.caseDetails.days')} ${t('fix.caseDetails.toNextStep')}`
+          : t('fix.caseDetails.lastStep');
 
   return (
     <TouchableOpacity onPress={onPress} style={styles.card}>
       <View style={styles.header}>
         <AppText bold size="subtitle">
-          {item.company || t('caseDetails.noCompany')}
+          {item.company || t('fix.caseDetails.noCompany')}
         </AppText>
         <AppText bold size="body" style={styles.amount}>
           {parsedAmount !== null
             ? showRupees(parsedAmount)
-            : t('caseDetails.noAmount')}
+            : t('fix.caseDetails.noAmount')}
         </AppText>
       </View>
       {active ? (
         <AppText size="body" style={styles.step}>
-          {t('myCases.currentStepPrefix')} {active.who}
+          {t('fix.myCases.currentStepPrefix')} {active.who}
         </AppText>
       ) : null}
       <AppText size="caption" style={styles.next}>

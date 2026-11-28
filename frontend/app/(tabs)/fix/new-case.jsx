@@ -60,10 +60,10 @@ export default function NewCaseScreen() {
       <Screen>
         <Card>
           <AppText bold size="title">
-            {t('newCase.title')}
+            {t('fix.newCase.title')}
           </AppText>
           <AppText size="body" style={styles.subtitle}>
-            {t('newCase.subtitle')}
+            {t('fix.newCase.subtitle')}
           </AppText>
         </Card>
 
@@ -75,31 +75,31 @@ export default function NewCaseScreen() {
         />
 
         <Field
-          label={t(`newCase.labels.${companyKey}`)}
+          label={t(`fix.newCase.labels.${companyKey}`)}
           onChangeText={setCompany}
           value={company}
         />
         <Field
           keyboardType="numeric"
-          label={t('newCase.labels.amount')}
+          label={t('fix.newCase.labels.amount')}
           onChangeText={setAmount}
           value={amount}
         />
         <Field
-          label={t(`newCase.labels.${refKey}`)}
+          label={t(`fix.newCase.labels.${refKey}`)}
           onChangeText={setReference}
           value={reference}
         />
         <DateField onChangeDate={setIncidentDate} value={incidentDate} />
         <Field
-          label={t('newCase.labels.note')}
+          label={t('fix.newCase.labels.note')}
           onChangeText={setNote}
           value={note}
         />
 
         <Button
           onPress={handleSave}
-          title={t('newCase.saveButton')}
+          title={t('fix.newCase.saveButton')}
           variant="primary"
         />
         <Button

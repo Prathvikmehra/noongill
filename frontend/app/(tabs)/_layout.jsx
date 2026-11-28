@@ -22,7 +22,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="fix"
         options={{
-          title: t('tabs.fix'),
+          title: t('common.tabs.fix'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="build-outline" size={size} color={color} />
           ),
@@ -31,7 +31,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="find"
         options={{
-          title: t('tabs.find'),
+          title: t('common.tabs.find'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="search-outline" size={size} color={color} />
           ),

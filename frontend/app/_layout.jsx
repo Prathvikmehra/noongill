@@ -6,6 +6,7 @@ import React from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import colors from '../data/colors';
+import { t } from '../data/strings';
 import { CasesProvider } from '../utils/CasesContext';
 
 // In Expo Router, a Stack navigator manages screen transitions and headers.
@@ -22,7 +23,10 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen
+          name="settings"
+          options={{ title: t('common.settings') }}
+        />
       </Stack>
     </CasesProvider>
   );

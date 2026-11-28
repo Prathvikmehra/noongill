@@ -21,17 +21,17 @@ export default function MoneyGuideScreen() {
     <Screen>
       <Card>
         <AppText bold size="title">
-          {t('money.title')}
+          {t('find.money.title')}
         </AppText>
         <AppText size="body" style={styles.subtitle}>
-          {t('money.subtitle')}
+          {t('find.money.subtitle')}
         </AppText>
       </Card>
 
       {safetyTip ? (
         <Card>
           <AppText bold size="caption">
-            {t('money.safetyTipTitle')}
+            {t('find.money.safetyTipTitle')}
           </AppText>
           <AppText size="body" style={styles.tipText}>
             {safetyTip}
@@ -41,15 +41,15 @@ export default function MoneyGuideScreen() {
 
       <Card>
         <AppText bold size="subtitle">
-          {t('money.portalsTitle')}
+          {t('find.money.portalsTitle')}
         </AppText>
         {loading ? (
           <AppText size="body" style={styles.placeItem}>
-            {t('money.loading')}
+            {t('find.money.loading')}
           </AppText>
         ) : list.length === 0 ? (
           <AppText size="body" style={styles.placeItem}>
-            {t('money.notLoadedYet')}
+            {t('find.money.notLoadedYet')}
           </AppText>
         ) : (
           list.map((place) => (
@@ -66,15 +66,15 @@ export default function MoneyGuideScreen() {
       </Card>
 
       <Field
-        label={t('money.personLabel')}
+        label={t('find.money.personLabel')}
         onChangeText={setPersonName}
-        placeholder={t('money.personPlaceholder')}
+        placeholder={t('find.money.personPlaceholder')}
         value={personName}
       />
 
       <Button
         onPress={() => {}}
-        title={t('money.searchButton')}
+        title={t('find.money.searchButton')}
         variant="primary"
       />
     </Screen>

@@ -35,12 +35,15 @@ export default function FindStackLayout() {
       <Stack.Screen
         name="index"
         options={{
-          title: `${t('common.appName')} - ${t('tabs.find')}`,
+          title: `${t('common.appName')} - ${t('common.tabs.find')}`,
           headerRight: () => <SettingsButton />,
         }}
       />
-      <Stack.Screen name="money" options={{ title: t('money.title') }} />
-      <Stack.Screen name="medicine" options={{ title: t('medicine.title') }} />
+      <Stack.Screen name="money" options={{ title: t('find.money.title') }} />
+      <Stack.Screen
+        name="medicine"
+        options={{ title: t('find.medicine.title') }}
+      />
     </Stack>
   );
 }

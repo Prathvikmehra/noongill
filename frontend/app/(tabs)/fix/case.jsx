@@ -27,7 +27,9 @@ export default function CaseDetailsScreen() {
   const item = (cases || []).find((c) => c.id === id);
 
   if (!loaded || !item) {
-    const msg = !loaded ? t('caseDetails.loading') : t('caseDetails.notFound');
+    const msg = !loaded
+      ? t('fix.caseDetails.loading')
+      : t('fix.caseDetails.notFound');
     return (
       <Screen>
         <Card>
@@ -62,17 +64,17 @@ export default function CaseDetailsScreen() {
     <Screen>
       <Card>
         <AppText bold size="title">
-          {item.company || t('caseDetails.noCompany')}
+          {item.company || t('fix.caseDetails.noCompany')}
         </AppText>
         <AppText bold size="subtitle" style={styles.amount}>
           {parsedAmount !== null
             ? showRupees(parsedAmount)
-            : t('caseDetails.noAmount')}
+            : t('fix.caseDetails.noAmount')}
         </AppText>
         <AppText size="caption" style={styles.badge}>
           {days !== null
-            ? `Day ${days} ${t('caseDetails.dayOfYourCase')}`
-            : t('caseDetails.dateMissing')}
+            ? `${t('fix.caseDetails.dayCount')} ${days} ${t('fix.caseDetails.dayOfYourCase')}`
+            : t('fix.caseDetails.dateMissing')}
         </AppText>
       </Card>
 

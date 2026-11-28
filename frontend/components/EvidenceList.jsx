@@ -23,11 +23,11 @@ export default function EvidenceList({
     <Card>
       <View style={styles.header}>
         <AppText bold size="subtitle">
-          {t('caseDetails.evidenceTitle')}
+          {t('fix.caseDetails.evidenceTitle')}
         </AppText>
         {!loading && list.length > 0 ? (
           <AppText size="caption">
-            {readyCount} of {list.length} {t('caseDetails.evidenceReady')}
+            {`${readyCount} ${t('fix.caseDetails.evidenceOf')} ${list.length} ${t('fix.caseDetails.evidenceReady')}`}
           </AppText>
         ) : null}
       </View>
@@ -37,7 +37,7 @@ export default function EvidenceList({
         </AppText>
       ) : list.length === 0 ? (
         <AppText size="body" style={styles.info}>
-          {t('caseDetails.noEvidence')}
+          {t('fix.caseDetails.noEvidence')}
         </AppText>
       ) : (
         list.map((e, idx) => (

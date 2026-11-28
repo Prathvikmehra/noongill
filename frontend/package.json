@@ -7,7 +7,8 @@
     "android": "expo start --android",
     "lint": "eslint .",
     "sync-content": "node scripts/sync-content.js",
-    "check-content": "node scripts/check-content.js"
+    "check-content": "node scripts/check-content.js",
+    "check-strings": "node scripts/check-strings.js"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",

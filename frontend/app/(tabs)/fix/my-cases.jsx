@@ -40,42 +40,42 @@ export default function MyCasesScreen() {
     <Screen>
       <Card>
         <AppText bold size="title">
-          {t('myCases.title')}
+          {t('fix.myCases.title')}
         </AppText>
         <AppText size="body" style={styles.subtitle}>
-          {t('myCases.subtitle')}
+          {t('fix.myCases.subtitle')}
         </AppText>
       </Card>
 
       {!loaded ? (
         <Card>
-          <AppText size="body">{t('myCases.loading')}</AppText>
+          <AppText size="body">{t('fix.myCases.loading')}</AppText>
         </Card>
       ) : cases.length === 0 ? (
         <Card>
           <AppText bold size="subtitle">
-            {t('myCases.emptyTitle')}
+            {t('fix.myCases.emptyTitle')}
           </AppText>
           <AppText size="body" style={styles.emptyDesc}>
-            {t('myCases.emptySubtitle')}
+            {t('fix.myCases.emptySubtitle')}
           </AppText>
           <Button
             onPress={() => router.push('/fix/new-case')}
-            title={t('myCases.startCase')}
+            title={t('fix.myCases.startCase')}
             variant="primary"
           />
         </Card>
       ) : (
         <>
           <AppText bold size="subtitle" style={styles.sectionTitle}>
-            {t('myCases.inProgress')} ({inProgress.length})
+            {t('fix.myCases.inProgress')} ({inProgress.length})
           </AppText>
           {inProgress.map(renderCard)}
 
           {resolved.length > 0 && (
             <>
               <AppText bold size="subtitle" style={styles.sectionTitle}>
-                {t('myCases.resolved')} ({resolved.length})
+                {t('fix.myCases.resolved')} ({resolved.length})
               </AppText>
               {resolved.map(renderCard)}
             </>

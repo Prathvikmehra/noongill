@@ -8,17 +8,35 @@ import AppText from './AppText';
 import colors from '../data/colors';
 import { t } from '../data/strings';
 
-const BOXES = [
-  { key: 'd', label: 'Day', max: 2, ph: 'DD', flex: 1 },
-  { key: 'm', label: 'Month', max: 2, ph: 'MM', flex: 1 },
-  { key: 'y', label: 'Year', max: 4, ph: 'YYYY', flex: 1.4 },
-];
-
 export default function DateInputBoxes({ parts, onChangePart, isInvalid }) {
+  const boxes = [
+    {
+      key: 'd',
+      label: t('fix.dateField.dayLabel'),
+      max: 2,
+      ph: t('fix.dateField.dayPlaceholder'),
+      flex: 1,
+    },
+    {
+      key: 'm',
+      label: t('fix.dateField.monthLabel'),
+      max: 2,
+      ph: t('fix.dateField.monthPlaceholder'),
+      flex: 1,
+    },
+    {
+      key: 'y',
+      label: t('fix.dateField.yearLabel'),
+      max: 4,
+      ph: t('fix.dateField.yearPlaceholder'),
+      flex: 1.4,
+    },
+  ];
+
   return (
     <View style={styles.customBox}>
       <View style={styles.boxesRow}>
-        {BOXES.map((b) => (
+        {boxes.map((b) => (
           <View key={b.key} style={{ flex: b.flex }}>
             <AppText size="caption">{b.label}</AppText>
             <TextInput
@@ -34,7 +52,7 @@ export default function DateInputBoxes({ parts, onChangePart, isInvalid }) {
       </View>
       {isInvalid && (
         <AppText size="caption" style={styles.error}>
-          {t('dateField.invalidError')}
+          {t('fix.dateField.invalidError')}
         </AppText>
       )}
     </View>

@@ -35,13 +35,22 @@ export default function FixStackLayout() {
       <Stack.Screen
         name="index"
         options={{
-          title: `${t('common.appName')} - ${t('tabs.fix')}`,
+          title: `${t('common.appName')} - ${t('common.tabs.fix')}`,
           headerRight: () => <SettingsButton />,
         }}
       />
-      <Stack.Screen name="new-case" options={{ title: t('newCase.title') }} />
-      <Stack.Screen name="case" options={{ title: t('caseDetails.title') }} />
-      <Stack.Screen name="my-cases" options={{ title: t('myCases.title') }} />
+      <Stack.Screen
+        name="new-case"
+        options={{ title: t('fix.newCase.title') }}
+      />
+      <Stack.Screen
+        name="case"
+        options={{ title: t('fix.caseDetails.title') }}
+      />
+      <Stack.Screen
+        name="my-cases"
+        options={{ title: t('fix.myCases.title') }}
+      />
     </Stack>
   );
 }

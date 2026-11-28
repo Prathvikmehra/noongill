@@ -55,7 +55,7 @@ export default function FixHomeScreen() {
           <AppText bold size="body" style={styles.openText}>
             {openCases.length === 1
               ? t('fix.openCasesSingle')
-              : `You have ${openCases.length} ${t('fix.openCasesPlural')}`}
+              : `${t('fix.openCasesManyPrefix')} ${openCases.length} ${t('fix.openCasesPlural')}`}
           </AppText>
         </TouchableOpacity>
       )}

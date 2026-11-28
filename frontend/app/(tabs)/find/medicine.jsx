@@ -23,31 +23,31 @@ export default function MedicineTrackerScreen() {
     <Screen>
       <Card>
         <AppText bold size="title">
-          {t('medicine.title')}
+          {t('find.medicine.title')}
         </AppText>
         <AppText size="body" style={styles.subtitle}>
-          {t('medicine.subtitle')}
+          {t('find.medicine.subtitle')}
         </AppText>
       </Card>
 
       <Field
-        label={t('medicine.medicineLabel')}
+        label={t('find.medicine.medicineLabel')}
         onChangeText={setMedicineName}
-        placeholder={t('medicine.medicinePlaceholder')}
+        placeholder={t('find.medicine.medicinePlaceholder')}
         value={medicineName}
       />
 
       <Field
         keyboardType="numeric"
-        label={t('medicine.costLabel')}
+        label={t('find.medicine.costLabel')}
         onChangeText={setMonthlyCost}
-        placeholder={t('medicine.costPlaceholder')}
+        placeholder={t('find.medicine.costPlaceholder')}
         value={monthlyCost}
       />
 
       <Button
         onPress={handleAdd}
-        title={t('medicine.addButton')}
+        title={t('find.medicine.addButton')}
         variant="primary"
       />
     </Screen>

@@ -9,12 +9,6 @@ import colors from '../data/colors';
 import { t } from '../data/strings';
 
 const ISSUES = ['refund', 'fraud', 'bank', 'insurance'];
-const FRAUD_CHOICES = [
-  { id: 'hour', label: 'In the last hour' },
-  { id: 'today', label: 'Earlier today' },
-  { id: 'yesterday', label: 'Yesterday' },
-  { id: 'earlier', label: 'More than 2 days ago' },
-];
 
 export default function IssueSelector({
   issue,
@@ -22,10 +16,17 @@ export default function IssueSelector({
   fraudWhen,
   onSelectFraudWhen,
 }) {
+  const fraudChoices = [
+    { id: 'hour', label: t('fix.newCase.fraudWhenOptions.hour') },
+    { id: 'today', label: t('fix.newCase.fraudWhenOptions.today') },
+    { id: 'yesterday', label: t('fix.newCase.fraudWhenOptions.yesterday') },
+    { id: 'earlier', label: t('fix.newCase.fraudWhenOptions.earlier') },
+  ];
+
   return (
     <View style={styles.container}>
       <AppText bold size="caption" style={styles.label}>
-        {t('newCase.selectIssue')}
+        {t('fix.newCase.selectIssue')}
       </AppText>
       <View style={styles.row}>
         {ISSUES.map((key) => (
@@ -44,10 +45,10 @@ export default function IssueSelector({
       {issue === 'fraud' ? (
         <View style={styles.fraudBlock}>
           <AppText bold size="caption" style={styles.label}>
-            {t('newCase.fraudWhenTitle')}
+            {t('fix.newCase.fraudWhenTitle')}
           </AppText>
           <View style={styles.row}>
-            {FRAUD_CHOICES.map((f) => (
+            {fraudChoices.map((f) => (
               <TouchableOpacity
                 key={f.id}
                 onPress={() => onSelectFraudWhen(f.id)}

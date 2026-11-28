@@ -15,7 +15,7 @@ export default function Timeline({ steps, active, loading }) {
   return (
     <Card>
       <AppText bold size="subtitle">
-        {t('caseDetails.escalationTitle')}
+        {t('fix.caseDetails.escalationTitle')}
       </AppText>
       {loading ? (
         <AppText size="body" style={styles.info}>
@@ -23,23 +23,23 @@ export default function Timeline({ steps, active, loading }) {
         </AppText>
       ) : list.length === 0 ? (
         <AppText size="body" style={styles.info}>
-          {t('caseDetails.stepsNotLoaded')}
+          {t('fix.caseDetails.stepsNotLoaded')}
         </AppText>
       ) : (
         list.map((s, idx) => {
           const isDone = active && s.dayOffset < active.dayOffset;
           const isNow = active && s.id === active.id;
           const mark = isDone
-            ? t('caseDetails.timelineDone')
+            ? t('fix.caseDetails.timelineDone')
             : isNow
-              ? t('caseDetails.timelineNow')
-              : t('caseDetails.timelineUpcoming');
+              ? t('fix.caseDetails.timelineNow')
+              : t('fix.caseDetails.timelineUpcoming');
           return (
             <View key={s.id || idx} style={styles.row}>
               <View style={[styles.dot, isNow && styles.dotActive]} />
               <View style={styles.content}>
                 <AppText bold size="body">
-                  {s.who} (Day {s.dayOffset}+)
+                  {s.who} ({t('fix.caseDetails.dayCount')} {s.dayOffset}+)
                 </AppText>
                 <AppText size="caption" style={styles.status}>
                   [{mark}]

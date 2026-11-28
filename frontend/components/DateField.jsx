@@ -15,9 +15,9 @@ export default function DateField({ value, onChangeDate }) {
   const [parts, setParts] = useState({ d: '', m: '', y: '' });
 
   const presets = [
-    { label: t('dateField.today'), val: todayText() },
-    { label: t('dateField.yesterday'), val: addDays(todayText(), -1) },
-    { label: t('dateField.weekAgo'), val: addDays(todayText(), -7) },
+    { label: t('fix.dateField.today'), val: todayText() },
+    { label: t('fix.dateField.yesterday'), val: addDays(todayText(), -1) },
+    { label: t('fix.dateField.weekAgo'), val: addDays(todayText(), -7) },
   ];
 
   const onPreset = (val) => {
@@ -43,7 +43,7 @@ export default function DateField({ value, onChangeDate }) {
   return (
     <View style={styles.container}>
       <AppText bold size="caption" style={styles.label}>
-        {t('newCase.labels.date')}
+        {t('fix.newCase.labels.date')}
       </AppText>
       <View style={styles.chipsRow}>
         {presets.map((p) => (
@@ -65,7 +65,7 @@ export default function DateField({ value, onChangeDate }) {
           style={[styles.chip, isCustom && styles.chipActive]}
         >
           <AppText bold size="caption">
-            {t('dateField.pickDate')}
+            {t('fix.dateField.pickDate')}
           </AppText>
         </TouchableOpacity>
       </View>
