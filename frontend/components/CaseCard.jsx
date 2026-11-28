@@ -7,7 +7,7 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
 import colors from '../data/colors';
 import { t } from '../data/strings';
-import { todayText, daysBetween, isValidDate } from '../utils/dates';
+import { todayText, daysBetween, isValidDate, showDate } from '../utils/dates';
 import { showRupees, parseAmount } from '../utils/money';
 import { currentStep, daysToNext } from '../utils/steps';
 
@@ -20,16 +20,19 @@ export default function CaseCard({ item, ladder, laddersLoading, onPress }) {
   const active = currentStep(steps, days);
   const left = daysToNext(steps, days);
   const parsedAmount = parseAmount(item.amount);
+  const recoveredNum = parseAmount(item.recovered);
 
-  const nextLine = laddersLoading
-    ? t('common.loading')
-    : days === null
-      ? t('fix.myCases.dateMissing')
-      : !active
-        ? t('fix.caseDetails.stepsNotLoaded')
-        : left !== null
-          ? `${left} ${t('fix.caseDetails.days')} ${t('fix.caseDetails.toNextStep')}`
-          : t('fix.caseDetails.lastStep');
+  const statusLine = item.resolvedOn
+    ? `${t('fix.caseDetails.resolvedOn')} ${showDate(item.resolvedOn)}${recoveredNum !== null ? ` • ${t('fix.caseDetails.recoveredPrefix')} ${showRupees(recoveredNum)}` : ''}`
+    : laddersLoading
+      ? t('common.loading')
+      : days === null
+        ? t('fix.myCases.dateMissing')
+        : !active
+          ? t('fix.caseDetails.stepsNotLoaded')
+          : left !== null
+            ? `${left} ${t('fix.caseDetails.days')} ${t('fix.caseDetails.toNextStep')}`
+            : t('fix.caseDetails.lastStep');
 
   return (
     <TouchableOpacity onPress={onPress} style={styles.card}>
@@ -43,13 +46,16 @@ export default function CaseCard({ item, ladder, laddersLoading, onPress }) {
             : t('fix.caseDetails.noAmount')}
         </AppText>
       </View>
-      {active ? (
+      {!item.resolvedOn && active ? (
         <AppText size="body" style={styles.step}>
           {t('fix.myCases.currentStepPrefix')} {active.who}
         </AppText>
       ) : null}
-      <AppText size="caption" style={styles.next}>
-        {nextLine}
+      <AppText
+        size="caption"
+        style={item.resolvedOn ? styles.resolved : styles.next}
+      >
+        {statusLine}
       </AppText>
     </TouchableOpacity>
   );
@@ -73,4 +79,5 @@ const styles = StyleSheet.create({
   amount: { color: colors.primary },
   step: { marginTop: 6 },
   next: { marginTop: 4, color: colors.muted },
+  resolved: { marginTop: 6, color: colors.success },
 });

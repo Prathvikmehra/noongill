@@ -1,6 +1,6 @@
-// This file stores string definitions for the Fix workflow: new case, details, and case lists.
+// This file stores string definitions for the Fix home, new case, and my cases screens.
 // It exports a plain JavaScript object grouped by fix screens.
-// It is imported and merged by data/strings.js.
+// It is imported and merged with caseDetails by data/strings.js.
 
 const fix = {
   title: 'Fix a Problem',
@@ -13,6 +13,7 @@ const fix = {
   openCasesSingle: 'You have 1 open case',
   openCasesManyPrefix: 'You have',
   openCasesPlural: 'open cases',
+  recoveredSoFar: 'Recovered so far:',
   issues: {
     refund: 'Refund Delay',
     fraud: 'Online Fraud',
@@ -63,30 +64,6 @@ const fix = {
     monthPlaceholder: 'MM',
     yearPlaceholder: 'YYYY',
     invalidError: 'That date does not look right',
-  },
-  caseDetails: {
-    title: 'Action Plan',
-    loading: 'Loading case...',
-    notFound: 'Case not found',
-    noCompany: 'Name not entered',
-    noAmount: 'Amount not entered',
-    dateMissing: 'Start date not recorded',
-    stepsNotLoaded: 'Steps not loaded yet',
-    noEvidence: 'Checklist not loaded yet',
-    dayCount: 'Day',
-    dayOfYourCase: 'of your case',
-    doThisNow: 'Do this now',
-    nextStepIn: 'Next step in',
-    days: 'days',
-    toNextStep: 'to next step',
-    lastStep: 'This is the last step',
-    escalationTitle: 'Escalation Ladder',
-    evidenceTitle: 'Evidence checklist',
-    evidenceOf: 'of',
-    evidenceReady: 'ready',
-    timelineDone: 'Done',
-    timelineNow: 'Now',
-    timelineUpcoming: 'Upcoming',
   },
   myCases: {
     title: 'My Cases',
