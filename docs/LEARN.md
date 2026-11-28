@@ -3,8 +3,8 @@
 ## 1. Folder Map
 - `frontend/utils/CasesContext.jsx`: React Context managing the offline list of customer cases.
 - `frontend/utils/dates.js`, `money.js`, `steps.js`: Pure calendar, Rupee, and escalation helpers.
-- `frontend/utils/scripts.js`, `draft.js`, `links.js`: Call scripts, complaint drafts, and safe phone/browser links.
-- `frontend/components/`: Accessible UI blocks (`UrgentBanner`, `DoNowCard`, `CallScript`, `ResolveCard`, `DateField`, etc.).
+- `frontend/utils/scripts.js`, `draft.js`, `links.js`, `router.js`: Call scripts, complaint drafts, safe links, and keyword routing.
+- `frontend/components/`: Accessible UI blocks (`UrgentBanner`, `FraudShortcutCard`, `NewCaseStrip`, `DateField`, etc.).
 - `frontend/data/strings/`: Modular strings (`common.js`, `fix.js`, `caseDetails.js`, `find.js`, `settings.js`, `scripts.js`).
 - `frontend/scripts/`: Node checks (`sync-content.js`, `check-content.js`, `check-strings.js`).
 
@@ -29,7 +29,8 @@ React Context (`CasesContext.jsx`) acts as a global broadcast channel for state:
 
 ## 5. Glossary & New Concepts
 - **Context**: A React feature to share data across all screens without passing props through every layer.
-- **Route Parameters**: Key-value values passed in screen URLs (e.g., `/fix/case?id=123`) read via `useLocalSearchParams()`.
+- **Route Parameters**: Key-value values passed when opening a screen (like `issue`, `note`, `suggest`, and `fraudWhen` sent to `/fix/new-case`) and read via `useLocalSearchParams()`. They let one screen pre-fill the next screen without saving anything yet.
+- **Keyword Matching (`utils/router.js`)**: Scans plain text against lists of English, Hindi, and Gujarati keywords loaded from `keywords.json`. English words check whole-word boundaries so `'otp'` does not match `'hotpot'` and `'atm'` does not match `'treatment'`. Strong fraud signs win immediately so scams are caught early; weak fraud signs alongside another issue offer both choices calmly on the next screen.
 - **KeyboardAvoidingView**: A container that shifts layout upward when the keyboard opens so inputs remain visible.
 - **Linking**: React Native API (`Linking.openURL`) that passes `tel:` or `https:` addresses to the phone dialer or browser.
 - **Share**: React Native API (`Share.share`) that opens Android's native Share Sheet to send text via WhatsApp, email, or SMS.

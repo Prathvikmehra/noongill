@@ -1,6 +1,6 @@
 // This file displays the full-screen new problem case form with adaptive issue labels.
-// KeyboardAvoidingView with behavior undefined on Android allows the system window resize to work cleanly.
-// It uses Screen, Card, AppText, Field, Button, DateField, IssueSelector, and useCases.
+// KeyboardAvoidingView with behavior undefined on Android allows the system window resize cleanly.
+// It reads issue, note, suggest, and fraudWhen route parameters and renders a calm top strip.
 
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
@@ -8,35 +8,42 @@ import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
-import Field from '../../../components/Field';
 import Button from '../../../components/Button';
-import DateField from '../../../components/DateField';
 import IssueSelector from '../../../components/IssueSelector';
+import NewCaseFields from '../../../components/NewCaseFields';
+import NewCaseStrip from '../../../components/NewCaseStrip';
 import colors from '../../../data/colors';
 import { t } from '../../../data/strings';
 import { useCases } from '../../../utils/CasesContext';
-
-const SUFFIX = {
-  refund: 'Refund',
-  fraud: 'Fraud',
-  bank: 'Bank',
-  insurance: 'Insurance',
-};
+import useContent from '../../../utils/useContent';
+import {
+  getNewCaseStripMode,
+  ISSUE_SUFFIX,
+  parseNewCaseParams,
+} from '../../../utils/caseParams';
 
 export default function NewCaseScreen() {
   const params = useLocalSearchParams();
+  const parsed = parseNewCaseParams(params);
   const { addCase } = useCases();
-  const [form, setForm] = useState({
-    issue: SUFFIX[params.issue] ? params.issue : '',
-    company: '',
-    amount: '',
-    reference: '',
-    incidentDate: '',
-    fraudWhen: '',
-    note: params.note || '',
-  });
+  const { items: contacts } = useContent('contacts');
+  const cyberPhone = (contacts || []).find(
+    (c) => c.id === 'cybercrime-1930'
+  )?.phone;
+  const [dismissGuess, setDismissGuess] = useState(false);
+  const [form, setForm] = useState(parsed.initialForm);
+
   const set = (key) => (val) => setForm((prev) => ({ ...prev, [key]: val }));
-  const suffix = SUFFIX[form.issue] || 'Default';
+  const suffix = ISSUE_SUFFIX[form.issue] || 'Default';
+  const clearIssue = () => {
+    setDismissGuess(true);
+    setForm((prev) => ({ ...prev, issue: '', fraudWhen: '' }));
+  };
+  const stripMode = getNewCaseStripMode({
+    ...parsed,
+    currentIssue: form.issue,
+    dismissGuess,
+  });
   const handleSave = () => {
     const id = addCase(form);
     if (id) router.replace({ pathname: '/fix/case', params: { id } });
@@ -48,6 +55,13 @@ export default function NewCaseScreen() {
       style={styles.container}
     >
       <Screen>
+        <NewCaseStrip
+          candidates={parsed.suggestList}
+          issue={form.issue}
+          mode={stripMode}
+          onClearIssue={clearIssue}
+          phone={cyberPhone}
+        />
         <Card>
           <AppText bold size="title">
             {t('fix.newCase.title')}
@@ -56,40 +70,14 @@ export default function NewCaseScreen() {
             {t('fix.newCase.subtitle')}
           </AppText>
         </Card>
-
         <IssueSelector
           fraudWhen={form.fraudWhen}
+          highlighted={parsed.suggestList}
           issue={form.issue}
           onSelectFraudWhen={set('fraudWhen')}
           onSelectIssue={set('issue')}
         />
-
-        <Field
-          label={t(`fix.newCase.labels.company${suffix}`)}
-          onChangeText={set('company')}
-          value={form.company}
-        />
-        <Field
-          keyboardType="numeric"
-          label={t('fix.newCase.labels.amount')}
-          onChangeText={set('amount')}
-          value={form.amount}
-        />
-        <Field
-          label={t(`fix.newCase.labels.ref${suffix}`)}
-          onChangeText={set('reference')}
-          value={form.reference}
-        />
-        <DateField
-          onChangeDate={set('incidentDate')}
-          value={form.incidentDate}
-        />
-        <Field
-          label={t('fix.newCase.labels.note')}
-          onChangeText={set('note')}
-          value={form.note}
-        />
-
+        <NewCaseFields form={form} set={set} suffix={suffix} />
         {!form.issue ? (
           <AppText size="caption" style={styles.hint}>
             {t('fix.newCase.pickIssueHint')}

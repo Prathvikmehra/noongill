@@ -15,6 +15,7 @@ export default function IssueSelector({
   onSelectIssue,
   fraudWhen,
   onSelectFraudWhen,
+  highlighted = [],
 }) {
   const fraudChoices = [
     { id: 'hour', label: t('fix.newCase.fraudWhenOptions.hour') },
@@ -33,7 +34,11 @@ export default function IssueSelector({
           <TouchableOpacity
             key={key}
             onPress={() => onSelectIssue(key)}
-            style={[styles.chip, issue === key && styles.chipActive]}
+            style={[
+              styles.chip,
+              highlighted.includes(key) && styles.chipHighlighted,
+              issue === key && styles.chipActive,
+            ]}
           >
             <AppText bold size="caption">
               {t(`fix.issues.${key}`)}
@@ -78,6 +83,10 @@ const styles = StyleSheet.create({
     minHeight: 48,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  chipHighlighted: {
+    borderColor: colors.action,
+    borderWidth: 2,
   },
   chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
   fraudBlock: { marginTop: 4 },
