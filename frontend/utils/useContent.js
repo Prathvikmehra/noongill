@@ -1,16 +1,27 @@
 // This file provides a custom React hook to asynchronously load and subscribe to content.
-// It uses useState and useEffect from react and the loadContent helper from content.js.
-// It is used by screens to display up-to-date public guidance and update status.
+// It wraps loadContent in try/catch so a failure falls back to bundled JSON instead of crashing.
+// It uses useState and useEffect from react, loadContent from content.js, and bundled JSON files.
 
 import { useState, useEffect } from 'react';
 // Named import: uses curly braces { loadContent } to import an exact function by name rather than a default export.
 import { loadContent } from './content';
+import bundledContacts from '../data/content/contacts.json';
+import bundledLadders from '../data/content/ladders.json';
+import bundledPlaces from '../data/content/places.json';
+import bundledKeywords from '../data/content/keywords.json';
+
+const BUNDLED = {
+  contacts: bundledContacts,
+  ladders: bundledLadders,
+  places: bundledPlaces,
+  keywords: bundledKeywords,
+};
 
 export default function useContent(name) {
   const [data, setData] = useState({
     items: [],
     updatedOn: null,
-    source: 'bundled',
+    source: null,
     safetyTip: null,
   });
   const [loading, setLoading] = useState(true);
@@ -20,10 +31,31 @@ export default function useContent(name) {
 
     async function fetchContent() {
       setLoading(true);
-      const result = await loadContent(name);
-      if (isMounted) {
-        setData(result);
-        setLoading(false);
+      // Safety net: if loadContent crashes unexpectedly, catch the error, warn with the name,
+      // and return the real bundled JSON copy shipped inside the app so screens never crash.
+      try {
+        const result = await loadContent(name);
+        if (isMounted) {
+          setData(result);
+        }
+      } catch (err) {
+        console.warn(
+          `Failed to load content "${name}", using bundled copy:`,
+          err
+        );
+        const fallback = BUNDLED[name];
+        if (isMounted && fallback) {
+          setData({
+            items: fallback.items || [],
+            updatedOn: fallback.updatedOn || null,
+            source: 'bundled',
+            safetyTip: fallback.safetyTip || null,
+          });
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     }
 

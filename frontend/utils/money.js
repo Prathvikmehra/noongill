@@ -4,13 +4,17 @@
 
 // Examples:
 // showRupees(100000) -> '₹1,00,000'
-// showRupees(1500) -> '₹1,500'
+// showRupees(null) -> ''
 // parseAmount('₹ 1,50,000') -> 150000
 // parseAmount('abc') -> null
 
 export function showRupees(n) {
+  // Never invent ₹0 when a number is missing or invalid
+  if (n === null || n === undefined || n === '' || typeof n === 'boolean') {
+    return '';
+  }
   const num = Number(n);
-  if (isNaN(num)) return '₹0';
+  if (isNaN(num)) return '';
   return `₹${num.toLocaleString('en-IN')}`;
 }
 

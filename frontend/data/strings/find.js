@@ -11,6 +11,10 @@ const find = {
     title: 'Unclaimed Money Guide',
     subtitle:
       'Find forgotten bank accounts, matured insurance, PF, and shares.',
+    safetyTipTitle: 'SAFETY TIP',
+    portalsTitle: 'Official Portals',
+    loading: 'Loading official portals...',
+    notLoadedYet: 'Portals not loaded yet',
     personLabel: 'Family Member Name',
     personPlaceholder: 'e.g. Ramesh Sharma',
     searchButton: 'Track Claims for Person',

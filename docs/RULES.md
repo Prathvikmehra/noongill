@@ -13,3 +13,4 @@
 11. Report only real command output. Anything you did not run is "not tested". Never claim a push unless `git ls-remote origin` shows the hash. Never delete or weaken a test to make a change pass.
 12. FRESH-CLONE CHECK. Before reporting any task as done, clone the repo into a temporary folder OUTSIDE the project, run npm ci in frontend/ and backend/, run the checks there, then delete the temporary folder. Passing checks on your working copy proves nothing.
 13. Lint covers the whole frontend. A check that skips a folder proves nothing about that folder.
+14. NEVER SHOW A MADE-UP VALUE. If data is missing, say so in words. A fallback may only be real data that ships with the app (the bundled content), never a guess.

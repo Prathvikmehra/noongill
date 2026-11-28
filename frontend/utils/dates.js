@@ -5,7 +5,7 @@
 // Examples:
 // todayText() -> '2026-11-27'
 // isValidDate('2026-10-15') -> true; isValidDate('2026-02-31') -> false
-// daysBetween('2026-10-01', '2026-10-15') -> 14
+// daysBetween('2026-10-01', '2026-10-15') -> 14; daysBetween('', '2026-10-15') -> null
 // showDate('2026-10-15') -> '15 Oct 2026'
 // addDays('2026-10-15', 5) -> '2026-10-20'
 
@@ -71,7 +71,7 @@ export function isValidDate(text) {
 export function daysBetween(fromText, toText) {
   const from = parseParts(fromText);
   const to = parseParts(toText);
-  if (!from || !to) return 0;
+  if (!from || !to) return null;
   const utcFrom = Date.UTC(from.year, from.month - 1, from.day);
   const utcTo = Date.UTC(to.year, to.month - 1, to.day);
   const msDiff = utcTo - utcFrom;
@@ -80,13 +80,13 @@ export function daysBetween(fromText, toText) {
 
 export function showDate(text) {
   const parts = parseParts(text);
-  if (!parts || parts.month < 1 || parts.month > 12) return text || '';
+  if (!parts || parts.month < 1 || parts.month > 12) return '';
   return `${parts.day} ${MONTH_NAMES[parts.month - 1]} ${parts.year}`;
 }
 
 export function addDays(text, n) {
   const parts = parseParts(text);
-  if (!parts) return text;
+  if (!parts) return '';
   const dt = new Date(parts.year, parts.month - 1, parts.day + Number(n));
   const y = dt.getFullYear();
   const m = String(dt.getMonth() + 1).padStart(2, '0');

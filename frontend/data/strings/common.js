@@ -6,6 +6,8 @@ const common = {
   appName: 'Dastak',
   settings: 'Settings',
   back: 'Back',
+  loading: 'Loading...',
+  notLoadedYet: 'Not loaded yet',
   tabs: {
     fix: 'Fix',
     find: 'Find',

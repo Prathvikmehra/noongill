@@ -61,6 +61,13 @@ const fix = {
   },
   caseDetails: {
     title: 'Action Plan',
+    loading: 'Loading case...',
+    notFound: 'Case not found',
+    noCompany: 'Name not entered',
+    noAmount: 'Amount not entered',
+    dateMissing: 'Start date not recorded',
+    stepsNotLoaded: 'Steps not loaded yet',
+    noEvidence: 'Checklist not loaded yet',
     dayCount: 'Day',
     dayOfYourCase: 'of your case',
     doThisNow: 'Do this now',
@@ -78,6 +85,8 @@ const fix = {
     title: 'My Cases',
     subtitle:
       'All your open and past problem cases saved securely on your phone.',
+    loading: 'Loading saved cases...',
+    dateMissing: 'Start date not recorded',
     inProgress: 'In progress',
     resolved: 'Resolved',
     emptyTitle: 'No cases saved yet',

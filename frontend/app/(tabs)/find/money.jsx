@@ -14,7 +14,8 @@ import { t } from '../../../data/strings';
 
 export default function MoneyGuideScreen() {
   const [personName, setPersonName] = useState('');
-  const { items: places, safetyTip } = useContent('places');
+  const { items: places, safetyTip, loading } = useContent('places');
+  const list = Array.isArray(places) ? places : [];
 
   return (
     <Screen>
@@ -30,7 +31,7 @@ export default function MoneyGuideScreen() {
       {safetyTip ? (
         <Card>
           <AppText bold size="caption">
-            {'SAFETY TIP'}
+            {t('money.safetyTipTitle')}
           </AppText>
           <AppText size="body" style={styles.tipText}>
             {safetyTip}
@@ -40,18 +41,28 @@ export default function MoneyGuideScreen() {
 
       <Card>
         <AppText bold size="subtitle">
-          {'Official Portals'}
+          {t('money.portalsTitle')}
         </AppText>
-        {(places || []).map((place) => (
-          <View key={place.id} style={styles.placeItem}>
-            <AppText bold size="body">
-              {place.name}
-            </AppText>
-            <AppText size="caption" style={styles.placeCovers}>
-              {place.covers}
-            </AppText>
-          </View>
-        ))}
+        {loading ? (
+          <AppText size="body" style={styles.placeItem}>
+            {t('money.loading')}
+          </AppText>
+        ) : list.length === 0 ? (
+          <AppText size="body" style={styles.placeItem}>
+            {t('money.notLoadedYet')}
+          </AppText>
+        ) : (
+          list.map((place) => (
+            <View key={place.id} style={styles.placeItem}>
+              <AppText bold size="body">
+                {place.name}
+              </AppText>
+              <AppText size="caption" style={styles.placeCovers}>
+                {place.covers}
+              </AppText>
+            </View>
+          ))
+        )}
       </Card>
 
       <Field
@@ -71,16 +82,8 @@ export default function MoneyGuideScreen() {
 }
 
 const styles = StyleSheet.create({
-  subtitle: {
-    marginTop: 8,
-  },
-  tipText: {
-    marginTop: 4,
-  },
-  placeItem: {
-    marginTop: 8,
-  },
-  placeCovers: {
-    marginTop: 2,
-  },
+  subtitle: { marginTop: 8 },
+  tipText: { marginTop: 4 },
+  placeItem: { marginTop: 8 },
+  placeCovers: { marginTop: 2 },
 });

@@ -15,6 +15,13 @@ import IssueSelector from '../../../components/IssueSelector';
 import { t } from '../../../data/strings';
 import { useCases } from '../../../utils/CasesContext';
 
+const ISSUE_LABELS = {
+  refund: ['companyRefund', 'refRefund'],
+  fraud: ['companyFraud', 'refFraud'],
+  bank: ['companyBank', 'refBank'],
+  insurance: ['companyInsurance', 'refInsurance'],
+};
+
 export default function NewCaseScreen() {
   const params = useLocalSearchParams();
   const { addCase } = useCases();
@@ -27,27 +34,10 @@ export default function NewCaseScreen() {
   const [fraudWhen, setFraudWhen] = useState('');
   const [note, setNote] = useState(params.note || '');
 
-  const labelConfig = {
-    refund: {
-      c: t('newCase.labels.companyRefund'),
-      r: t('newCase.labels.refRefund'),
-    },
-    fraud: {
-      c: t('newCase.labels.companyFraud'),
-      r: t('newCase.labels.refFraud'),
-    },
-    bank: {
-      c: t('newCase.labels.companyBank'),
-      r: t('newCase.labels.refBank'),
-    },
-    insurance: {
-      c: t('newCase.labels.companyInsurance'),
-      r: t('newCase.labels.refInsurance'),
-    },
-  }[issue] || {
-    c: t('newCase.labels.companyDefault'),
-    r: t('newCase.labels.refDefault'),
-  };
+  const [companyKey, refKey] = ISSUE_LABELS[issue] || [
+    'companyDefault',
+    'refDefault',
+  ];
 
   const handleSave = () => {
     const id = addCase({
@@ -85,7 +75,7 @@ export default function NewCaseScreen() {
         />
 
         <Field
-          label={labelConfig.c}
+          label={t(`newCase.labels.${companyKey}`)}
           onChangeText={setCompany}
           value={company}
         />
@@ -96,7 +86,7 @@ export default function NewCaseScreen() {
           value={amount}
         />
         <Field
-          label={labelConfig.r}
+          label={t(`newCase.labels.${refKey}`)}
           onChangeText={setReference}
           value={reference}
         />

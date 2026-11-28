@@ -1,5 +1,5 @@
 // This file renders an individual problem case summary card with current step and deadline.
-// It uses TouchableOpacity, View, AppText from react-native, theme colors, and money/step helpers.
+// It uses TouchableOpacity, View, AppText from react-native, theme colors, and date/money/step helpers.
 // It is used by the My Cases list screen to navigate into active or resolved cases.
 
 import React from 'react';
@@ -7,30 +7,41 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
 import colors from '../data/colors';
 import { t } from '../data/strings';
-import { todayText, daysBetween } from '../utils/dates';
+import { todayText, daysBetween, isValidDate } from '../utils/dates';
 import { showRupees, parseAmount } from '../utils/money';
 import { currentStep, daysToNext } from '../utils/steps';
 
-export default function CaseCard({ item, ladder, onPress }) {
+export default function CaseCard({ item, ladder, laddersLoading, onPress }) {
   const steps = ladder ? ladder.steps : [];
-  const days = Math.max(
-    0,
-    daysBetween(item.createdOn || todayText(), todayText())
-  );
+  const rawDays = isValidDate(item.createdOn)
+    ? daysBetween(item.createdOn, todayText())
+    : null;
+  const days = rawDays !== null ? Math.max(0, rawDays) : null;
   const active = currentStep(steps, days);
   const left = daysToNext(steps, days);
+  const parsedAmount = parseAmount(item.amount);
+
+  const nextLine = laddersLoading
+    ? t('common.loading')
+    : days === null
+      ? t('myCases.dateMissing')
+      : !active
+        ? t('caseDetails.stepsNotLoaded')
+        : left !== null
+          ? `${left} ${t('caseDetails.days')} to next step`
+          : t('caseDetails.lastStep');
 
   return (
     <TouchableOpacity onPress={onPress} style={styles.card}>
       <View style={styles.header}>
         <AppText bold size="subtitle">
-          {item.company || t(`fix.issues.${item.issue}`)}
+          {item.company || t('caseDetails.noCompany')}
         </AppText>
-        {item.amount ? (
-          <AppText bold size="body" style={styles.amount}>
-            {showRupees(parseAmount(item.amount))}
-          </AppText>
-        ) : null}
+        <AppText bold size="body" style={styles.amount}>
+          {parsedAmount !== null
+            ? showRupees(parsedAmount)
+            : t('caseDetails.noAmount')}
+        </AppText>
       </View>
       {active ? (
         <AppText size="body" style={styles.step}>
@@ -38,9 +49,7 @@ export default function CaseCard({ item, ladder, onPress }) {
         </AppText>
       ) : null}
       <AppText size="caption" style={styles.next}>
-        {left > 0
-          ? `${left} ${t('caseDetails.days')} to next step`
-          : t('caseDetails.lastStep')}
+        {nextLine}
       </AppText>
     </TouchableOpacity>
   );

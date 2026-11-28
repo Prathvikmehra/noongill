@@ -13,6 +13,7 @@ const settings = {
   privacyBody:
     "The app contacts the server to check for updated helplines and guides; the server sees the phone's IP address (like any website) but receives zero information about cases, searches, medicines or people; all personal data stays on the phone.",
   updateInfo: 'Information last updated:',
+  notLoadedYet: 'Information last updated: not loaded yet',
   sourceInternet: 'from the internet',
   sourceSaved: 'saved on this phone',
   sourceBundled: 'built into the app',

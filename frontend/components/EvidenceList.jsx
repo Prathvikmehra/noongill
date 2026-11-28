@@ -10,8 +10,14 @@ import AppText from './AppText';
 import colors from '../data/colors';
 import { t } from '../data/strings';
 
-export default function EvidenceList({ evidenceList, evidenceMap, onToggle }) {
-  const readyCount = (evidenceList || []).filter((e) => evidenceMap[e]).length;
+export default function EvidenceList({
+  evidenceList,
+  evidenceMap,
+  loading,
+  onToggle,
+}) {
+  const list = Array.isArray(evidenceList) ? evidenceList : [];
+  const readyCount = list.filter((e) => evidenceMap[e]).length;
 
   return (
     <Card>
@@ -19,27 +25,38 @@ export default function EvidenceList({ evidenceList, evidenceMap, onToggle }) {
         <AppText bold size="subtitle">
           {t('caseDetails.evidenceTitle')}
         </AppText>
-        <AppText size="caption">
-          {readyCount} of {(evidenceList || []).length}{' '}
-          {t('caseDetails.evidenceReady')}
-        </AppText>
-      </View>
-      {(evidenceList || []).map((e, idx) => (
-        <TouchableOpacity
-          key={idx}
-          onPress={() => onToggle(e)}
-          style={styles.row}
-        >
-          <Ionicons
-            color={evidenceMap[e] ? colors.success : colors.muted}
-            name={evidenceMap[e] ? 'checkbox-outline' : 'square-outline'}
-            size={24}
-          />
-          <AppText size="body" style={styles.text}>
-            {e}
+        {!loading && list.length > 0 ? (
+          <AppText size="caption">
+            {readyCount} of {list.length} {t('caseDetails.evidenceReady')}
           </AppText>
-        </TouchableOpacity>
-      ))}
+        ) : null}
+      </View>
+      {loading ? (
+        <AppText size="body" style={styles.info}>
+          {t('common.loading')}
+        </AppText>
+      ) : list.length === 0 ? (
+        <AppText size="body" style={styles.info}>
+          {t('caseDetails.noEvidence')}
+        </AppText>
+      ) : (
+        list.map((e, idx) => (
+          <TouchableOpacity
+            key={idx}
+            onPress={() => onToggle(e)}
+            style={styles.row}
+          >
+            <Ionicons
+              color={evidenceMap[e] ? colors.success : colors.muted}
+              name={evidenceMap[e] ? 'checkbox-outline' : 'square-outline'}
+              size={24}
+            />
+            <AppText size="body" style={styles.text}>
+              {e}
+            </AppText>
+          </TouchableOpacity>
+        ))
+      )}
     </Card>
   );
 }
@@ -51,6 +68,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 8,
   },
+  info: { color: colors.muted },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

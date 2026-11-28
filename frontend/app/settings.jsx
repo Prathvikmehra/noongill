@@ -13,14 +13,22 @@ import useContent from '../utils/useContent';
 import { t } from '../data/strings';
 
 export default function SettingsScreen() {
-  const { updatedOn, source } = useContent('contacts');
+  const { updatedOn, source, loading } = useContent('contacts');
 
   const sourceLabel =
     source === 'network'
       ? t('settings.sourceInternet')
       : source === 'cache'
         ? t('settings.sourceSaved')
-        : t('settings.sourceBundled');
+        : source === 'bundled'
+          ? t('settings.sourceBundled')
+          : null;
+
+  // Show the update line only once content finishes loading and has a real date
+  const statusText =
+    loading || !updatedOn || !sourceLabel
+      ? t('settings.notLoadedYet')
+      : `${t('settings.updateInfo')} ${updatedOn} (${sourceLabel})`;
 
   return (
     <Screen>
@@ -29,7 +37,7 @@ export default function SettingsScreen() {
           {t('settings.title')}
         </AppText>
         <AppText size="body" style={styles.subtitle}>
-          {t('settings.updateInfo')} {updatedOn || '2026-03-31'} ({sourceLabel})
+          {statusText}
         </AppText>
       </Card>
 
@@ -61,10 +69,6 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  subtitle: {
-    marginTop: 8,
-  },
-  bodyText: {
-    marginTop: 6,
-  },
+  subtitle: { marginTop: 8 },
+  bodyText: { marginTop: 6 },
 });

@@ -9,39 +9,52 @@ import AppText from './AppText';
 import colors from '../data/colors';
 import { t } from '../data/strings';
 
-export default function Timeline({ steps, active }) {
+export default function Timeline({ steps, active, loading }) {
+  const list = Array.isArray(steps) ? steps : [];
+
   return (
     <Card>
       <AppText bold size="subtitle">
         {t('caseDetails.escalationTitle')}
       </AppText>
-      {(steps || []).map((s, idx) => {
-        const isDone = active && s.dayOffset < active.dayOffset;
-        const isNow = active && s.id === active.id;
-        const mark = isDone
-          ? t('caseDetails.timelineDone')
-          : isNow
-            ? t('caseDetails.timelineNow')
-            : t('caseDetails.timelineUpcoming');
-        return (
-          <View key={s.id || idx} style={styles.row}>
-            <View style={[styles.dot, isNow && styles.dotActive]} />
-            <View style={styles.content}>
-              <AppText bold size="body">
-                {s.who} (Day {s.dayOffset}+)
-              </AppText>
-              <AppText size="caption" style={styles.status}>
-                [{mark}]
-              </AppText>
+      {loading ? (
+        <AppText size="body" style={styles.info}>
+          {t('common.loading')}
+        </AppText>
+      ) : list.length === 0 ? (
+        <AppText size="body" style={styles.info}>
+          {t('caseDetails.stepsNotLoaded')}
+        </AppText>
+      ) : (
+        list.map((s, idx) => {
+          const isDone = active && s.dayOffset < active.dayOffset;
+          const isNow = active && s.id === active.id;
+          const mark = isDone
+            ? t('caseDetails.timelineDone')
+            : isNow
+              ? t('caseDetails.timelineNow')
+              : t('caseDetails.timelineUpcoming');
+          return (
+            <View key={s.id || idx} style={styles.row}>
+              <View style={[styles.dot, isNow && styles.dotActive]} />
+              <View style={styles.content}>
+                <AppText bold size="body">
+                  {s.who} (Day {s.dayOffset}+)
+                </AppText>
+                <AppText size="caption" style={styles.status}>
+                  [{mark}]
+                </AppText>
+              </View>
             </View>
-          </View>
-        );
-      })}
+          );
+        })
+      )}
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
+  info: { marginTop: 8, color: colors.muted },
   row: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   dot: {
     width: 10,

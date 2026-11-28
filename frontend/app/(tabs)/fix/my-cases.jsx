@@ -15,8 +15,8 @@ import { useCases } from '../../../utils/CasesContext';
 import useContent from '../../../utils/useContent';
 
 export default function MyCasesScreen() {
-  const { cases } = useCases();
-  const { items: ladders } = useContent('ladders');
+  const { cases, loaded } = useCases();
+  const { items: ladders, loading: laddersLoading } = useContent('ladders');
 
   const inProgress = (cases || []).filter((c) => !c.resolvedOn);
   const resolved = (cases || []).filter((c) => Boolean(c.resolvedOn));
@@ -28,6 +28,7 @@ export default function MyCasesScreen() {
         key={item.id}
         item={item}
         ladder={ladder}
+        laddersLoading={laddersLoading}
         onPress={() =>
           router.push({ pathname: '/fix/case', params: { id: item.id } })
         }
@@ -46,7 +47,11 @@ export default function MyCasesScreen() {
         </AppText>
       </Card>
 
-      {cases.length === 0 ? (
+      {!loaded ? (
+        <Card>
+          <AppText size="body">{t('myCases.loading')}</AppText>
+        </Card>
+      ) : cases.length === 0 ? (
         <Card>
           <AppText bold size="subtitle">
             {t('myCases.emptyTitle')}
