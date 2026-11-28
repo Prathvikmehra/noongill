@@ -10,8 +10,6 @@ const scripts = {
   nchCompanyLine: 'The order was placed with {company}.',
   referenceLine: 'The reference ID is {reference}.',
   incidentDateLine: 'The incident occurred on {date}.',
-  generalFallback1: 'I need to register this formal dispute on your helpline.',
-  generalFallback2: 'I have my account and transaction records ready to share.',
   cyber1930Closer:
     'Please help me record this complaint and write down the acknowledgement number. Also tell your bank. Reporting to 1930 does not replace telling your bank.',
   nchLanguagePreference: 'I would like to speak in Hindi or Gujarati.',

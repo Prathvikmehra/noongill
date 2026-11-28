@@ -47,9 +47,6 @@ export function buildScript(caseItem, step) {
     }
     if (reference) lines.push(fill(s.referenceLine, { reference }));
     if (date) lines.push(fill(s.incidentDateLine, { date }));
-    if (lines.length === 1) {
-      lines.push(s.generalFallback1, s.generalFallback2);
-    }
     if (!isCyber) lines.push(s.nchLanguagePreference);
     lines.push(isCyber ? s.cyber1930Closer : s.nch1915Closer);
     return lines;
