@@ -2,8 +2,8 @@
 
 ## 1. Folder Map
 - `frontend/utils/CasesContext.jsx`: React Context managing the offline list of customer cases.
-- `frontend/utils/PeopleContext.jsx`, `MoneyContext.jsx`, `moneySummary.js`: Shared household people list, per-person/place money records, and totals helper.
-- `frontend/utils/dates.js`, `money.js`, `steps.js`: Pure calendar, Rupee, and escalation helpers.
+- `frontend/utils/PeopleContext.jsx`, `MoneyContext.jsx`, `MedicineContext.jsx`: Shared household people, money records, and medicine logs.
+- `frontend/utils/dates.js`, `money.js`, `steps.js`, `medicineMath.js`: Pure calendar, Rupee, escalation, and medicine math helpers.
 - `frontend/utils/scripts.js`, `draft.js`, `links.js`, `router.js`: Call scripts, complaint drafts, safe links, and keyword routing.
 - `frontend/components/`: Accessible UI blocks (`UrgentBanner`, `FraudShortcutCard`, `NewCaseStrip`, `DateField`, etc.).
 - `frontend/data/strings/`: Modular strings (`common.js`, `fix.js`, `caseDetails.js`, `find.js`, `settings.js`, `scripts.js`).
@@ -35,6 +35,7 @@ React Context (`CasesContext.jsx`) acts as a global broadcast channel for state:
 - **Shared People List (`utils/PeopleContext.jsx`)**: Keeps one household list (`Me`, plus added relatives) in `AsyncStorage` so both Money radar and the upcoming Medicine saver share the same people without retyping names.
 - **Records Keyed by Person & Place (`utils/MoneyContext.jsx`)**: Stores money tracking as `{ [personId]: { [placeId]: { status, amount, note } } }`. Using a nested object instead of one flat list lets any screen look up one cell instantly and delete all records for one removed person in one step.
 - **Contacts Permission (`app/(tabs)/find/person.jsx`)**: Dastak never asks for Contacts access at startup. It explains in plain words first when you tap `Pick from contacts`, asks Android only for `READ_CONTACTS` (`WRITE_CONTACTS` is blocked in `app.json`), and saves only the chosen display name.
+- **Location Permission & `geo:` Links (`NearStoreCard.jsx`, `links.js`)**: Dastak asks only for approximate foreground location when you tap `Find a Jan Aushadhi store near me`. Instead of calling a maps API on our server or embedding a heavy map SDK, we hand off a `geo:lat,lng?q=...` (or `geo:0,0?q=...` fallback) link to Android's own maps app via `Linking.openURL` and never store or send coordinates.
 - **KeyboardAvoidingView**: A container that shifts layout upward when the keyboard opens so inputs remain visible.
 - **Linking**: React Native API (`Linking.openURL`) that passes `tel:` or `https:` addresses to the phone dialer or browser.
 - **Share**: React Native API (`Share.share`) that opens Android's native Share Sheet to send text via WhatsApp, email, or SMS.

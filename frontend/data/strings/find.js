@@ -80,15 +80,6 @@ const find = {
     pickFailed: 'Could not open contacts. You can type the name instead.',
     saveButton: 'Save person',
   },
-  medicine: {
-    title: 'Medicine Spending Tracker',
-    subtitle: 'Keep a private log of monthly pharmacy and medical expenses.',
-    medicineLabel: 'Medicine or Pharmacy Name',
-    medicinePlaceholder: 'e.g. Monthly BP medication',
-    costLabel: 'Monthly Cost (in Rupees)',
-    costPlaceholder: 'e.g. 450',
-    addButton: 'Add Expense Entry',
-  },
 };
 
 export default find;

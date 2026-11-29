@@ -6,13 +6,14 @@ import common from './strings/common.js';
 import fix from './strings/fix.js';
 import caseDetails from './strings/caseDetails.js';
 import find from './strings/find.js';
+import medicineStrings from './strings/medicine.js';
 import settings from './strings/settings.js';
 import scripts from './strings/scripts.js';
 
 const strings = {
   common,
   fix: { ...fix, caseDetails },
-  find,
+  find: { ...find, ...medicineStrings },
   settings,
   scripts,
 };

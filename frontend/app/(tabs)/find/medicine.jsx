@@ -1,61 +1,103 @@
-// This file enables users to log and monitor household recurring medicine expenses.
-// It uses useState from React, Screen, Card, AppText, Field, and Button.
-// It is accessed from the Find tab home screen to manage prescription budgets.
+// This file displays a person's medicine spending summary, safety notice, medicine list, and store links.
+// It uses PeopleContext, MedicineContext, useContent('contacts'), medicineMath.js, PeopleChips, and NearStoreCard.
+// Tapping + Add medicine or an existing card opens MedicineFormScreen for full-screen entry.
 
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
-import Field from '../../../components/Field';
 import Button from '../../../components/Button';
+import PeopleChips from '../../../components/PeopleChips';
+import MedicineCard from '../../../components/MedicineCard';
+import NearStoreCard from '../../../components/NearStoreCard';
+import colors from '../../../data/colors';
 import { t } from '../../../data/strings';
+import { usePeople } from '../../../utils/PeopleContext';
+import { useMedicines } from '../../../utils/MedicineContext';
+import useContent from '../../../utils/useContent';
+import { showRupees } from '../../../utils/money';
+import { totals } from '../../../utils/medicineMath';
 
-export default function MedicineTrackerScreen() {
-  const [medicineName, setMedicineName] = useState('');
-  const [monthlyCost, setMonthlyCost] = useState('');
+export default function MedicineScreen() {
+  const { personId: paramId } = useLocalSearchParams();
+  const { people } = usePeople();
+  const { medicines } = useMedicines();
+  const { items: contacts } = useContent('contacts');
+  const rawId = typeof paramId === 'string' ? paramId : 'me';
+  const selectedId = people.some((p) => p.id === rawId) ? rawId : 'me';
 
-  const handleAdd = () => {
-    // In future versions, this saves the medicine entry into local storage
-  };
+  const list = (medicines || []).filter((m) => m.personId === selectedId);
+  const summary = totals(list);
+  const janaushadhi = (contacts || []).find((c) => c.id === 'janaushadhi');
 
   return (
     <Screen>
-      <Card>
-        <AppText bold size="title">
-          {t('find.medicine.title')}
-        </AppText>
-        <AppText size="body" style={styles.subtitle}>
-          {t('find.medicine.subtitle')}
-        </AppText>
+      <PeopleChips
+        onAddPress={() => router.push('/find/person')}
+        onSelect={(id) => router.setParams({ personId: id })}
+        people={people}
+        selectedId={selectedId}
+      />
+      <Card style={styles.safetyCard}>
+        <AppText size="caption">{t('find.medicine.safetyNotice')}</AppText>
       </Card>
-
-      <Field
-        label={t('find.medicine.medicineLabel')}
-        onChangeText={setMedicineName}
-        placeholder={t('find.medicine.medicinePlaceholder')}
-        value={medicineName}
-      />
-
-      <Field
-        keyboardType="numeric"
-        label={t('find.medicine.costLabel')}
-        onChangeText={setMonthlyCost}
-        placeholder={t('find.medicine.costPlaceholder')}
-        value={monthlyCost}
-      />
-
+      {list.length > 0 ? (
+        <Card>
+          <AppText bold size="subtitle">
+            {`${t('find.medicine.spendingPrefix')} ${showRupees(summary.spend)} ${t('find.medicine.perMonthSuffix')}`}
+          </AppText>
+          {summary.saving > 0 ? (
+            <>
+              <AppText size="body" style={styles.savingLine}>
+                {`${t('find.medicine.couldSavePrefix')} ${showRupees(summary.saving)} ${t('find.medicine.perMonthSuffix')}`}
+              </AppText>
+              <AppText size="caption" style={styles.sub}>
+                {`${t('find.medicine.yearlyDiffPrefix')} ${showRupees(summary.yearlySaving)}`}
+              </AppText>
+            </>
+          ) : null}
+        </Card>
+      ) : (
+        <Card>
+          <AppText bold size="subtitle">
+            {t('find.medicine.emptyTitle')}
+          </AppText>
+          <AppText size="caption" style={styles.sub}>
+            {t('find.medicine.emptySubtitle')}
+          </AppText>
+        </Card>
+      )}
+      {list.map((med) => (
+        <MedicineCard
+          key={med.id}
+          med={med}
+          onPress={() =>
+            router.push({
+              pathname: '/find/medicine-form',
+              params: { personId: selectedId, medicineId: med.id },
+            })
+          }
+        />
+      ))}
       <Button
-        onPress={handleAdd}
+        onPress={() =>
+          router.push({
+            pathname: '/find/medicine-form',
+            params: { personId: selectedId },
+          })
+        }
         title={t('find.medicine.addButton')}
         variant="primary"
       />
+      <NearStoreCard contact={janaushadhi} />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  subtitle: {
-    marginTop: 8,
-  },
+  safetyCard: { borderColor: colors.primary },
+  savingLine: { marginTop: 4, color: colors.success },
+  sub: { marginTop: 4, color: colors.muted },
 });

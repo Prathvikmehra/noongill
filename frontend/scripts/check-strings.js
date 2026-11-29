@@ -1,6 +1,6 @@
-// This script scans app/, components/, and utils/ for t('...') calls and verifies every key exists.
-// It uses Node fs, path, url modules and dynamically imports the ES module data/strings.js.
-// It is run via "npm run check-strings" to prevent raw key paths from appearing on screen.
+// This script checks all t('...') calls in code and bans unsafe wording across data/strings/*.js.
+// It uses Node fs, path, url modules and dynamically imports data/strings modules.
+// Run "npm run check-strings" to catch missing keys and prohibited medicine-switching phrases.
 
 const fs = require('fs');
 const path = require('path');
@@ -8,8 +8,8 @@ const { pathToFileURL } = require('url');
 
 const ROOT = path.resolve(__dirname, '..');
 const FOLDERS = ['app', 'components', 'utils'];
+const BANNED = /\b(cheaper|alternative|replace|switch to|substitute)\b/i;
 
-// Recursively collect all .js and .jsx files inside a directory
 function collectFiles(dir) {
   if (!fs.existsSync(dir)) return [];
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -23,29 +23,42 @@ function collectFiles(dir) {
   return list;
 }
 
-// Walk down the nested strings object using dot-separated parts like 'fix.dateField.today'
 function resolveKey(strings, keyPath) {
   let current = strings;
   for (const part of keyPath.split('.')) {
     if (current && typeof current === 'object' && part in current) {
       current = current[part];
-    } else {
-      return undefined;
-    }
+    } else return undefined;
   }
   return current;
 }
 
-// Convert a character index in source text into a 1-based line number
-function lineAt(text, index) {
-  return text.slice(0, index).split('\n').length;
+function scanObject(obj, file, prefix, hits) {
+  for (const [key, val] of Object.entries(obj || {})) {
+    const keyPath = prefix ? `${prefix}.${key}` : key;
+    if (typeof val === 'string') {
+      const m = BANNED.exec(val);
+      if (m) hits.push({ file, key: keyPath, word: m[0] });
+    } else if (val && typeof val === 'object') {
+      scanObject(val, file, keyPath, hits);
+    }
+  }
+}
+
+async function checkBannedWords() {
+  const dir = path.join(ROOT, 'data', 'strings');
+  const files = collectFiles(dir);
+  const hits = [];
+  for (const full of files) {
+    const mod = await import(pathToFileURL(full).href);
+    scanObject(mod.default, path.basename(full), '', hits);
+  }
+  return hits;
 }
 
 async function main() {
-  // Dynamic import lets a CommonJS script load our ES module strings.js cleanly
   const stringsUrl = pathToFileURL(path.join(ROOT, 'data/strings.js')).href;
   const { default: strings } = await import(stringsUrl);
-
   const files = FOLDERS.flatMap((f) => collectFiles(path.join(ROOT, f)));
   const callRegex = /\bt\(\s*(['"`])([\s\S]*?)\1\s*\)/g;
   const missing = [];
@@ -57,15 +70,13 @@ async function main() {
     const text = fs.readFileSync(file, 'utf8');
     let match;
     while ((match = callRegex.exec(text)) !== null) {
-      const quote = match[1];
       const expr = match[2].trim();
-      const line = lineAt(text, match.index);
-      if (quote === '`' && expr.includes('${')) {
+      const line = text.slice(0, match.index).split('\n').length;
+      if (match[1] === '`' && expr.includes('${')) {
         dynamic.push({ rel, line, expr });
       } else {
         checked += 1;
-        const val = resolveKey(strings, expr);
-        if (typeof val !== 'string') {
+        if (typeof resolveKey(strings, expr) !== 'string') {
           missing.push({ rel, line, expr });
         }
       }
@@ -78,13 +89,14 @@ async function main() {
   for (const m of missing) {
     console.error(`Missing string: ${m.rel}:${m.line} -> ${m.expr}`);
   }
+  const bannedHits = await checkBannedWords();
+  for (const b of bannedHits) {
+    console.error(`Forbidden word "${b.word}" in ${b.file} -> ${b.key}`);
+  }
   console.log(
     `Checked ${checked} string paths (${dynamic.length} dynamic, not checked).`
   );
-
-  if (missing.length > 0) {
-    process.exit(1);
-  }
+  if (missing.length > 0 || bannedHits.length > 0) process.exit(1);
 }
 
 main();

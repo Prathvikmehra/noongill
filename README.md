@@ -26,10 +26,10 @@ Dastak ("a knock on the door") is an Android-first helper app for Indian househo
 
 ## Structure
 - `frontend/app/(tabs)/fix/`: Full offline complaint tracking and escalation workflows.
-- `frontend/app/(tabs)/find/`: Unclaimed money radar (`money.jsx`, `place.jsx`, `person.jsx`) and medicine tracker.
-- `frontend/components/`: Accessible UI elements (`DateField.jsx`, `PeopleChips.jsx`, `PlaceGuideCard.jsx`, >=48dp targets).
-- `frontend/data/strings/`: Modular string definitions (`common`, `fix`, `caseDetails`, `find`, `settings`, `scripts`).
-- `frontend/utils/`: `CasesContext`, `PeopleContext`, `MoneyContext`, `moneySummary`, `router`, dates, money, and 3-tier content loader.
+- `frontend/app/(tabs)/find/`: Unclaimed money radar (`money.jsx`, `place.jsx`, `person.jsx`) and medicine saver (`medicine.jsx`, `medicine-form.jsx`).
+- `frontend/components/`: Accessible UI elements (`DateField.jsx`, `PeopleChips.jsx`, `MedicineCard.jsx`, `NearStoreCard.jsx`, >=48dp targets).
+- `frontend/data/strings/`: Modular string definitions (`common`, `fix`, `caseDetails`, `find`, `medicine`, `settings`, `scripts`).
+- `frontend/utils/`: `CasesContext`, `PeopleContext`, `MoneyContext`, `MedicineContext`, `medicineMath`, `moneySummary`, `router`, dates, money.
 - `backend/content/`: Verified source of truth for helplines, ladders, and guides.
 
 ## Running the Project

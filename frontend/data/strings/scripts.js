@@ -11,7 +11,7 @@ const scripts = {
   referenceLine: 'The reference ID is {reference}.',
   incidentDateLine: 'The incident occurred on {date}.',
   cyber1930Closer:
-    'Please help me record this complaint and write down the acknowledgement number. Also tell your bank. Reporting to 1930 does not replace telling your bank.',
+    'Please help me record this complaint and write down the acknowledgement number. Also tell your bank. Reporting to 1930 is separate from telling your bank.',
   nchLanguagePreference: 'I would like to speak in Hindi or Gujarati.',
   nch1915Closer:
     'Please help me register this complaint with the National Consumer Helpline.',

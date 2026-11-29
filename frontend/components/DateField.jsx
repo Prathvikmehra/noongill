@@ -10,15 +10,21 @@ import colors from '../data/colors';
 import { t } from '../data/strings';
 import { todayText, addDays, isValidDate } from '../utils/dates';
 
-export default function DateField({ value, onChangeDate }) {
-  const [isCustom, setIsCustom] = useState(false);
-  const [parts, setParts] = useState({ d: '', m: '', y: '' });
+function initialParts(val) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val || '');
+  return m ? { y: m[1], m: m[2], d: m[3] } : { d: '', m: '', y: '' };
+}
 
+export default function DateField({ value, onChangeDate, label }) {
   const presets = [
     { label: t('fix.dateField.today'), val: todayText() },
     { label: t('fix.dateField.yesterday'), val: addDays(todayText(), -1) },
     { label: t('fix.dateField.weekAgo'), val: addDays(todayText(), -7) },
   ];
+  const [isCustom, setIsCustom] = useState(
+    () => Boolean(value) && !presets.some((p) => p.val === value)
+  );
+  const [parts, setParts] = useState(() => initialParts(value));
 
   const onPreset = (val) => {
     setIsCustom(false);
@@ -43,7 +49,7 @@ export default function DateField({ value, onChangeDate }) {
   return (
     <View style={styles.container}>
       <AppText bold size="caption" style={styles.label}>
-        {t('fix.newCase.labels.date')}
+        {label || t('fix.newCase.labels.date')}
       </AppText>
       <View style={styles.chipsRow}>
         {presets.map((p) => (

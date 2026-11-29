@@ -1,10 +1,11 @@
-// This file shares the household people list across the Money radar and upcoming medicine tracker.
-// People persist under the key 'people' via AsyncStorage; removing a person also deletes money records.
-// It uses createContext, useContext, useState, useEffect, loadData/saveData, and useMoney.
+// This file shares the household people list across the Money radar and Medicine saver screens.
+// People persist under 'people' via AsyncStorage; removing a person deletes their money and medicines.
+// It uses createContext, useContext, useState, useEffect, storage.js, useMoney, and useMedicines.
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { loadData, saveData } from './storage';
 import { useMoney } from './MoneyContext';
+import { useMedicines } from './MedicineContext';
 
 const STORAGE_KEY = 'people';
 const DEFAULT_PEOPLE = [{ id: 'me', name: 'Me', relation: 'me' }];
@@ -15,6 +16,7 @@ export function PeopleProvider({ children }) {
   const [people, setPeople] = useState(DEFAULT_PEOPLE);
   const [loaded, setLoaded] = useState(false);
   const { removePersonRecords } = useMoney();
+  const { removePersonMedicines } = useMedicines();
 
   // Load saved household members on startup; fall back to Me if empty.
   useEffect(() => {
@@ -50,6 +52,7 @@ export function PeopleProvider({ children }) {
     if (!id || id === 'me') return;
     setPeople((prev) => prev.filter((item) => item.id !== id));
     removePersonRecords(id);
+    removePersonMedicines(id);
   };
 
   return (

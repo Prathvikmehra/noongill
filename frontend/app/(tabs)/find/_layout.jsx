@@ -46,6 +46,10 @@ export default function FindStackLayout() {
         name="medicine"
         options={{ title: t('find.medicine.title') }}
       />
+      <Stack.Screen
+        name="medicine-form"
+        options={{ title: t('find.medicineForm.addTitle') }}
+      />
     </Stack>
   );
 }
