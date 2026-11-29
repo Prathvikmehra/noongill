@@ -1,23 +1,78 @@
-// This file stores string definitions for the Find tab, money guide, and medicine tracker.
-// It exports a plain JavaScript object for find screens.
-// It is imported and merged by data/strings.js.
+// This file stores string definitions for the Find tab, money radar, place guide, add person, and medicine screens.
+// It exports a plain JavaScript object merged into data/strings.js.
+// Keeping every string here supports future Hindi and Gujarati translations cleanly.
 
 const find = {
   title: 'Find What You Are Owed',
-  subtitle: 'Search for forgotten money and track household medicine expenses.',
-  moneyButton: 'Check Unclaimed Money',
-  medicineButton: 'Track Medicine Spending',
+  subtitle: 'Track searches for forgotten money and private medicine spending.',
+  moneyButton: 'Open Money radar',
+  medicineButton: 'Open Medicine saver',
+  radarCardTitle: 'Money radar',
+  radarCheckedPrefix: 'Checked',
+  radarOfWord: 'of',
+  radarPlacesWord: 'places',
+  radarFoundPrefix: 'Found so far',
+  radarReceivedPrefix: 'Received',
+  radarLoading: 'Loading place coverage...',
+  medicineCardTitle: 'Medicine saver',
+  medicineCardSubtitle: 'Keep a private log of household medicine spending.',
   money: {
-    title: 'Unclaimed Money Guide',
-    subtitle:
-      'Find forgotten bank accounts, matured insurance, PF, and shares.',
+    title: 'Money radar',
+    subtitle: 'Track where each family member has checked for forgotten money.',
     safetyTipTitle: 'SAFETY TIP',
-    portalsTitle: 'Official Portals',
-    loading: 'Loading official portals...',
-    notLoadedYet: 'Portals not loaded yet',
-    personLabel: 'Family Member Name',
-    personPlaceholder: 'e.g. Ramesh Sharma',
-    searchButton: 'Track Claims for Person',
+    addPersonChip: '+ Add person',
+    passedNote:
+      "Claiming usually needs a death certificate and proof that you are the nominee or legal heir. Check each place's rules.",
+    loading: 'Loading official places...',
+    notLoadedYet: 'Places not loaded yet',
+    statuses: {
+      notChecked: 'Not checked yet',
+      nothing: 'Checked, found nothing',
+      found: 'Found money',
+      claimStarted: 'Claim started',
+      received: 'Money received',
+    },
+  },
+  place: {
+    title: 'Place Details',
+    coversTitle: 'What it covers',
+    keepReadyTitle: 'What to keep ready',
+    howToSearchTitle: 'How to search',
+    howToClaimTitle: 'How to claim',
+    openOfficialSite: 'Open official site',
+    checkedOnPrefix: 'Contact details checked on',
+    notCheckedWarning: 'Not checked yet. Please confirm on the official site.',
+    statusTitle: 'Your status',
+    amountLabel: 'Amount (in Rupees)',
+    amountPlaceholder: 'e.g. 1,50,000',
+    noteLabel: 'Note',
+    notePlaceholder: 'e.g. Branch name or reference number...',
+    saveButton: 'Save update',
+    savedMessage: 'Saved',
+    notLoaded: 'Place details not loaded yet.',
+  },
+  person: {
+    title: 'Add person',
+    subtitle: 'Keep only a name to track checks for a family member.',
+    nameLabel: 'Name',
+    namePlaceholder: 'e.g. Father or Mother',
+    relationTitle: 'Relationship',
+    relations: {
+      me: 'Me',
+      parent: 'Parent',
+      spouse: 'Spouse',
+      passed: 'Someone who has passed away',
+      other: 'Other',
+    },
+    pickContacts: 'Pick from contacts',
+    permissionExplainTitle: 'Reading contacts',
+    permissionExplainBody:
+      'Dastak reads contacts only when you tap Pick from contacts, and keeps only the name you choose.',
+    permissionAllow: 'Allow and pick',
+    permissionCancel: 'Not now',
+    permissionDenied: 'No problem. You can type the name instead.',
+    pickFailed: 'Could not open contacts. You can type the name instead.',
+    saveButton: 'Save person',
   },
   medicine: {
     title: 'Medicine Spending Tracker',

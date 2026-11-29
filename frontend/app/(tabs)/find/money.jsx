@@ -1,33 +1,34 @@
-// This file guides users through checking unclaimed deposits, insurance, and shares.
-// It uses useContent hook, Screen, Card, AppText, Field, and Button.
-// It is accessed from the Find tab home screen to view verified search portals.
+// This file renders the Money radar with person chips and place cards for the selected person.
+// It uses PeopleContext, MoneyContext, useContent('places'), PeopleChips, and PlaceListItem.
+// For a passed-away relative it displays a gentle reminder about death certificate and heir proof.
 
-import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import React from 'react';
+import { StyleSheet } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
-import Field from '../../../components/Field';
-import Button from '../../../components/Button';
-import useContent from '../../../utils/useContent';
+import PeopleChips from '../../../components/PeopleChips';
+import PlaceListItem from '../../../components/PlaceListItem';
+import colors from '../../../data/colors';
 import { t } from '../../../data/strings';
+import useContent from '../../../utils/useContent';
+import { usePeople } from '../../../utils/PeopleContext';
+import { useMoney } from '../../../utils/MoneyContext';
 
-export default function MoneyGuideScreen() {
-  const [personName, setPersonName] = useState('');
+export default function MoneyRadarScreen() {
+  const { personId: paramId } = useLocalSearchParams();
+  const { people } = usePeople();
+  const { getRecord } = useMoney();
   const { items: places, safetyTip, loading } = useContent('places');
   const list = Array.isArray(places) ? places : [];
 
+  const rawId = typeof paramId === 'string' ? paramId : 'me';
+  const selectedId = people.some((p) => p.id === rawId) ? rawId : 'me';
+  const activePerson = people.find((p) => p.id === selectedId) || people[0];
+
   return (
     <Screen>
-      <Card>
-        <AppText bold size="title">
-          {t('find.money.title')}
-        </AppText>
-        <AppText size="body" style={styles.subtitle}>
-          {t('find.money.subtitle')}
-        </AppText>
-      </Card>
-
       {safetyTip ? (
         <Card>
           <AppText bold size="caption">
@@ -38,52 +39,41 @@ export default function MoneyGuideScreen() {
           </AppText>
         </Card>
       ) : null}
-
-      <Card>
-        <AppText bold size="subtitle">
-          {t('find.money.portalsTitle')}
-        </AppText>
-        {loading ? (
-          <AppText size="body" style={styles.placeItem}>
-            {t('find.money.loading')}
-          </AppText>
-        ) : list.length === 0 ? (
-          <AppText size="body" style={styles.placeItem}>
-            {t('find.money.notLoadedYet')}
-          </AppText>
-        ) : (
-          list.map((place) => (
-            <View key={place.id} style={styles.placeItem}>
-              <AppText bold size="body">
-                {place.name}
-              </AppText>
-              <AppText size="caption" style={styles.placeCovers}>
-                {place.covers}
-              </AppText>
-            </View>
-          ))
-        )}
-      </Card>
-
-      <Field
-        label={t('find.money.personLabel')}
-        onChangeText={setPersonName}
-        placeholder={t('find.money.personPlaceholder')}
-        value={personName}
+      <PeopleChips
+        onAddPress={() => router.push('/find/person')}
+        onSelect={(id) => router.setParams({ personId: id })}
+        people={people}
+        selectedId={selectedId}
       />
-
-      <Button
-        onPress={() => {}}
-        title={t('find.money.searchButton')}
-        variant="primary"
-      />
+      {activePerson && activePerson.relation === 'passed' ? (
+        <Card style={styles.noteCard}>
+          <AppText size="caption">{t('find.money.passedNote')}</AppText>
+        </Card>
+      ) : null}
+      {loading ? (
+        <AppText size="body">{t('find.money.loading')}</AppText>
+      ) : list.length === 0 ? (
+        <AppText size="body">{t('find.money.notLoadedYet')}</AppText>
+      ) : (
+        list.map((place) => (
+          <PlaceListItem
+            key={place.id}
+            onPress={() =>
+              router.push({
+                pathname: '/find/place',
+                params: { placeId: place.id, personId: selectedId },
+              })
+            }
+            place={place}
+            status={getRecord(selectedId, place.id).status}
+          />
+        ))
+      )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  subtitle: { marginTop: 8 },
   tipText: { marginTop: 4 },
-  placeItem: { marginTop: 8 },
-  placeCovers: { marginTop: 2 },
+  noteCard: { borderColor: colors.primary },
 });

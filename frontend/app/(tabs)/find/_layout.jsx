@@ -1,6 +1,6 @@
-// This file manages the navigation stack for the Find tab.
+// This file manages the navigation stack for the Find tab (home, money radar, place, person, medicine).
 // It uses Stack from expo-router, Pressable from react-native, and Ionicons.
-// It is used by Expo Router to render screens under the Find tab section.
+// It is used by Expo Router to render screens under the Find bottom tab.
 
 import React from 'react';
 import { Stack, router } from 'expo-router';
@@ -40,6 +40,10 @@ export default function FindStackLayout() {
         }}
       />
       <Stack.Screen name="money" options={{ title: t('find.money.title') }} />
+      <Stack.Screen name="place" options={{ title: t('find.place.title') }} />
+      <Stack.Screen name="person" options={{ title: t('find.person.title') }} />
+      <Stack.Screen name="place" options={{ title: t('find.place.title') }} />
+      <Stack.Screen name="person" options={{ title: t('find.person.title') }} />
       <Stack.Screen
         name="medicine"
         options={{ title: t('find.medicine.title') }}
