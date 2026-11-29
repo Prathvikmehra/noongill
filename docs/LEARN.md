@@ -30,7 +30,7 @@ React Context (`CasesContext.jsx`) acts as a global broadcast channel for state:
 ## 5. Glossary & New Concepts
 - **Context**: A React feature to share data across all screens without passing props through every layer.
 - **Route Parameters**: Key-value values passed when opening a screen (like `issue`, `note`, `suggest`, and `fraudWhen` sent to `/fix/new-case`) and read via `useLocalSearchParams()`. They let one screen pre-fill the next screen without saving anything yet.
-- **Keyword Matching (`utils/router.js`)**: Scans plain text against lists of English, Hindi, and Gujarati keywords loaded from `keywords.json`. English words check whole-word boundaries so `'otp'` does not match `'hotpot'` and `'atm'` does not match `'treatment'`. Strong fraud signs win immediately so scams are caught early; weak fraud signs alongside another issue offer both choices calmly on the next screen.
+- **Keyword Matching (`utils/router.js`)**: Scans plain text against lists of English, Hindi, and Gujarati keywords loaded from `keywords.json`. English words check whole-word boundaries so `'otp'` does not match `'hotpot'` and `'atm'` does not match `'treatment'`. Strong fraud signs win immediately; weak fraud signs (whether alone or with another issue) never auto-pick fraud and instead offer both `bank` and `fraud` calmly on the next screen.
 - **KeyboardAvoidingView**: A container that shifts layout upward when the keyboard opens so inputs remain visible.
 - **Linking**: React Native API (`Linking.openURL`) that passes `tel:` or `https:` addresses to the phone dialer or browser.
 - **Share**: React Native API (`Share.share`) that opens Android's native Share Sheet to send text via WhatsApp, email, or SMS.

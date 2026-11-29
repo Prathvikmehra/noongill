@@ -62,6 +62,10 @@ export function guessIssue(text, keywordGroups) {
 
   if (ranked.length === 0) return { issue: null, candidates: [], matched };
   if (ranked.length === 1) {
+    // Weak fraud words alone can be routine bank debits or fraud, so offer both calmly.
+    if (ranked[0].issue === 'fraud' && weakFraud) {
+      return { issue: null, candidates: ['bank', 'fraud'], matched };
+    }
     return { issue: ranked[0].issue, candidates: [ranked[0].issue], matched };
   }
 
