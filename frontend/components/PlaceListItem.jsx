@@ -2,10 +2,10 @@
 // It uses TouchableOpacity, View, AppText, and colors.js with at least 48dp touch height.
 // Extracted from MoneyRadarScreen so the screen file stays well under 120 lines.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 function statusLabel(status) {
@@ -20,6 +20,8 @@ function statusLabel(status) {
 }
 
 export default function PlaceListItem({ place, status, onPress }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
     <TouchableOpacity onPress={onPress} style={styles.card}>
       <AppText bold size="subtitle">
@@ -37,25 +39,26 @@ export default function PlaceListItem({ place, status, onPress }) {
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 16,
-    marginBottom: 12,
-    minHeight: 48,
-  },
-  covers: { marginTop: 4, color: colors.muted },
-  pill: {
-    alignSelf: 'flex-start',
-    marginTop: 10,
-    backgroundColor: colors.background,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.surface,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: 16,
+      marginBottom: 12,
+      minHeight: 48,
+    },
+    covers: { marginTop: 4, color: colors.muted },
+    pill: {
+      alignSelf: 'flex-start',
+      marginTop: 10,
+      backgroundColor: colors.background,
+      borderRadius: 8,
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+  });

@@ -2,13 +2,15 @@
 // It uses TextInput, View, AppText from react-native, and theme styling from colors.js.
 // It is used by the DateField component when manual date entry is chosen.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 export default function DateInputBoxes({ parts, onChangePart, isInvalid }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const boxes = [
     {
       key: 'd',
@@ -44,6 +46,7 @@ export default function DateInputBoxes({ parts, onChangePart, isInvalid }) {
               maxLength={b.max}
               onChangeText={(val) => onChangePart(b.key, val)}
               placeholder={b.ph}
+              placeholderTextColor={colors.muted}
               style={styles.input}
               value={parts[b.key]}
             />
@@ -59,20 +62,21 @@ export default function DateInputBoxes({ parts, onChangePart, isInvalid }) {
   );
 }
 
-const styles = StyleSheet.create({
-  customBox: { marginTop: 12 },
-  boxesRow: { flexDirection: 'row', gap: 10 },
-  input: {
-    marginTop: 4,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 8,
-    padding: 10,
-    fontSize: 16,
-    color: colors.ink,
-    textAlign: 'center',
-    minHeight: 48,
-  },
-  error: { color: colors.danger, marginTop: 6 },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    customBox: { marginTop: 12 },
+    boxesRow: { flexDirection: 'row', gap: 10 },
+    input: {
+      marginTop: 4,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: 8,
+      padding: 10,
+      fontSize: 16,
+      color: colors.ink,
+      textAlign: 'center',
+      minHeight: 48,
+    },
+    error: { color: colors.danger, marginTop: 6 },
+  });

@@ -2,7 +2,13 @@
 // Context allows any screen in the app to access and update cases without manual prop passing.
 // It uses createContext, useContext, useState, useEffect from React and saveData/loadData from storage.js.
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { saveData, loadData } from './storage';
 import { todayText } from './dates';
 
@@ -14,6 +20,7 @@ const CasesContext = createContext(null);
 export function CasesProvider({ children }) {
   const [cases, setCases] = useState([]);
   const [loaded, setLoaded] = useState(false);
+  const skipNextSave = useRef(false);
 
   // Load existing cases from phone storage on initial application startup
   useEffect(() => {
@@ -29,9 +36,12 @@ export function CasesProvider({ children }) {
 
   // Save the full list to phone storage whenever any case changes
   useEffect(() => {
-    if (loaded) {
-      saveData(STORAGE_KEY, cases);
+    if (!loaded) return;
+    if (skipNextSave.current) {
+      skipNextSave.current = false;
+      return;
     }
+    saveData(STORAGE_KEY, cases);
   }, [cases, loaded]);
 
   const addCase = (draft) => {
@@ -67,8 +77,18 @@ export function CasesProvider({ children }) {
     );
   };
 
+  const resetAll = () => {
+    skipNextSave.current = true;
+    setCases((prev) => {
+      if (prev.length === 0) skipNextSave.current = false;
+      return [];
+    });
+  };
+
   return (
-    <CasesContext.Provider value={{ cases, loaded, addCase, updateCase }}>
+    <CasesContext.Provider
+      value={{ cases, loaded, addCase, updateCase, resetAll }}
+    >
       {children}
     </CasesContext.Provider>
   );

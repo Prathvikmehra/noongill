@@ -1,11 +1,17 @@
-// This file stores string definitions for the Settings and Privacy screen.
-// It exports a plain JavaScript object for settings strings.
-// It is imported and merged by data/strings.js.
+// This file stores string definitions for the Settings, theme picker, privacy, and data wipe UI.
+// It exports a plain JavaScript object merged into data/strings.js.
+// Keeping strings here keeps every message translated cleanly later.
 
 const settings = {
   title: 'Settings & Privacy',
   subtitle:
     'Public guidance updates automatically. Your personal data stays on this device.',
+  themeTitle: 'Theme',
+  themeOptions: {
+    system: 'Phone setting',
+    light: 'Light',
+    dark: 'Dark',
+  },
   aboutTitle: 'About Dastak',
   aboutBody:
     'Dastak helps Indian households resolve disputes and recover money.',
@@ -17,6 +23,16 @@ const settings = {
   sourceInternet: 'from the internet',
   sourceSaved: 'saved on this phone',
   sourceBundled: 'built into the app',
+  deleteTitle: 'Delete all my data',
+  deleteBody:
+    'Removes your saved cases, family members, money checks, medicines, and saved guide copies from this phone. Keeps your theme choice.',
+  deleteButton: 'Delete all my data',
+  deleteConfirmText:
+    'Delete all your cases, people, money records and medicines from this phone? This cannot be undone.',
+  deleteCancel: 'Cancel',
+  deleteConfirm: 'Delete everything',
+  deleteSuccess: 'All your data was deleted.',
+  deleteError: 'We could not delete everything. Please try again.',
 };
 
 export default settings;

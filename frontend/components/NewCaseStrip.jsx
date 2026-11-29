@@ -2,10 +2,11 @@
 // It handles a single guessed issue (with Change it), two suggested candidates, or unmatched notes.
 // If fraud is one of two candidates, it offers a Call 1930 button using the number from contacts.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
-import colors from '../data/colors';
+import Card from './Card';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { openPhone } from '../utils/links';
 
@@ -26,6 +27,8 @@ export default function NewCaseStrip({
   phone,
   onClearIssue,
 }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   if (mode === 'guess' && issue) {
     return (
       <View style={styles.strip}>
@@ -47,7 +50,7 @@ export default function NewCaseStrip({
     const hasFraud = candidates.includes('fraud');
     const line = `${t('fix.newCase.couldBePrefix')} ${first} ${t('fix.newCase.orWord')} ${second}. ${t('fix.newCase.pickFits')}`;
     return (
-      <View style={[styles.stripBlock, hasFraud && styles.warnStrip]}>
+      <Card style={hasFraud && styles.warnStrip}>
         <AppText bold size="caption">
           {line}
         </AppText>
@@ -66,55 +69,48 @@ export default function NewCaseStrip({
             </TouchableOpacity>
           </View>
         ) : null}
-      </View>
+      </Card>
     );
   }
 
   if (mode === 'unmatched') {
     return (
-      <View style={styles.stripBlock}>
+      <Card>
         <AppText size="caption">{t('fix.newCase.pickIssueHint')}</AppText>
-      </View>
+      </Card>
     );
   }
   return null;
 }
 
-const styles = StyleSheet.create({
-  strip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    marginBottom: 14,
-  },
-  stripBlock: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 14,
-  },
-  warnStrip: {
-    backgroundColor: colors.dangerSurface,
-    borderColor: colors.danger,
-  },
-  text: { flex: 1, marginRight: 8 },
-  link: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 },
-  fraudBox: { marginTop: 10 },
-  fraudNote: { color: colors.danger, marginBottom: 8 },
-  callBtn: {
-    backgroundColor: colors.danger,
-    borderRadius: 10,
-    minHeight: 48,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-  },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    strip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.primary,
+      borderRadius: 12,
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+      marginBottom: 14,
+    },
+    warnStrip: {
+      backgroundColor: colors.dangerSurface,
+      borderColor: colors.danger,
+    },
+    text: { flex: 1, marginRight: 8 },
+    link: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 },
+    fraudBox: { marginTop: 10 },
+    fraudNote: { color: colors.danger, marginBottom: 8 },
+    callBtn: {
+      backgroundColor: colors.danger,
+      borderRadius: 10,
+      minHeight: 48,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+    },
+  });

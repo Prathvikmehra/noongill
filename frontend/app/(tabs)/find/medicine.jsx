@@ -2,7 +2,7 @@
 // It uses PeopleContext, MedicineContext, useContent('contacts'), medicineMath.js, PeopleChips, and NearStoreCard.
 // Tapping + Add medicine or an existing card opens MedicineFormScreen for full-screen entry.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
@@ -12,7 +12,7 @@ import Button from '../../../components/Button';
 import PeopleChips from '../../../components/PeopleChips';
 import MedicineCard from '../../../components/MedicineCard';
 import NearStoreCard from '../../../components/NearStoreCard';
-import colors from '../../../data/colors';
+import { useColors } from '../../../utils/ThemeContext';
 import { t } from '../../../data/strings';
 import { usePeople } from '../../../utils/PeopleContext';
 import { useMedicines } from '../../../utils/MedicineContext';
@@ -21,6 +21,8 @@ import { showRupees } from '../../../utils/money';
 import { totals } from '../../../utils/medicineMath';
 
 export default function MedicineScreen() {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const { personId: paramId } = useLocalSearchParams();
   const { people } = usePeople();
   const { medicines } = useMedicines();
@@ -96,8 +98,9 @@ export default function MedicineScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  safetyCard: { borderColor: colors.primary },
-  savingLine: { marginTop: 4, color: colors.success },
-  sub: { marginTop: 4, color: colors.muted },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    safetyCard: { borderColor: colors.primary },
+    savingLine: { marginTop: 4, color: colors.success },
+    sub: { marginTop: 4, color: colors.muted },
+  });

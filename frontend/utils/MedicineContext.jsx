@@ -1,8 +1,14 @@
 // This file provides a shared React Context storing household medicines on device.
-// Records persist under the key 'medicines' via utils/storage.js and never leave the phone.
-// It exports MedicineProvider and useMedicines for MedicineScreen, MedicineFormScreen, and PeopleContext.
+// Records persist under 'medicines' via storage.js; resetAll clears state during full wipe.
+// Exports MedicineProvider and useMedicines for MedicineScreen, MedicineForm, and PeopleContext.
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { loadData, saveData } from './storage';
 
 const STORAGE_KEY = 'medicines';
@@ -11,6 +17,7 @@ const MedicineContext = createContext(null);
 export function MedicineProvider({ children }) {
   const [medicines, setMedicines] = useState([]);
   const [loaded, setLoaded] = useState(false);
+  const skipNextSave = useRef(false);
 
   useEffect(() => {
     async function init() {
@@ -22,7 +29,12 @@ export function MedicineProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (loaded) saveData(STORAGE_KEY, medicines);
+    if (!loaded) return;
+    if (skipNextSave.current) {
+      skipNextSave.current = false;
+      return;
+    }
+    saveData(STORAGE_KEY, medicines);
   }, [medicines, loaded]);
 
   const addMedicine = (draft) => {
@@ -61,6 +73,14 @@ export function MedicineProvider({ children }) {
     setMedicines((prev) => prev.filter((m) => m.personId !== personId));
   };
 
+  const resetAll = () => {
+    skipNextSave.current = true;
+    setMedicines((prev) => {
+      if (prev.length === 0) skipNextSave.current = false;
+      return [];
+    });
+  };
+
   return (
     <MedicineContext.Provider
       value={{
@@ -70,6 +90,7 @@ export function MedicineProvider({ children }) {
         updateMedicine,
         removeMedicine,
         removePersonMedicines,
+        resetAll,
       }}
     >
       {children}
@@ -78,9 +99,8 @@ export function MedicineProvider({ children }) {
 }
 
 export function useMedicines() {
-  const context = useContext(MedicineContext);
-  if (!context) {
+  const ctx = useContext(MedicineContext);
+  if (!ctx)
     throw new Error('useMedicines must be used within a MedicineProvider');
-  }
-  return context;
+  return ctx;
 }

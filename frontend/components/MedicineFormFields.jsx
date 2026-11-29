@@ -2,15 +2,17 @@
 // It reuses Field and DateField with labels from data/strings/medicine.js.
 // Extracted from medicine-form.jsx so every screen and component stays under 120 lines.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import AppText from './AppText';
 import Field from './Field';
 import DateField from './DateField';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 export default function MedicineFormFields({ form, set }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
     <>
       <Field
@@ -63,6 +65,7 @@ export default function MedicineFormFields({ form, set }) {
   );
 }
 
-const styles = StyleSheet.create({
-  helper: { color: colors.muted, marginTop: -8, marginBottom: 12 },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    helper: { color: colors.muted, marginTop: -8, marginBottom: 12 },
+  });

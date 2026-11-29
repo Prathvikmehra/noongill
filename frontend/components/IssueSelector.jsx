@@ -2,10 +2,10 @@
 // It uses TouchableOpacity, View, and AppText from react-native and theme tokens from colors.js.
 // It is used by the new-case creation form to configure problem category and timing.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 const ISSUES = ['refund', 'fraud', 'bank', 'insurance'];
@@ -17,6 +17,8 @@ export default function IssueSelector({
   onSelectFraudWhen,
   highlighted = [],
 }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const fraudChoices = [
     { id: 'hour', label: t('fix.newCase.fraudWhenOptions.hour') },
     { id: 'today', label: t('fix.newCase.fraudWhenOptions.today') },
@@ -69,25 +71,23 @@ export default function IssueSelector({
   );
 }
 
-const styles = StyleSheet.create({
-  container: { marginBottom: 6 },
-  label: { marginBottom: 8, marginTop: 4 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
-  chip: {
-    backgroundColor: colors.surface,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
-    minHeight: 48,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  chipHighlighted: {
-    borderColor: colors.action,
-    borderWidth: 2,
-  },
-  chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
-  fraudBlock: { marginTop: 4 },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    container: { marginBottom: 6 },
+    label: { marginBottom: 8, marginTop: 4 },
+    row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+    chip: {
+      backgroundColor: colors.surface,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      borderRadius: 8,
+      borderWidth: 1,
+      borderColor: colors.border,
+      minHeight: 48,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    chipHighlighted: { borderColor: colors.action, borderWidth: 2 },
+    chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
+    fraudBlock: { marginTop: 4 },
+  });

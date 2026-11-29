@@ -2,10 +2,10 @@
 // All chips keep at least 48dp touch height and use colors from data/colors.js.
 // Extracted from MoneyRadarScreen to keep screen files short and under 120 lines.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 export default function PeopleChips({
@@ -14,6 +14,8 @@ export default function PeopleChips({
   onSelect,
   onAddPress,
 }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
     <ScrollView
       horizontal
@@ -44,26 +46,27 @@ export default function PeopleChips({
   );
 }
 
-const styles = StyleSheet.create({
-  row: { marginBottom: 14 },
-  chip: {
-    minHeight: 48,
-    paddingHorizontal: 16,
-    borderRadius: 24,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    justifyContent: 'center',
-    marginRight: 8,
-  },
-  selected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  addChip: {
-    minHeight: 48,
-    paddingHorizontal: 16,
-    borderRadius: 24,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    justifyContent: 'center',
-  },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    row: { marginBottom: 14 },
+    chip: {
+      minHeight: 48,
+      paddingHorizontal: 16,
+      borderRadius: 24,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      justifyContent: 'center',
+      marginRight: 8,
+    },
+    selected: { backgroundColor: colors.primary, borderColor: colors.primary },
+    addChip: {
+      minHeight: 48,
+      paddingHorizontal: 16,
+      borderRadius: 24,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.primary,
+      justifyContent: 'center',
+    },
+  });

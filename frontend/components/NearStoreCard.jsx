@@ -2,13 +2,13 @@
 // It asks foreground location only on tap after explaining, never stores coordinates, and falls back calmly.
 // It uses expo-location, openMaps/openWeb from links.js, showDate from dates.js, and strings.
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import * as Location from 'expo-location';
 import Card from './Card';
 import AppText from './AppText';
 import Button from './Button';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { openMaps, openWeb } from '../utils/links';
 import { showDate } from '../utils/dates';
@@ -26,6 +26,8 @@ async function getPositionWithTimeout() {
 }
 
 export default function NearStoreCard({ contact }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const [askLocation, setAskLocation] = useState(false);
   const [notice, setNotice] = useState('');
   const query = t('find.medicine.storeMapQuery');
@@ -101,9 +103,10 @@ export default function NearStoreCard({ contact }) {
   );
 }
 
-const styles = StyleSheet.create({
-  explain: { marginTop: 10, borderColor: colors.primary },
-  sub: { marginTop: 4 },
-  notice: { marginTop: 8, color: colors.muted },
-  muted: { marginTop: 8, color: colors.muted },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    explain: { marginTop: 10, borderColor: colors.primary },
+    sub: { marginTop: 4 },
+    notice: { marginTop: 8, color: colors.muted },
+    muted: { marginTop: 8, color: colors.muted },
+  });

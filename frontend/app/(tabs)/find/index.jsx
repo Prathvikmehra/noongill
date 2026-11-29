@@ -2,14 +2,14 @@
 // It reads places content via useContent('places') and summarizes 'me' records using moneySummary.js.
 // It links to the Money radar tracker (/find/money) and the Medicine screen (/find/medicine).
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
 import Button from '../../../components/Button';
-import colors from '../../../data/colors';
+import { useColors } from '../../../utils/ThemeContext';
 import { t } from '../../../data/strings';
 import useContent from '../../../utils/useContent';
 import { useMoney } from '../../../utils/MoneyContext';
@@ -17,6 +17,8 @@ import { summarize } from '../../../utils/moneySummary';
 import { showRupees } from '../../../utils/money';
 
 export default function FindHomeScreen() {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const { items: places } = useContent('places');
   const { records } = useMoney();
   const list = Array.isArray(places) ? places : [];
@@ -83,10 +85,11 @@ export default function FindHomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  sub: { marginTop: 6 },
-  line: { marginTop: 8 },
-  metric: { marginTop: 4, color: colors.primary },
-  received: { marginTop: 4, color: colors.success },
-  explain: { marginTop: 8, color: colors.muted },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    sub: { marginTop: 6 },
+    line: { marginTop: 8 },
+    metric: { marginTop: 4, color: colors.primary },
+    received: { marginTop: 4, color: colors.success },
+    explain: { marginTop: 8, color: colors.muted },
+  });

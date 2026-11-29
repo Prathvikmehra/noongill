@@ -2,7 +2,7 @@
 // KeyboardAvoidingView with behavior undefined on Android allows the system window resize cleanly.
 // It reads issue, note, suggest, and fraudWhen route parameters and renders a calm top strip.
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
@@ -12,7 +12,7 @@ import Button from '../../../components/Button';
 import IssueSelector from '../../../components/IssueSelector';
 import NewCaseFields from '../../../components/NewCaseFields';
 import NewCaseStrip from '../../../components/NewCaseStrip';
-import colors from '../../../data/colors';
+import { useColors } from '../../../utils/ThemeContext';
 import { t } from '../../../data/strings';
 import { useCases } from '../../../utils/CasesContext';
 import useContent from '../../../utils/useContent';
@@ -23,6 +23,8 @@ import {
 } from '../../../utils/caseParams';
 
 export default function NewCaseScreen() {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const params = useLocalSearchParams();
   const parsed = parseNewCaseParams(params);
   const { addCase } = useCases();
@@ -99,8 +101,9 @@ export default function NewCaseScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-  subtitle: { marginTop: 4 },
-  hint: { color: colors.muted, textAlign: 'center', marginBottom: 4 },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    container: { flex: 1 },
+    subtitle: { marginTop: 4 },
+    hint: { color: colors.muted, textAlign: 'center', marginBottom: 4 },
+  });

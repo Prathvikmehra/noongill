@@ -2,13 +2,13 @@
 // The Amount field appears only when money is marked Found, Claim started, or Money received.
 // Extracted from PlaceScreen so both files stay clear, modular, and under 120 lines.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import Card from './Card';
 import AppText from './AppText';
 import Field from './Field';
 import Button from './Button';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 const STATUS_LIST = [
@@ -30,6 +30,8 @@ export default function PlaceStatusCard({
   onNoteChange,
   onSave,
 }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const statusText = {
     notChecked: t('find.money.statuses.notChecked'),
     nothing: t('find.money.statuses.nothing'),
@@ -85,23 +87,24 @@ export default function PlaceStatusCard({
   );
 }
 
-const styles = StyleSheet.create({
-  chipRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginVertical: 10,
-  },
-  chip: {
-    minHeight: 48,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    justifyContent: 'center',
-  },
-  chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
-  saved: { marginTop: 8, textAlign: 'center', color: colors.success },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    chipRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 8,
+      marginVertical: 10,
+    },
+    chip: {
+      minHeight: 48,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      borderRadius: 8,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      justifyContent: 'center',
+    },
+    chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
+    saved: { marginTop: 8, textAlign: 'center', color: colors.success },
+  });

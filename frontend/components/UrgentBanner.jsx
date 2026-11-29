@@ -2,10 +2,10 @@
 // Date.now() gives the current time in milliseconds since 1970 to measure a real 24-hour window.
 // It uses useState, View, TouchableOpacity, AppText, colors, strings, and openPhone.
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { openPhone } from '../utils/links';
 
@@ -13,6 +13,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const RECENT = ['hour', 'today', 'yesterday'];
 
 export default function UrgentBanner({ caseItem, phone }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   // Capture mount timestamp once via lazy initializer so render stays pure for React Compiler
   const [nowMs] = useState(() => Date.now());
 
@@ -46,23 +48,24 @@ export default function UrgentBanner({ caseItem, phone }) {
   );
 }
 
-const styles = StyleSheet.create({
-  banner: {
-    backgroundColor: colors.dangerSurface,
-    borderWidth: 1,
-    borderColor: colors.danger,
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 16,
-  },
-  text: { color: colors.danger, marginBottom: 12 },
-  btn: {
-    backgroundColor: colors.danger,
-    borderRadius: 12,
-    minHeight: 48,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-  },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    banner: {
+      backgroundColor: colors.dangerSurface,
+      borderWidth: 1,
+      borderColor: colors.danger,
+      borderRadius: 14,
+      padding: 16,
+      marginBottom: 16,
+    },
+    text: { color: colors.danger, marginBottom: 12 },
+    btn: {
+      backgroundColor: colors.danger,
+      borderRadius: 12,
+      minHeight: 48,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 12,
+      paddingHorizontal: 20,
+    },
+  });

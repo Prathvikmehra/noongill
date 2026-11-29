@@ -1,11 +1,32 @@
-// This file renders the primary and quiet interactive buttons in the app.
-// It uses TouchableOpacity from react-native and AppText from AppText.jsx.
-// It is used by forms and action screens to provide large, accessible tap targets.
+// This file renders primary (amber action) and quiet interactive buttons using theme colours.
+// It uses TouchableOpacity, useMemo, AppText, and useColors with minimum 48dp touch height.
+// Used across forms and detail screens as the standard button component.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
+
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    base: {
+      minHeight: 48,
+      borderRadius: 12,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 12,
+      paddingHorizontal: 20,
+      marginTop: 8,
+    },
+    primaryButton: { backgroundColor: colors.action },
+    quietButton: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    buttonText: { textAlign: 'center' },
+    disabled: { opacity: 0.5 },
+  });
 
 export default function Button({
   title,
@@ -14,7 +35,8 @@ export default function Button({
   style,
   disabled,
 }) {
-  // A primary button uses the amber action color; quiet uses a subtle bordered style
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const isPrimary = variant === 'primary';
   const containerStyle = isPrimary ? styles.primaryButton : styles.quietButton;
   const textColor = isPrimary ? colors.onAction : colors.primary;
@@ -33,29 +55,3 @@ export default function Button({
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  base: {
-    minHeight: 48,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    marginTop: 8,
-  },
-  primaryButton: {
-    backgroundColor: colors.action,
-  },
-  quietButton: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  buttonText: {
-    textAlign: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-});

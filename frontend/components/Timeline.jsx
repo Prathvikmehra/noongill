@@ -2,14 +2,16 @@
 // It uses Card, AppText, View from react-native and theme tokens from colors.js.
 // It is used by the case details screen to give users a clear overview of dispute escalation.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Card from './Card';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 export default function Timeline({ steps, active, loading }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const list = Array.isArray(steps) ? steps : [];
 
   return (
@@ -53,17 +55,18 @@ export default function Timeline({ steps, active, loading }) {
   );
 }
 
-const styles = StyleSheet.create({
-  info: { marginTop: 8, color: colors.muted },
-  row: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  dot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: colors.border,
-    marginRight: 10,
-  },
-  dotActive: { backgroundColor: colors.action },
-  content: { flex: 1 },
-  status: { color: colors.muted },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    info: { marginTop: 8, color: colors.muted },
+    row: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+    dot: {
+      width: 10,
+      height: 10,
+      borderRadius: 5,
+      backgroundColor: colors.border,
+      marginRight: 10,
+    },
+    dotActive: { backgroundColor: colors.action },
+    content: { flex: 1 },
+    status: { color: colors.muted },
+  });

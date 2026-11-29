@@ -2,14 +2,16 @@
 // It uses colors.dangerSurface and calls openPhone from utils/links.js using the contacts number.
 // Every tap target keeps at least 48dp height for panicked or first-time smartphone users.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { openPhone } from '../utils/links';
 
 export default function FraudShortcutCard({ phone, onSaveDetails }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const callLabel = phone
     ? `${t('fix.fraudShortcut.callPrefix')} ${phone}`
     : t('fix.fraudShortcut.phoneLoading');
@@ -47,31 +49,32 @@ export default function FraudShortcutCard({ phone, onSaveDetails }) {
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.dangerSurface,
-    borderWidth: 1,
-    borderColor: colors.danger,
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 14,
-  },
-  heading: { color: colors.danger },
-  body: { color: colors.ink, marginTop: 4, marginBottom: 10 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  callBtn: {
-    backgroundColor: colors.danger,
-    borderRadius: 10,
-    minHeight: 48,
-    paddingHorizontal: 18,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  saveLink: {
-    minHeight: 48,
-    paddingHorizontal: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  disabled: { opacity: 0.6 },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.dangerSurface,
+      borderWidth: 1,
+      borderColor: colors.danger,
+      borderRadius: 14,
+      padding: 14,
+      marginBottom: 14,
+    },
+    heading: { color: colors.danger },
+    body: { color: colors.ink, marginTop: 4, marginBottom: 10 },
+    actions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    callBtn: {
+      backgroundColor: colors.danger,
+      borderRadius: 10,
+      minHeight: 48,
+      paddingHorizontal: 18,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    saveLink: {
+      minHeight: 48,
+      paddingHorizontal: 12,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    disabled: { opacity: 0.6 },
+  });

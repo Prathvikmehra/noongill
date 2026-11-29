@@ -2,11 +2,11 @@
 // It uses TouchableOpacity, View, AppText, Ionicons, colors, and strings.js.
 // It is used by fix/index.jsx to route the user into a new problem case.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 const ISSUES = [
@@ -17,6 +17,8 @@ const ISSUES = [
 ];
 
 export default function IssueDoors({ ladders, loading, onSelect }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const ladderMap = Object.fromEntries(
     (ladders || []).map((l) => [l.issue, l.title])
   );
@@ -44,17 +46,18 @@ export default function IssueDoors({ ladders, loading, onSelect }) {
   );
 }
 
-const styles = StyleSheet.create({
-  doors: { gap: 12, marginBottom: 16 },
-  door: {
-    backgroundColor: colors.surface,
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    minHeight: 64,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  doorTitle: { marginLeft: 14, flex: 1 },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    doors: { gap: 12, marginBottom: 16 },
+    door: {
+      backgroundColor: colors.surface,
+      padding: 16,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: colors.border,
+      minHeight: 64,
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    doorTitle: { marginLeft: 14, flex: 1 },
+  });

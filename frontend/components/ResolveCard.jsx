@@ -2,18 +2,20 @@
 // It uses useState from React, Card, AppText, Field, Button, dates.js, and money.js.
 // It is used by fix/case.jsx to record resolution date and any recovered money locally.
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Card from './Card';
 import AppText from './AppText';
 import Field from './Field';
 import Button from './Button';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { todayText, showDate } from '../utils/dates';
 import { parseAmount, showRupees } from '../utils/money';
 
 export default function ResolveCard({ item, onResolve }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const [open, setOpen] = useState(false);
   const [amountInput, setAmountInput] = useState('');
 
@@ -74,14 +76,15 @@ export default function ResolveCard({ item, onResolve }) {
   );
 }
 
-const styles = StyleSheet.create({
-  resolvedBanner: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.success,
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 16,
-  },
-  resolvedText: { color: colors.success },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    resolvedBanner: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.success,
+      borderRadius: 14,
+      padding: 16,
+      marginBottom: 16,
+    },
+    resolvedText: { color: colors.success },
+  });

@@ -2,7 +2,7 @@
 // It uses expo-contacts to open the system picker and passes only the chosen display name back.
 // Refusals or errors show a calm inline message instead of blocking manual entry.
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import {
   Contact,
@@ -12,10 +12,12 @@ import {
 import Card from './Card';
 import AppText from './AppText';
 import Button from './Button';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 export default function ContactPickButton({ onPickName }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const [askExplain, setAskExplain] = useState(false);
   const [note, setNote] = useState('');
 
@@ -91,8 +93,9 @@ export default function ContactPickButton({ onPickName }) {
   );
 }
 
-const styles = StyleSheet.create({
-  sub: { marginTop: 4 },
-  explainCard: { marginTop: 10, borderColor: colors.primary },
-  note: { marginTop: 8, color: colors.muted },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    sub: { marginTop: 4 },
+    explainCard: { marginTop: 10, borderColor: colors.primary },
+    note: { marginTop: 8, color: colors.muted },
+  });

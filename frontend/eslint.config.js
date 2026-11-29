@@ -16,6 +16,29 @@ module.exports = defineConfig([
       'react-hooks/rules-of-hooks': 'error',
       'no-undef': 'error',
       'no-unused-vars': 'error',
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/data/colors', '**/data/colors.js'],
+              message:
+                'Use useColors() from utils/ThemeContext.jsx instead of importing data/colors directly.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // scripts/ uses data/colors directly to check WCAG contrast ratios; ThemeContext owns palettes.
+    files: [
+      'utils/ThemeContext.jsx',
+      'scripts/**/*.js',
+      '__tests__/**/*.{js,jsx}',
+    ],
+    rules: {
+      'no-restricted-imports': 'off',
     },
   },
   {

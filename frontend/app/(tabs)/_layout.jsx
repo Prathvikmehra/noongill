@@ -1,22 +1,26 @@
 // This file configures the bottom tab bar containing the Fix and Find tabs.
-// It uses Tabs from expo-router, Ionicons from @expo/vector-icons, and colors from colors.js.
-// It is rendered inside the root Stack layout to provide primary app navigation.
+// It uses Tabs from expo-router, Ionicons, and useColors for light/dark theme support.
+// Rule 9: sets only tab bar colours, never height or padding.
 
 import React from 'react';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import colors from '../../data/colors';
+import { useColors } from '../../utils/ThemeContext';
 import { t } from '../../data/strings';
 
-// Rule 9: We do not override tab bar height or padding to prevent clipping on Android 3-button bars.
-// We configure only colors and icons using React Navigation's default dimensions.
 export default function TabsLayout() {
+  const colors = useColors();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+        },
       }}
     >
       <Tabs.Screen

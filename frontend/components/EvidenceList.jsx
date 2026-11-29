@@ -2,12 +2,12 @@
 // It uses Card, AppText, TouchableOpacity, View, and Ionicons for accessible checkbox toggles.
 // It is used by the case details screen to track required supporting documents.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Card from './Card';
 import AppText from './AppText';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 
 export default function EvidenceList({
@@ -16,6 +16,8 @@ export default function EvidenceList({
   loading,
   onToggle,
 }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const list = Array.isArray(evidenceList) ? evidenceList : [];
   const readyCount = list.filter((e) => evidenceMap[e]).length;
 
@@ -61,19 +63,20 @@ export default function EvidenceList({
   );
 }
 
-const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  info: { color: colors.muted },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    minHeight: 48,
-    paddingVertical: 6,
-  },
-  text: { marginLeft: 10, flex: 1 },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    header: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 8,
+    },
+    info: { color: colors.muted },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      minHeight: 48,
+      paddingVertical: 6,
+    },
+    text: { marginLeft: 10, flex: 1 },
+  });

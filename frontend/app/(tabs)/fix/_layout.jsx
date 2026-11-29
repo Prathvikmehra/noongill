@@ -1,15 +1,15 @@
-// This file manages the navigation stack for the Fix tab.
-// It uses Stack from expo-router, Pressable from react-native, and Ionicons.
-// It is used by Expo Router to render screens under the Fix tab section.
+// This file manages the navigation stack and header theme for the Fix tab.
+// It uses Stack from expo-router, Pressable, Ionicons, and useColors.
+// Rendered inside the Fix bottom tab for dispute home, creation, active case, and case list.
 
 import React from 'react';
 import { Stack, router } from 'expo-router';
 import { Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import colors from '../../../data/colors';
+import { useColors } from '../../../utils/ThemeContext';
 import { t } from '../../../data/strings';
 
-function SettingsButton() {
+function SettingsButton({ color }) {
   return (
     <Pressable
       accessibilityLabel={t('common.settings')}
@@ -18,12 +18,13 @@ function SettingsButton() {
       onPress={() => router.push('/settings')}
       style={styles.settingsButton}
     >
-      <Ionicons name="settings-outline" size={24} color={colors.primary} />
+      <Ionicons name="settings-outline" size={24} color={color} />
     </Pressable>
   );
 }
 
 export default function FixStackLayout() {
+  const colors = useColors();
   return (
     <Stack
       screenOptions={{
@@ -36,7 +37,7 @@ export default function FixStackLayout() {
         name="index"
         options={{
           title: `${t('common.appName')} - ${t('common.tabs.fix')}`,
-          headerRight: () => <SettingsButton />,
+          headerRight: () => <SettingsButton color={colors.primary} />,
         }}
       />
       <Stack.Screen

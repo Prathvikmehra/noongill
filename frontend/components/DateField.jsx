@@ -2,11 +2,11 @@
 // It uses useState from React, TouchableOpacity, View, DateInputBoxes, and date helpers.
 // It is used by case forms to capture accurate incident dates without native date pickers.
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
 import DateInputBoxes from './DateInputBoxes';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { todayText, addDays, isValidDate } from '../utils/dates';
 
@@ -16,6 +16,8 @@ function initialParts(val) {
 }
 
 export default function DateField({ value, onChangeDate, label }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const presets = [
     { label: t('fix.dateField.today'), val: todayText() },
     { label: t('fix.dateField.yesterday'), val: addDays(todayText(), -1) },
@@ -87,20 +89,21 @@ export default function DateField({ value, onChangeDate, label }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { marginBottom: 16 },
-  label: { marginBottom: 8 },
-  chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: {
-    backgroundColor: colors.surface,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
-    minHeight: 48,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    container: { marginBottom: 16 },
+    label: { marginBottom: 8 },
+    chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    chip: {
+      backgroundColor: colors.surface,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      borderRadius: 8,
+      borderWidth: 1,
+      borderColor: colors.border,
+      minHeight: 48,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
+  });

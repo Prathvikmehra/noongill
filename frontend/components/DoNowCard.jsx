@@ -2,12 +2,12 @@
 // Share is a React Native API that opens Android's native Share Sheet to send complaint drafts anywhere.
 // It uses Card, AppText, Button, Share, openPhone/openWeb, buildDraft, and showDate.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Alert, Share, StyleSheet } from 'react-native';
 import Card from './Card';
 import AppText from './AppText';
 import Button from './Button';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { showDate } from '../utils/dates';
 import { buildDraft } from '../utils/draft';
@@ -22,6 +22,8 @@ export default function DoNowCard({
   rbiPhone,
   loading,
 }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const onShare = async () => {
     const message = buildDraft(caseItem, active, contact?.name);
     try {
@@ -103,15 +105,16 @@ export default function DoNowCard({
   );
 }
 
-const styles = StyleSheet.create({
-  doNow: { color: colors.action, textTransform: 'uppercase' },
-  who: { marginTop: 4 },
-  how: { marginTop: 6 },
-  hint: {
-    marginTop: 8,
-    marginBottom: 4,
-    color: colors.muted,
-    fontStyle: 'italic',
-  },
-  verified: { marginTop: 10, color: colors.muted },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    doNow: { color: colors.action, textTransform: 'uppercase' },
+    who: { marginTop: 4 },
+    how: { marginTop: 6 },
+    hint: {
+      marginTop: 8,
+      marginBottom: 4,
+      color: colors.muted,
+      fontStyle: 'italic',
+    },
+    verified: { marginTop: 10, color: colors.muted },
+  });

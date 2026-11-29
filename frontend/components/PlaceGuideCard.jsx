@@ -2,17 +2,17 @@
 // It uses Card, AppText, Button, openWeb from links.js, and showDate from dates.js.
 // It is used on PlaceScreen to show covers, keepReady, howToSearch, howToClaim, and verification.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import Card from './Card';
 import AppText from './AppText';
 import Button from './Button';
-import colors from '../data/colors';
+import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { openWeb } from '../utils/links';
 import { showDate } from '../utils/dates';
 
-function BulletSection({ title, items }) {
+function BulletSection({ title, items, bulletStyle }) {
   if (!Array.isArray(items) || items.length === 0) return null;
   return (
     <Card>
@@ -20,7 +20,7 @@ function BulletSection({ title, items }) {
         {title}
       </AppText>
       {items.map((line, index) => (
-        <AppText key={index} size="body" style={styles.bullet}>
+        <AppText key={index} size="body" style={bulletStyle}>
           {`- ${line}`}
         </AppText>
       ))}
@@ -29,6 +29,8 @@ function BulletSection({ title, items }) {
 }
 
 export default function PlaceGuideCard({ place, contact }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const verifiedText =
     contact && contact.verifiedOn
       ? `${t('find.place.checkedOnPrefix')} ${showDate(contact.verifiedOn)}`
@@ -58,14 +60,17 @@ export default function PlaceGuideCard({ place, contact }) {
         </AppText>
       </Card>
       <BulletSection
+        bulletStyle={styles.bullet}
         items={place.keepReady}
         title={t('find.place.keepReadyTitle')}
       />
       <BulletSection
+        bulletStyle={styles.bullet}
         items={place.howToSearch}
         title={t('find.place.howToSearchTitle')}
       />
       <BulletSection
+        bulletStyle={styles.bullet}
         items={place.howToClaim}
         title={t('find.place.howToClaimTitle')}
       />
@@ -73,9 +78,10 @@ export default function PlaceGuideCard({ place, contact }) {
   );
 }
 
-const styles = StyleSheet.create({
-  sectionTitle: { marginTop: 10, color: colors.muted },
-  body: { marginTop: 4, marginBottom: 6 },
-  bullet: { marginTop: 6 },
-  mutedLine: { marginTop: 8, color: colors.muted },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    sectionTitle: { marginTop: 10, color: colors.muted },
+    body: { marginTop: 4, marginBottom: 6 },
+    bullet: { marginTop: 6 },
+    mutedLine: { marginTop: 8, color: colors.muted },
+  });

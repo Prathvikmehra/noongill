@@ -1,6 +1,6 @@
-// This file displays app settings and clear privacy information to reassure users.
-// It uses Screen, Card, AppText, Button, router from expo-router, and useContent hook.
-// It is accessed via the gear icon in the header of Fix and Find home screens.
+// This file displays Settings: Theme selector, content update date, privacy notice, and data wipe.
+// It uses Screen, Card, ThemeCard, DeleteDataCard, Button, useContent, and strings.
+// Accessed via the gear icon in the Fix and Find tab headers.
 
 import React from 'react';
 import { StyleSheet } from 'react-native';
@@ -9,6 +9,8 @@ import Screen from '../components/Screen';
 import Card from '../components/Card';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
+import ThemeCard from '../components/ThemeCard';
+import DeleteDataCard from '../components/DeleteDataCard';
 import useContent from '../utils/useContent';
 import { t } from '../data/strings';
 
@@ -24,7 +26,6 @@ export default function SettingsScreen() {
           ? t('settings.sourceBundled')
           : null;
 
-  // Show the update line only once content finishes loading and has a real date
   const statusText =
     loading || !updatedOn || !sourceLabel
       ? t('settings.notLoadedYet')
@@ -32,6 +33,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen>
+      <ThemeCard />
       <Card>
         <AppText bold size="title">
           {t('settings.title')}
@@ -40,7 +42,6 @@ export default function SettingsScreen() {
           {statusText}
         </AppText>
       </Card>
-
       <Card>
         <AppText bold size="subtitle">
           {t('settings.aboutTitle')}
@@ -49,7 +50,6 @@ export default function SettingsScreen() {
           {t('settings.aboutBody')}
         </AppText>
       </Card>
-
       <Card>
         <AppText bold size="subtitle">
           {t('settings.privacyTitle')}
@@ -58,7 +58,7 @@ export default function SettingsScreen() {
           {t('settings.privacyBody')}
         </AppText>
       </Card>
-
+      <DeleteDataCard />
       <Button
         onPress={() => router.back()}
         title={t('common.back')}

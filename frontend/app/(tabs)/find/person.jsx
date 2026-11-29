@@ -2,7 +2,7 @@
 // It asks for relationship with four large 48dp chips and disables Save person until a name exists.
 // After saving, it returns to MoneyRadarScreen with the newly added personId selected.
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { router } from 'expo-router';
 import Screen from '../../../components/Screen';
@@ -11,13 +11,15 @@ import AppText from '../../../components/AppText';
 import Field from '../../../components/Field';
 import Button from '../../../components/Button';
 import ContactPickButton from '../../../components/ContactPickButton';
-import colors from '../../../data/colors';
+import { useColors } from '../../../utils/ThemeContext';
 import { t } from '../../../data/strings';
 import { usePeople } from '../../../utils/PeopleContext';
 
 const RELATIONS = ['parent', 'spouse', 'passed', 'other'];
 
 export default function AddPersonScreen() {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const { addPerson } = usePeople();
   const [name, setName] = useState('');
   const [relation, setRelation] = useState('parent');
@@ -77,19 +79,20 @@ export default function AddPersonScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  sub: { marginTop: 4 },
-  label: { marginTop: 12, marginBottom: 8 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
-  chip: {
-    minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    justifyContent: 'center',
-  },
-  chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    sub: { marginTop: 4 },
+    label: { marginTop: 12, marginBottom: 8 },
+    row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+    chip: {
+      minHeight: 48,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      borderRadius: 8,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      justifyContent: 'center',
+    },
+    chipActive: { backgroundColor: colors.border, borderColor: colors.primary },
+  });

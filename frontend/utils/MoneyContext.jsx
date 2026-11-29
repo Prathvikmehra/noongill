@@ -1,8 +1,14 @@
 // This file provides a shared React Context storing unclaimed money records per person and place.
-// Records persist on device under the key 'money' via utils/storage.js so nothing leaves the phone.
-// It is used by PeopleContext, FindHomeScreen, MoneyScreen, and PlaceScreen.
+// Records persist under 'money' via utils/storage.js; resetAll clears state on full data wipe.
+// It is used by PeopleContext, FindHomeScreen, MoneyScreen, PlaceScreen, and DeleteDataCard.
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { loadData, saveData } from './storage';
 
 const STORAGE_KEY = 'money';
@@ -19,8 +25,8 @@ const MoneyContext = createContext(null);
 export function MoneyProvider({ children }) {
   const [records, setRecords] = useState({});
   const [loaded, setLoaded] = useState(false);
+  const skipNextSave = useRef(false);
 
-  // Load saved records from device storage on startup.
   useEffect(() => {
     async function init() {
       const stored = await loadData(STORAGE_KEY, {});
@@ -32,9 +38,13 @@ export function MoneyProvider({ children }) {
     init();
   }, []);
 
-  // Write the full records map back whenever it changes.
   useEffect(() => {
-    if (loaded) saveData(STORAGE_KEY, records);
+    if (!loaded) return;
+    if (skipNextSave.current) {
+      skipNextSave.current = false;
+      return;
+    }
+    saveData(STORAGE_KEY, records);
   }, [records, loaded]);
 
   const getRecord = (personId, placeId) => {
@@ -75,9 +85,24 @@ export function MoneyProvider({ children }) {
     });
   };
 
+  const resetAll = () => {
+    skipNextSave.current = true;
+    setRecords((prev) => {
+      if (Object.keys(prev).length === 0) skipNextSave.current = false;
+      return {};
+    });
+  };
+
   return (
     <MoneyContext.Provider
-      value={{ records, loaded, getRecord, setRecord, removePersonRecords }}
+      value={{
+        records,
+        loaded,
+        getRecord,
+        setRecord,
+        removePersonRecords,
+        resetAll,
+      }}
     >
       {children}
     </MoneyContext.Provider>
@@ -85,9 +110,7 @@ export function MoneyProvider({ children }) {
 }
 
 export function useMoney() {
-  const context = useContext(MoneyContext);
-  if (!context) {
-    throw new Error('useMoney must be used within a MoneyProvider');
-  }
-  return context;
+  const ctx = useContext(MoneyContext);
+  if (!ctx) throw new Error('useMoney must be used within a MoneyProvider');
+  return ctx;
 }

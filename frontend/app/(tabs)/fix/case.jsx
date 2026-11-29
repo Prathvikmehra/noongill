@@ -2,7 +2,7 @@
 // Route parameters in Expo Router are accessed via useLocalSearchParams to look up the case ID.
 // It uses Screen, Card, AppText, Button, UrgentBanner, DoNowCard, CallScript, Timeline, EvidenceList, ResolveCard.
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
@@ -15,7 +15,7 @@ import CallScript from '../../../components/CallScript';
 import Timeline from '../../../components/Timeline';
 import EvidenceList from '../../../components/EvidenceList';
 import ResolveCard from '../../../components/ResolveCard';
-import colors from '../../../data/colors';
+import { useColors } from '../../../utils/ThemeContext';
 import { t } from '../../../data/strings';
 import useContent from '../../../utils/useContent';
 import { useCases } from '../../../utils/CasesContext';
@@ -24,6 +24,8 @@ import { showRupees, parseAmount } from '../../../utils/money';
 import { currentStep, nextStep, daysToNext } from '../../../utils/steps';
 
 export default function CaseDetailsScreen() {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
   const { id } = useLocalSearchParams();
   const { cases, loaded, updateCase } = useCases();
   const { items: ladders, loading: laddersLoading } = useContent('ladders');
@@ -111,7 +113,8 @@ export default function CaseDetailsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  amount: { marginTop: 4, color: colors.primary },
-  badge: { marginTop: 4, color: colors.muted },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    amount: { marginTop: 4, color: colors.primary },
+    badge: { marginTop: 4, color: colors.muted },
+  });
