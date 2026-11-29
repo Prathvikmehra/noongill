@@ -19,8 +19,14 @@ const find = {
   money: {
     title: 'Money radar',
     subtitle: 'Track where each family member has checked for forgotten money.',
-    safetyTipTitle: 'SAFETY TIP',
+    safetyTipTitle: 'Safety tip',
     addPersonChip: '+ Add person',
+    removeButton: 'Remove this person',
+    removePrefix: 'Remove',
+    removeSuffix:
+      'Their money records and medicines will be deleted from this phone.',
+    removeCancel: 'Cancel',
+    removeConfirm: 'Remove',
     passedNote:
       "Claiming usually needs a death certificate and proof that you are the nominee or legal heir. Check each place's rules.",
     loading: 'Loading official places...',
