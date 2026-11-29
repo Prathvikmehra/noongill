@@ -9,9 +9,9 @@ import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
 import Button from '../../../components/Button';
+import PassedNoteCard from '../../../components/PassedNoteCard';
 import PeopleChips from '../../../components/PeopleChips';
 import PlaceListItem from '../../../components/PlaceListItem';
-import colors from '../../../data/colors';
 import { t } from '../../../data/strings';
 import useContent from '../../../utils/useContent';
 import { usePeople } from '../../../utils/PeopleContext';
@@ -46,6 +46,9 @@ export default function MoneyRadarScreen() {
 
   return (
     <Screen>
+      {activePerson && activePerson.relation === 'passed' ? (
+        <PassedNoteCard />
+      ) : null}
       {safetyTip ? (
         <Card>
           <AppText bold size="caption">
@@ -62,11 +65,6 @@ export default function MoneyRadarScreen() {
         people={people}
         selectedId={selectedId}
       />
-      {activePerson && activePerson.relation === 'passed' ? (
-        <Card style={styles.noteCard}>
-          <AppText size="caption">{t('find.money.passedNote')}</AppText>
-        </Card>
-      ) : null}
       {loading ? (
         <AppText size="body">{t('find.money.loading')}</AppText>
       ) : list.length === 0 ? (
@@ -99,5 +97,4 @@ export default function MoneyRadarScreen() {
 
 const styles = StyleSheet.create({
   tipText: { marginTop: 4 },
-  noteCard: { borderColor: colors.primary },
 });

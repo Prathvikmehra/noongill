@@ -8,9 +8,11 @@ import Screen from '../../../components/Screen';
 import AppText from '../../../components/AppText';
 import PlaceGuideCard from '../../../components/PlaceGuideCard';
 import PlaceStatusCard from '../../../components/PlaceStatusCard';
+import PassedNoteCard from '../../../components/PassedNoteCard';
 import { t } from '../../../data/strings';
 import useContent from '../../../utils/useContent';
 import { useMoney } from '../../../utils/MoneyContext';
+import { usePeople } from '../../../utils/PeopleContext';
 
 const strParam = (v) => (typeof v === 'string' ? v : '');
 
@@ -20,8 +22,10 @@ export default function PlaceScreen() {
   const personId = strParam(params.personId) || 'me';
   const { items: places } = useContent('places');
   const { items: contacts } = useContent('contacts');
+  const { people } = usePeople();
   const { getRecord, setRecord } = useMoney();
   const savedRecord = getRecord(personId, placeId);
+  const person = people.find((p) => p.id === personId);
 
   const [status, setStatus] = useState(savedRecord.status);
   const [amount, setAmount] = useState(savedRecord.amount);
@@ -41,6 +45,7 @@ export default function PlaceScreen() {
 
   return (
     <Screen>
+      {person && person.relation === 'passed' ? <PassedNoteCard /> : null}
       <PlaceGuideCard contact={contact} place={place} />
       <PlaceStatusCard
         amount={amount}

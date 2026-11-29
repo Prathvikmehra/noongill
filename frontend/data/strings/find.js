@@ -27,6 +27,8 @@ const find = {
       'Their money records and medicines will be deleted from this phone.',
     removeCancel: 'Cancel',
     removeConfirm: 'Remove',
+    passedSympathy:
+      'We are sorry for your loss. There is no hurry. You can check one place at a time.',
     passedNote:
       "Claiming usually needs a death certificate and proof that you are the nominee or legal heir. Check each place's rules.",
     loading: 'Loading official places...',
