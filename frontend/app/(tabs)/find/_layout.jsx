@@ -42,8 +42,6 @@ export default function FindStackLayout() {
       <Stack.Screen name="money" options={{ title: t('find.money.title') }} />
       <Stack.Screen name="place" options={{ title: t('find.place.title') }} />
       <Stack.Screen name="person" options={{ title: t('find.person.title') }} />
-      <Stack.Screen name="place" options={{ title: t('find.place.title') }} />
-      <Stack.Screen name="person" options={{ title: t('find.person.title') }} />
       <Stack.Screen
         name="medicine"
         options={{ title: t('find.medicine.title') }}
