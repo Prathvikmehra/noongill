@@ -15,3 +15,4 @@
 13. Lint covers the whole frontend. A check that skips a folder proves nothing about that folder.
 14. NEVER SHOW A MADE-UP VALUE. If data is missing, say so in words. A fallback may only be real data that ships with the app (the bundled content), never a guess.
 15. EVERY t('path') MUST EXIST. Run npm run check-strings. A screen that shows a raw key is a bug.
+16. RUN THE SMOKE TEST. npm test renders every screen. A crash in any screen fails it.

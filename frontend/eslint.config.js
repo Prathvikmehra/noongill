@@ -26,4 +26,12 @@ module.exports = defineConfig([
       },
     },
   },
+  {
+    files: ['__tests__/**/*.{js,jsx}'],
+    languageOptions: {
+      globals: {
+        ...globals.jest,
+      },
+    },
+  },
 ]);
