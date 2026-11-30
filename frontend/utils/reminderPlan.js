@@ -94,23 +94,19 @@ function planMoney(records, places, refToday, tr, out) {
   }
 }
 
-// Example:
-// planReminders({ cases: [{ id: '1', issue: 'refund', createdOn: '2026-12-01' }], ... })
-//   -> upcoming 9 AM reminders sorted chronologically by date.
-export function planReminders({
-  cases,
-  medicines,
-  records,
-  ladders,
-  places,
-  today,
-  t,
-}) {
+// Example: planReminders({ cases, now: new Date(2026, 10, 30, 15, 0) }) skips past times.
+export function planReminders(opts) {
+  const { cases, medicines, records, ladders, places, today, now, t } =
+    opts || {};
+  const refNow =
+    now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
   const refToday = isCalendarDate(today) ? today : todayText();
   const tr = typeof t === 'function' ? t : (k) => k;
   const out = [];
   planCases(cases, ladders, refToday, tr, out);
   planMedicines(medicines, refToday, tr, out);
   planMoney(records, places, refToday, tr, out);
-  return out.sort((a, b) => a.date.getTime() - b.date.getTime());
+  return out
+    .filter((item) => item.date.getTime() > refNow.getTime())
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
 }

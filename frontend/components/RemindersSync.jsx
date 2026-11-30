@@ -32,6 +32,7 @@ export default function RemindersSync() {
       cancelAllReminders();
       return;
     }
+    const now = new Date();
     const plan = planReminders({
       cases,
       medicines,
@@ -39,6 +40,7 @@ export default function RemindersSync() {
       ladders,
       places,
       today: todayText(),
+      now,
       t,
     });
     syncReminders(plan, t('reminders.channelName'));
