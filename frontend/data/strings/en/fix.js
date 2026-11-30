@@ -67,6 +67,7 @@ const fix = {
       earlier: 'More than 2 days ago',
     },
     saveButton: 'Save case',
+    clipboardEmpty: 'Nothing to paste from your clipboard.',
   },
   dateField: {
     today: 'Today',

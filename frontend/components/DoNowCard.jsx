@@ -1,17 +1,16 @@
-// This file renders the active escalation step, action buttons (call/web/share), and contact check status.
+// This file renders the active escalation step, action buttons (call/web/share/copy), and check status.
 // Share is a React Native API that opens Android's native Share Sheet to send complaint drafts anywhere.
-// It uses Card, AppText, Button, Share, openPhone/openWeb, buildDraft, and showDate.
+// It uses Card, AppText, DoNowActions, buildDraft, and showDate.
 
 import React, { useMemo } from 'react';
 import { Alert, Share, StyleSheet } from 'react-native';
 import Card from './Card';
 import AppText from './AppText';
-import Button from './Button';
+import DoNowActions from './DoNowActions';
 import { useColors } from '../utils/ThemeContext';
 import { t } from '../data/strings';
 import { showDate } from '../utils/dates';
 import { buildDraft } from '../utils/draft';
-import { openPhone, openWeb } from '../utils/links';
 
 export default function DoNowCard({
   caseItem,
@@ -24,12 +23,12 @@ export default function DoNowCard({
 }) {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
+  const draftText = buildDraft(caseItem, active, contact?.name);
   const onShare = async () => {
-    const message = buildDraft(caseItem, active, contact?.name);
     try {
-      await Share.share({ message });
+      await Share.share({ message: draftText });
     } catch {
-      Alert.alert(t('fix.caseDetails.shareDraftButton'), message);
+      Alert.alert(t('fix.caseDetails.shareDraftButton'), draftText);
     }
   };
 
@@ -64,34 +63,15 @@ export default function DoNowCard({
               ? `${t('fix.caseDetails.nextStepIn')} ${daysLeft} ${t('fix.caseDetails.days')}: ${upcoming.who}`
               : t('fix.caseDetails.lastStep')}
           </AppText>
-
-          {isRbi && hasWeb ? (
-            <Button
-              onPress={() => openWeb(contact.website)}
-              title={t('fix.caseDetails.openCmsRbiButton')}
-              variant="primary"
-            />
-          ) : null}
-          {hasPhone ? (
-            <Button
-              onPress={() => openPhone(phoneNum)}
-              title={`${t('fix.caseDetails.callButtonPrefix')} ${phoneNum}`}
-              variant={isRbi ? 'quiet' : 'primary'}
-            />
-          ) : null}
-          {!isRbi && hasWeb ? (
-            <Button
-              onPress={() => openWeb(contact.website)}
-              title={t('fix.caseDetails.websiteButton')}
-              variant={hasPhone ? 'quiet' : 'primary'}
-            />
-          ) : null}
-          <Button
-            onPress={onShare}
-            title={t('fix.caseDetails.shareDraftButton')}
-            variant={!hasPhone && !hasWeb ? 'primary' : 'quiet'}
+          <DoNowActions
+            draftText={draftText}
+            hasPhone={hasPhone}
+            hasWeb={hasWeb}
+            isRbi={isRbi}
+            onShare={onShare}
+            phoneNum={phoneNum}
+            website={contact?.website}
           />
-
           {contact ? (
             <AppText size="caption" style={styles.verified}>
               {contact.verifiedOn

@@ -8,6 +8,9 @@ const common = {
   back: 'Back',
   loading: 'Loading...',
   notLoadedYet: 'Not loaded yet',
+  copy: 'Copy',
+  copied: 'Copied',
+  paste: 'Paste',
   tabs: {
     fix: 'Fix',
     find: 'Find',

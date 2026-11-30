@@ -8,6 +8,9 @@ const common = {
   back: 'वापस',
   loading: 'लोड हो रहा है...',
   notLoadedYet: 'अभी लोड नहीं हुआ',
+  copy: 'कॉपी करें',
+  copied: 'कॉपी हो गया',
+  paste: 'पेस्ट करें',
   tabs: {
     fix: 'सुलझाएं',
     find: 'खोजें',

@@ -1,5 +1,5 @@
 // This file renders a labelled text input field themed with active palette colours.
-// It uses TextInput, useMemo, AppText, and useColors from utils/ThemeContext.jsx.
+// Supports an optional rightElement (such as a 48dp Paste icon button) inline beside the input.
 // Used by case creation, medicine form, and person entry screens.
 
 import React, { useMemo } from 'react';
@@ -11,6 +11,7 @@ const makeStyles = (colors) =>
   StyleSheet.create({
     container: { marginBottom: 16 },
     label: { marginBottom: 8, color: colors.ink },
+    row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     input: {
       minHeight: 48,
       backgroundColor: colors.surface,
@@ -21,6 +22,7 @@ const makeStyles = (colors) =>
       fontSize: 16,
       color: colors.ink,
     },
+    flexInput: { flex: 1 },
   });
 
 export default function Field({
@@ -29,9 +31,20 @@ export default function Field({
   onChangeText,
   placeholder,
   keyboardType = 'default',
+  rightElement,
 }) {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
+  const box = (
+    <TextInput
+      keyboardType={keyboardType}
+      onChangeText={onChangeText}
+      placeholder={placeholder}
+      placeholderTextColor={colors.muted}
+      style={[styles.input, rightElement && styles.flexInput]}
+      value={value}
+    />
+  );
 
   return (
     <View style={styles.container}>
@@ -40,14 +53,14 @@ export default function Field({
           {label}
         </AppText>
       ) : null}
-      <TextInput
-        keyboardType={keyboardType}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        placeholderTextColor={colors.muted}
-        style={styles.input}
-        value={value}
-      />
+      {rightElement ? (
+        <View style={styles.row}>
+          {box}
+          {rightElement}
+        </View>
+      ) : (
+        box
+      )}
     </View>
   );
 }

@@ -65,6 +65,7 @@ const fix = {
       earlier: '2 दिन से पहले',
     },
     saveButton: 'केस सहेजें',
+    clipboardEmpty: 'क्लिपबोर्ड में पेस्ट करने के लिए कुछ नहीं है।',
   },
   dateField: {
     today: 'आज',
