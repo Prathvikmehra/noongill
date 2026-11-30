@@ -56,6 +56,9 @@ const find = {
     notePlaceholder: 'जैसे शाखा का नाम या रेफरेंस नंबर...',
     saveButton: 'अपडेट सहेजें',
     savedMessage: 'सहेजा गया',
+    remindButton: '7 दिन बाद फिर जांचने की याद दिलाएं',
+    remindSet: '{date} के लिए रिमाइंडर सेट हो गया',
+    remindOffError: 'पहले सेटिंग्स में रिमाइंडर चालू करें।',
     notLoaded: 'जगह की जानकारी अभी लोड नहीं हुई।',
   },
   person: {

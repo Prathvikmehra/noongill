@@ -38,6 +38,10 @@ jest.mock('expo-location', () => ({
   Accuracy: { Balanced: 3 },
 }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
+jest.mock('expo-notifications', () => ({
+  setNotificationHandler: jest.fn(),
+  cancelAllScheduledNotificationsAsync: jest.fn(async () => {}),
+}));
 jest.setTimeout(60000);
 
 beforeEach(async () => {

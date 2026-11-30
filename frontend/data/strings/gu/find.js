@@ -56,6 +56,9 @@ const find = {
     notePlaceholder: 'દા.ત. શાખાનું નામ અથવા રેફરન્સ નંબર...',
     saveButton: 'અપડેટ સાચવો',
     savedMessage: 'સાચવાયું',
+    remindButton: '7 દિવસ પછી ફરી તપાસવાની યાદ અપાવો',
+    remindSet: '{date} માટે રિમાઇન્ડર સેટ થયું',
+    remindOffError: 'પહેલાં સેટિંગ્સમાં રિમાઇન્ડર ચાલુ કરો.',
     notLoaded: 'જગ્યાની વિગતો હજી લોડ થઈ નથી.',
   },
   person: {

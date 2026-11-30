@@ -11,6 +11,7 @@ All Hindi and Gujarati string files below are machine-drafted and should be revi
 | `frontend/data/strings/hi/medicine.js`    | Hindi    | Medicine saver, medicine form, Jan Aushadhi    |             |
 | `frontend/data/strings/hi/settings.js`    | Hindi    | Settings, theme, language, privacy, wipe       |             |
 | `frontend/data/strings/hi/scripts.js`     | Hindi    | Spoken helpline scripts (letters stay English) |             |
+| `frontend/data/strings/hi/reminders.js`   | Hindi    | Local 9 AM notification titles and bodies      |             |
 | `frontend/data/strings/gu/common.js`      | Gujarati | Shared tabs and buttons                        |             |
 | `frontend/data/strings/gu/fix.js`         | Gujarati | Fix home, New Case, Dates, My Cases            |             |
 | `frontend/data/strings/gu/caseDetails.js` | Gujarati | Action Plan, scripts UI, resolve               |             |
@@ -18,3 +19,4 @@ All Hindi and Gujarati string files below are machine-drafted and should be revi
 | `frontend/data/strings/gu/medicine.js`    | Gujarati | Medicine saver, medicine form, Jan Aushadhi    |             |
 | `frontend/data/strings/gu/settings.js`    | Gujarati | Settings, theme, language, privacy, wipe       |             |
 | `frontend/data/strings/gu/scripts.js`     | Gujarati | Spoken helpline scripts (letters stay English) |             |
+| `frontend/data/strings/gu/reminders.js`   | Gujarati | Local 9 AM notification titles and bodies      |             |

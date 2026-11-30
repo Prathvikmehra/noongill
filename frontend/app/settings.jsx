@@ -11,6 +11,7 @@ import AppText from '../components/AppText';
 import Button from '../components/Button';
 import LanguageCard from '../components/LanguageCard';
 import ThemeCard from '../components/ThemeCard';
+import RemindersCard from '../components/RemindersCard';
 import DeleteDataCard from '../components/DeleteDataCard';
 import useContent from '../utils/useContent';
 import { t } from '../data/strings';
@@ -36,6 +37,7 @@ export default function SettingsScreen() {
     <Screen>
       <LanguageCard />
       <ThemeCard />
+      <RemindersCard />
       <Card>
         <AppText bold size="title">
           {t('settings.title')}

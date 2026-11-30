@@ -19,6 +19,19 @@ const settings = {
     gu: 'ગુજરાતી',
   },
   languageBackendNote: 'Some guides are still in English only.',
+  remindersTitle: 'Reminders',
+  remindersOn: 'On',
+  remindersOff: 'Off',
+  remindersExplainTitle: 'About reminders',
+  remindersExplainBody:
+    'We can remind you at 9 in the morning on the day a case moves to its next step, and when a medicine refill is due. Reminders stay on this phone.',
+  remindersContinue: 'Continue',
+  remindersNotNow: 'Not now',
+  remindersDenied:
+    'Reminders are off. You can still see your next step inside the app.',
+  remindersOpenSettings: 'Open phone settings',
+  remindersExactNote:
+    'Reminders stay on your phone and may arrive a few minutes late.',
   aboutTitle: 'About Dastak',
   aboutBody:
     'Dastak helps Indian households resolve disputes and recover money.',

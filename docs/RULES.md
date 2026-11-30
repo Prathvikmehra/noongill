@@ -16,3 +16,4 @@
 14. NEVER SHOW A MADE-UP VALUE. If data is missing, say so in words. A fallback may only be real data that ships with the app (the bundled content), never a guess.
 15. EVERY t('path') MUST EXIST. Run npm run check-strings. A screen that shows a raw key is a bug.
 16. RUN THE SMOKE TEST. npm test renders every screen. A crash in any screen fails it.
+17. If a command runs more than 5 minutes with no output, stop it, say so, and try a smaller command; never leave a task waiting overnight.

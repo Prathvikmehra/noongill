@@ -14,6 +14,7 @@ import { useCases } from '../utils/CasesContext';
 import { usePeople } from '../utils/PeopleContext';
 import { useMoney } from '../utils/MoneyContext';
 import { useMedicines } from '../utils/MedicineContext';
+import { useReminders } from '../utils/RemindersContext';
 
 const makeStyles = (colors) =>
   StyleSheet.create({
@@ -29,6 +30,7 @@ export default function DeleteDataCard() {
   const { resetAll: resetPeople } = usePeople();
   const { resetAll: resetMoney } = useMoney();
   const { resetAll: resetMedicines } = useMedicines();
+  const { resetAll: resetReminders } = useReminders();
   const [result, setResult] = useState('');
 
   const confirmDelete = () => {
@@ -43,6 +45,7 @@ export default function DeleteDataCard() {
             resetPeople,
             resetMoney,
             resetMedicines,
+            resetReminders,
           ]);
           setResult(res.ok ? 'ok' : 'err');
         },

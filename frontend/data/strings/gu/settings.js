@@ -18,6 +18,18 @@ const settings = {
     gu: 'ગુજરાતી',
   },
   languageBackendNote: 'કેટલીક માર્ગદર્શિકા હજી ફક્ત અંગ્રેજીમાં જ છે.',
+  remindersTitle: 'રિમાઇન્ડર',
+  remindersOn: 'ચાલુ',
+  remindersOff: 'બંધ',
+  remindersExplainTitle: 'રિમાઇન્ડર વિશે',
+  remindersExplainBody:
+    'જ્યારે કોઈ કેસનું આગળનું પગલું આવે અથવા દવા ફરી લેવાનો સમય થાય, ત્યારે અમે સવારે 9 વાગ્યે યાદ અપાવી શકીએ છીએ. રિમાઇન્ડર આ ફોનમાં જ રહે છે.',
+  remindersContinue: 'આગળ વધો',
+  remindersNotNow: 'અત્યારે નહીં',
+  remindersDenied:
+    'રિમાઇન્ડર બંધ છે. તમે હજી પણ એપની અંદર તમારું આગળનું પગલું જોઈ શકો છો.',
+  remindersOpenSettings: 'ફોન સેટિંગ્સ ખોલો',
+  remindersExactNote: 'રિમાઇન્ડર તમારા ફોનમાં રહે છે અને થોડી મિનિટો મોડા આવી શકે છે.',
   aboutTitle: 'Dastak વિશે',
   aboutBody:
     'Dastak ભારતીય પરિવારોને ફરિયાદો ઉકેલવા અને અટકેલા પૈસા પાછા મેળવવામાં મદદ કરે છે.',

@@ -57,6 +57,9 @@ const find = {
     notePlaceholder: 'e.g. Branch name or reference number...',
     saveButton: 'Save update',
     savedMessage: 'Saved',
+    remindButton: 'Remind me in 7 days to check again',
+    remindSet: 'Reminder set for {date}',
+    remindOffError: 'Turn on reminders in Settings first.',
     notLoaded: 'Place details not loaded yet.',
   },
   person: {

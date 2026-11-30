@@ -12,14 +12,14 @@ import React, {
 import { loadData, saveData } from './storage';
 
 const STORAGE_KEY = 'money';
-const VALID_STATUSES = [
-  'notChecked',
-  'nothing',
-  'found',
-  'claimStarted',
-  'received',
-];
-const EMPTY_RECORD = { status: 'notChecked', amount: '', note: '' };
+// prettier-ignore
+const VALID_STATUSES = ['notChecked', 'nothing', 'found', 'claimStarted', 'received'];
+const EMPTY_RECORD = {
+  status: 'notChecked',
+  amount: '',
+  note: '',
+  followUp: '',
+};
 const MoneyContext = createContext(null);
 
 export function MoneyProvider({ children }) {
@@ -56,6 +56,7 @@ export function MoneyProvider({ children }) {
         : 'notChecked',
       amount: entry.amount || '',
       note: entry.note || '',
+      followUp: typeof entry.followUp === 'string' ? entry.followUp : '',
     };
   };
 
@@ -68,6 +69,7 @@ export function MoneyProvider({ children }) {
       status,
       amount: typeof record.amount === 'string' ? record.amount : '',
       note: typeof record.note === 'string' ? record.note : '',
+      followUp: typeof record.followUp === 'string' ? record.followUp : '',
     };
     setRecords((prev) => ({
       ...prev,

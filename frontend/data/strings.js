@@ -9,6 +9,7 @@ import enFind from './strings/en/find.js';
 import enMedicine from './strings/en/medicine.js';
 import enSettings from './strings/en/settings.js';
 import enScripts from './strings/en/scripts.js';
+import enReminders from './strings/en/reminders.js';
 import hiCommon from './strings/hi/common.js';
 import hiFix from './strings/hi/fix.js';
 import hiCaseDetails from './strings/hi/caseDetails.js';
@@ -16,6 +17,7 @@ import hiFind from './strings/hi/find.js';
 import hiMedicine from './strings/hi/medicine.js';
 import hiSettings from './strings/hi/settings.js';
 import hiScripts from './strings/hi/scripts.js';
+import hiReminders from './strings/hi/reminders.js';
 import guCommon from './strings/gu/common.js';
 import guFix from './strings/gu/fix.js';
 import guCaseDetails from './strings/gu/caseDetails.js';
@@ -23,14 +25,25 @@ import guFind from './strings/gu/find.js';
 import guMedicine from './strings/gu/medicine.js';
 import guSettings from './strings/gu/settings.js';
 import guScripts from './strings/gu/scripts.js';
+import guReminders from './strings/gu/reminders.js';
 
-function pack(common, fix, caseDetails, find, medicine, settings, scripts) {
+function pack(
+  common,
+  fix,
+  caseDetails,
+  find,
+  medicine,
+  settings,
+  scripts,
+  reminders
+) {
   return {
     common,
     fix: { ...fix, caseDetails },
     find: { ...find, ...medicine },
     settings,
     scripts,
+    reminders,
   };
 }
 
@@ -42,7 +55,8 @@ export const bundles = {
     enFind,
     enMedicine,
     enSettings,
-    enScripts
+    enScripts,
+    enReminders
   ),
   hi: pack(
     hiCommon,
@@ -51,7 +65,8 @@ export const bundles = {
     hiFind,
     hiMedicine,
     hiSettings,
-    hiScripts
+    hiScripts,
+    hiReminders
   ),
   gu: pack(
     guCommon,
@@ -60,7 +75,8 @@ export const bundles = {
     guFind,
     guMedicine,
     guSettings,
-    guScripts
+    guScripts,
+    guReminders
   ),
 };
 
@@ -81,9 +97,7 @@ function lookup(bundle, path) {
   for (const key of path.split('.')) {
     if (current && typeof current === 'object' && key in current) {
       current = current[key];
-    } else {
-      return undefined;
-    }
+    } else return undefined;
   }
   return typeof current === 'string' ? current : undefined;
 }

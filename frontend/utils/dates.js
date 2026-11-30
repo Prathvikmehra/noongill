@@ -43,7 +43,7 @@ function parseParts(text) {
   };
 }
 
-export function isValidDate(text) {
+export function isCalendarDate(text) {
   const parts = parseParts(text);
   if (!parts) return false;
   const { year, month, day } = parts;
@@ -59,11 +59,15 @@ export function isValidDate(text) {
   }
   // Construct date from numbers to verify genuine calendar existence (e.g. leap years)
   const probe = new Date(year, month - 1, day);
-  const matches =
+  return (
     probe.getFullYear() === year &&
     probe.getMonth() === month - 1 &&
-    probe.getDate() === day;
-  if (!matches) return false;
+    probe.getDate() === day
+  );
+}
+
+export function isValidDate(text) {
+  if (!isCalendarDate(text)) return false;
   // Future dates are rejected for incident reporting
   return text <= todayText();
 }

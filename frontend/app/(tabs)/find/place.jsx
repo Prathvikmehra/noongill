@@ -1,5 +1,5 @@
 // This file shows one unclaimed-money place guide and lets the person save status updates.
-// It delegates guide rendering to PlaceGuideCard and status editing to PlaceStatusCard.
+// It delegates guide rendering to PlaceGuideCard, status to PlaceStatusCard, and reminders to PlaceReminderCard.
 // Route parameters placeId and personId choose which place and household member to update.
 
 import React, { useState } from 'react';
@@ -8,6 +8,7 @@ import Screen from '../../../components/Screen';
 import AppText from '../../../components/AppText';
 import PlaceGuideCard from '../../../components/PlaceGuideCard';
 import PlaceStatusCard from '../../../components/PlaceStatusCard';
+import PlaceReminderCard from '../../../components/PlaceReminderCard';
 import PassedNoteCard from '../../../components/PassedNoteCard';
 import { t } from '../../../data/strings';
 import useContent from '../../../utils/useContent';
@@ -30,6 +31,7 @@ export default function PlaceScreen() {
   const [status, setStatus] = useState(savedRecord.status);
   const [amount, setAmount] = useState(savedRecord.amount);
   const [note, setNote] = useState(savedRecord.note);
+  const [followUp, setFollowUp] = useState(savedRecord.followUp);
   const [savedNotice, setSavedNotice] = useState(false);
 
   const place = (places || []).find((p) => p.id === placeId);
@@ -59,7 +61,7 @@ export default function PlaceScreen() {
           setSavedNotice(false);
         }}
         onSave={() => {
-          setRecord(personId, placeId, { status, amount, note });
+          setRecord(personId, placeId, { status, amount, note, followUp });
           setSavedNotice(true);
         }}
         onStatusChange={(val) => {
@@ -68,6 +70,18 @@ export default function PlaceScreen() {
         }}
         savedNotice={savedNotice}
         status={status}
+      />
+      <PlaceReminderCard
+        followUp={followUp}
+        onSetFollowUp={(dateText) => {
+          setFollowUp(dateText);
+          setRecord(personId, placeId, {
+            status,
+            amount,
+            note,
+            followUp: dateText,
+          });
+        }}
       />
     </Screen>
   );
