@@ -1,26 +1,31 @@
 # Student Tour of Dastak
 
 ## 1. Folder Map
+
 - `frontend/utils/CasesContext.jsx`: React Context managing the offline list of customer cases.
 - `frontend/utils/PeopleContext.jsx`, `MoneyContext.jsx`, `MedicineContext.jsx`: Shared household people, money records, and medicine logs.
 - `frontend/utils/dates.js`, `money.js`, `steps.js`, `medicineMath.js`: Pure calendar, Rupee, escalation, and medicine math helpers.
 - `frontend/utils/scripts.js`, `draft.js`, `links.js`, `router.js`: Call scripts, complaint drafts, safe links, and keyword routing.
 - `frontend/components/`: Accessible UI blocks (`UrgentBanner`, `FraudShortcutCard`, `NewCaseStrip`, `DateField`, etc.).
-- `frontend/data/strings/`: Modular strings (`common.js`, `fix.js`, `caseDetails.js`, `find.js`, `settings.js`, `scripts.js`).
+- `frontend/data/strings/`: Translations in `en/`, `hi/`, and `gu/` (`common.js`, `fix.js`, `caseDetails.js`, `find.js`, `medicine.js`, `settings.js`, `scripts.js`).
 - `frontend/scripts/`: Node checks (`sync-content.js`, `check-content.js`, `check-strings.js`).
 
 ## 2. Managing Cases Offline with React Context
+
 React Context (`CasesContext.jsx`) acts as a global broadcast channel for state:
+
 - When the app starts, it reads saved cases from `AsyncStorage` into memory via `useState`.
 - `CasesProvider` in `app/_layout.jsx` wraps the entire app, making `cases`, `addCase`, and `updateCase` accessible anywhere via `useCases()`.
 - Every time a case is created, ticked, or resolved, `useEffect` saves the full list back to device storage.
 
 ## 3. Where the Content Comes From (3-Tier Fallback)
+
 1. **Network**: If `process.env.EXPO_PUBLIC_API_URL` is set, fetches latest public facts. If empty, skips network.
 2. **Cache**: If network fails or is skipped, reads previously cached facts from `AsyncStorage`.
 3. **Bundled JSON**: If storage is empty, uses bundled files in `data/content/`. The app never crashes.
 
 ## 4. Testing the Three Levels on Your Phone (Windows)
+
 1. Find your PC's Wi-Fi IPv4 address by running `ipconfig` in PowerShell or Command Prompt.
 2. Start the backend server: `cd backend; npm run dev` (allow Node.js on Private networks if Windows Firewall asks).
 3. Create `frontend/.env` containing `EXPO_PUBLIC_API_URL=http://<your-ipv4-address>:3000` (`.env` is in `.gitignore`).
@@ -29,6 +34,7 @@ React Context (`CasesContext.jsx`) acts as a global broadcast channel for state:
 6. Clear app data or use a fresh install while backend is stopped — Settings should show `"(built into the app)"`.
 
 ## 5. Glossary & New Concepts
+
 - **Context**: A React feature to share data across all screens without passing props through every layer.
 - **Route Parameters**: Key-value values passed when opening a screen (like `issue`, `note`, `suggest`, and `fraudWhen` sent to `/fix/new-case`) and read via `useLocalSearchParams()`. They let one screen pre-fill the next screen without saving anything yet.
 - **Keyword Matching (`utils/router.js`)**: Scans plain text against lists of English, Hindi, and Gujarati keywords loaded from `keywords.json`. English words check whole-word boundaries so `'otp'` does not match `'hotpot'` and `'atm'` does not match `'treatment'`. Strong fraud signs win immediately; weak fraud signs (whether alone or with another issue) never auto-pick fraud and instead offer both `bank` and `fraud` calmly on the next screen.
@@ -43,3 +49,5 @@ React Context (`CasesContext.jsx`) acts as a global broadcast channel for state:
 - **Share**: React Native API (`Share.share`) that opens Android's native Share Sheet to send text via WhatsApp, email, or SMS.
 - **Date.now() milliseconds**: Plain count of milliseconds elapsed since 1970, used to measure real-time 24-hour urgency safely.
 - **Named Export**: A function exported by exact name (`export function x`) and imported with `{ x }`.
+- **Language Remount (`key={language}` in `utils/LanguageContext.jsx`)**: React keeps a component alive unless its `key` changes. Wrapping `<RootStack />` in `<View key={language}>` inside `LanguageProvider` forces navigation tabs, headers, and screens to unmount and remount freshly whenever you pick Hindi or Gujarati, so every `t(...)` call reads the new language immediately while outer data contexts stay mounted.
+- **English Complaint Drafts & Guides**: Complaint letter drafts (`utils/draft.js`) stay in English because Indian portals and ombudsmen accept English letters; public backend guides (`ladders`, `places`, `contacts`) also remain English-only in this release.

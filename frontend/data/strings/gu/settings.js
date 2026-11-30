@@ -1,0 +1,44 @@
+// Machine-drafted. Needs review by a native speaker before release.
+// This file stores Gujarati string definitions for the Settings, theme, language, privacy, and data wipe UI.
+// It mirrors data/strings/en/settings.js using plain everyday Gujarati and native language labels.
+
+const settings = {
+  title: 'સેટિંગ્સ અને પ્રાઇવસી',
+  subtitle: 'જાહેર માહિતી આપોઆપ અપડેટ થાય છે. તમારી ખાનગી વિગતો આ ફોનમાં જ રહે છે.',
+  themeTitle: 'થીમ',
+  themeOptions: {
+    system: 'ફોનનું સેટિંગ',
+    light: 'લાઇટ (Light)',
+    dark: 'ડાર્ક (Dark)',
+  },
+  languageTitle: 'ભાષા',
+  languageOptions: {
+    en: 'English',
+    hi: 'हिन्दी',
+    gu: 'ગુજરાતી',
+  },
+  languageBackendNote: 'કેટલીક માર્ગદર્શિકા હજી ફક્ત અંગ્રેજીમાં જ છે.',
+  aboutTitle: 'Dastak વિશે',
+  aboutBody:
+    'Dastak ભારતીય પરિવારોને ફરિયાદો ઉકેલવા અને અટકેલા પૈસા પાછા મેળવવામાં મદદ કરે છે.',
+  privacyTitle: 'તમારી પ્રાઇવસી',
+  privacyBody:
+    'આ એપ અપડેટ થયેલ હેલ્પલાઇન અને ગાઇડ તપાસવા સર્વરનો સંપર્ક કરે છે; સર્વર ફક્ત ફોનનું IP સરનામું જુએ છે (કોઈ પણ વેબસાઇટની જેમ), પરંતુ તમારા કેસ, શોધ, દવાઓ કે પરિવારની કોઈ માહિતી જતી નથી; બધી ખાનગી વિગતો ફોનમાં જ રહે છે. કોન્ટેક્ટ્સ ફક્ત ત્યારે જ વંચાય છે જ્યારે તમે કોન્ટેક્ટ્સમાંથી પસંદ કરો દબાવો અને ફક્ત તમે પસંદ કરેલું નામ જ સાચવાય છે. લોકેશન ફક્ત નજીકનો સ્ટોર શોધતી વખતે વપરાય છે, ક્યાંય સાચવાતું કે મોકલાતું નથી.',
+  updateInfo: 'માહિતી છેલ્લે અપડેટ થઈ:',
+  notLoadedYet: 'માહિતી છેલ્લે અપડેટ થઈ: હજી લોડ થઈ નથી',
+  sourceInternet: 'ઇન્ટરનેટ પરથી',
+  sourceSaved: 'આ ફોનમાં સાચવેલી',
+  sourceBundled: 'એપમાં પહેલેથી સામેલ',
+  deleteTitle: 'મારો બધો ડેટા દૂર કરો',
+  deleteBody:
+    'આ ફોનમાંથી તમારા સાચવેલા કેસ, પરિવારના સભ્યો, પૈસાની તપાસ, દવાઓ અને સાચવેલી ગાઇડ નકલો દૂર કરે છે. તમારી થીમ અને ભાષાની પસંદગી જળવાઈ રહે છે.',
+  deleteButton: 'મારો બધો ડેટા દૂર કરો',
+  deleteConfirmText:
+    'આ ફોનમાંથી તમારા બધા કેસ, સભ્યો, પૈસા અને દવાઓના રેકોર્ડ દૂર કરવા છે? આ પાછું નહીં આવે.',
+  deleteCancel: 'રદ કરો',
+  deleteConfirm: 'બધું દૂર કરો',
+  deleteSuccess: 'તમારો બધો ડેટા દૂર થઈ ગયો.',
+  deleteError: 'બધું દૂર થઈ શક્યું નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
+};
+
+export default settings;

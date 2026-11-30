@@ -25,16 +25,18 @@ Dastak ("a knock on the door") is an Android-first helper app for Indian househo
 ```
 
 ## Structure
+
 - `frontend/app/(tabs)/fix/`: Full offline complaint tracking and escalation workflows.
 - `frontend/app/(tabs)/find/`: Unclaimed money radar (`money.jsx`, `place.jsx`, `person.jsx`) and medicine saver (`medicine.jsx`, `medicine-form.jsx`).
 - `frontend/components/`: Accessible UI elements (`DateField.jsx`, `PeopleChips.jsx`, `MedicineCard.jsx`, `NearStoreCard.jsx`, >=48dp targets).
-- `frontend/data/strings/`: Modular string definitions (`common`, `fix`, `caseDetails`, `find`, `medicine`, `settings`, `scripts`).
+- `frontend/data/strings/`: Modular English, Hindi, and Gujarati strings (`en/`, `hi/`, `gu/`).
 - `frontend/utils/`: `CasesContext`, `PeopleContext`, `MoneyContext`, `MedicineContext`, `medicineMath`, `moneySummary`, `router`, dates, money.
 - `backend/content/`: Verified source of truth for helplines, ladders, and guides.
 
 ## Running the Project
 
 ### Backend (Public Content Server)
+
 ```bash
 cd backend
 npm install
@@ -43,6 +45,7 @@ npm run dev
 ```
 
 ### Frontend (Mobile App)
+
 ```bash
 cd frontend
 npm install

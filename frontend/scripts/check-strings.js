@@ -1,10 +1,11 @@
-// This script checks all t('...') calls in code and bans unsafe wording across data/strings/*.js.
-// It uses Node fs, path, url modules and dynamically imports data/strings modules.
-// Run "npm run check-strings" to catch missing keys and prohibited medicine-switching phrases.
+// This script checks t('...') calls in code, translation parity across en/hi/gu, and English copy rules.
+// It uses Node fs, path, url modules plus check-strings-i18n.js for translation validation.
+// Run "npm run check-strings" before commits to catch missing keys, broken placeholders, or unsafe words.
 
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
+const { checkTranslations } = require('./check-strings-i18n');
 
 const ROOT = path.resolve(__dirname, '..');
 const FOLDERS = ['app', 'components', 'utils'];
@@ -46,7 +47,7 @@ function scanObject(obj, file, prefix, hits) {
 }
 
 async function checkBannedWords() {
-  const dir = path.join(ROOT, 'data', 'strings');
+  const dir = path.join(ROOT, 'data', 'strings', 'en');
   const files = collectFiles(dir);
   const hits = [];
   for (const full of files) {
@@ -58,7 +59,7 @@ async function checkBannedWords() {
 
 async function main() {
   const stringsUrl = pathToFileURL(path.join(ROOT, 'data/strings.js')).href;
-  const { default: strings } = await import(stringsUrl);
+  const { default: strings, bundles } = await import(stringsUrl);
   const files = FOLDERS.flatMap((f) => collectFiles(path.join(ROOT, f)));
   const callRegex = /\bt\(\s*(['"`])([\s\S]*?)\1\s*\)/g;
   const missing = [];
@@ -89,6 +90,8 @@ async function main() {
   for (const m of missing) {
     console.error(`Missing string: ${m.rel}:${m.line} -> ${m.expr}`);
   }
+  const i18nErrors = checkTranslations(bundles);
+  for (const e of i18nErrors) console.error(e);
   const bannedHits = await checkBannedWords();
   for (const b of bannedHits) {
     console.error(`Forbidden word "${b.word}" in ${b.file} -> ${b.key}`);
@@ -96,7 +99,9 @@ async function main() {
   console.log(
     `Checked ${checked} string paths (${dynamic.length} dynamic, not checked).`
   );
-  if (missing.length > 0 || bannedHits.length > 0) process.exit(1);
+  if (missing.length > 0 || i18nErrors.length > 0 || bannedHits.length > 0) {
+    process.exit(1);
+  }
 }
 
 main();

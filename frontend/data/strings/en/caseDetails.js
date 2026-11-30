@@ -1,6 +1,6 @@
-// This file stores string definitions for the active case screen, links, scripts, and resolution UI.
+// This file stores English string definitions for the active case screen, links, scripts, and resolution UI.
 // It exports a plain JavaScript object merged under fix.caseDetails by data/strings.js.
-// It keeps fix.js well under the 120-line limit while centralizing English copy.
+// Keeping this file separate keeps fix.js under the 120-line limit while centralizing English copy.
 
 const caseDetails = {
   title: 'Action Plan',

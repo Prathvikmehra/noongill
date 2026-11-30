@@ -1,8 +1,8 @@
-// This file generates plain-text complaint drafts containing only facts entered by the user.
-// It is pure JavaScript (no React Native imports) using templates from strings/scripts.js and helpers.
-// It is used by DoNowCard.jsx for sharing complaints and verified directly in Node.
+// This file generates plain-English complaint drafts containing only facts entered by the user.
+// It is pure JavaScript (no React Native imports) using templates from en/scripts.js and helpers.
+// Formal letters stay in English because Indian portals accept English; used by DoNowCard.jsx.
 
-import s from '../data/strings/scripts.js';
+import s from '../data/strings/en/scripts.js';
 import { isValidDate, showDate } from './dates.js';
 import { parseAmount, showRupees } from './money.js';
 

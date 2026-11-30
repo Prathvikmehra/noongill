@@ -1,6 +1,6 @@
 // This file renders the Delete all my data card with confirmation Alert and outcome feedback.
 // It uses deleteAllData from utils/deleteAll.js plus resetAll from all four data contexts.
-// Rendered on SettingsScreen; keeps the user's theme choice while erasing personal data.
+// Rendered on SettingsScreen; keeps the user's theme and language choices while erasing data.
 
 import React, { useMemo, useState } from 'react';
 import { Alert, StyleSheet } from 'react-native';

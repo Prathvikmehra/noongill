@@ -1,5 +1,5 @@
-// This file displays Settings: Theme selector, content update date, privacy notice, and data wipe.
-// It uses Screen, Card, ThemeCard, DeleteDataCard, Button, useContent, and strings.
+// This file displays Settings: Language and Theme pickers, content update date, privacy, and wipe.
+// It uses Screen, Card, LanguageCard, ThemeCard, DeleteDataCard, Button, useContent, and strings.
 // Accessed via the gear icon in the Fix and Find tab headers.
 
 import React from 'react';
@@ -9,6 +9,7 @@ import Screen from '../components/Screen';
 import Card from '../components/Card';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
+import LanguageCard from '../components/LanguageCard';
 import ThemeCard from '../components/ThemeCard';
 import DeleteDataCard from '../components/DeleteDataCard';
 import useContent from '../utils/useContent';
@@ -33,6 +34,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen>
+      <LanguageCard />
       <ThemeCard />
       <Card>
         <AppText bold size="title">

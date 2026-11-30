@@ -1,4 +1,4 @@
-// This file stores string definitions for the Medicine saver, medicine form, and near-me store card.
+// This file stores English string definitions for the Medicine saver, medicine form, and near-me store card.
 // It avoids words like substitute/replace so the app never recommends switching a medicine.
 // It is imported and merged under find by data/strings.js.
 

@@ -1,12 +1,13 @@
-// This file defines the root navigation stack and wraps the app in theme and data providers.
-// ThemeProvider sits outermost so RootStack and every screen read light/dark colours dynamically.
-// It uses Stack, StatusBar, ThemeProvider, and the four offline storage context providers.
+// This file defines the root navigation stack and wraps the app in theme, data, and language providers.
+// LanguageProvider sits inside data providers so switching language remounts navigation without dropping state.
+// It uses Stack, StatusBar, ThemeProvider, LanguageProvider, and the four offline storage contexts.
 
 import React from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { t } from '../data/strings';
 import { ThemeProvider, useColors, useTheme } from '../utils/ThemeContext';
+import { LanguageProvider } from '../utils/LanguageContext';
 import { CasesProvider } from '../utils/CasesContext';
 import { MedicineProvider } from '../utils/MedicineContext';
 import { MoneyProvider } from '../utils/MoneyContext';
@@ -42,7 +43,9 @@ export default function RootLayout() {
         <MoneyProvider>
           <PeopleProvider>
             <CasesProvider>
-              <RootStack />
+              <LanguageProvider>
+                <RootStack />
+              </LanguageProvider>
             </CasesProvider>
           </PeopleProvider>
         </MoneyProvider>

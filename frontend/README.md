@@ -15,7 +15,7 @@ This is the mobile application for Dastak, built with React Native and Expo Rout
 - `app/(tabs)/find/`: Screens for finding unclaimed funds and tracking medicine expenses.
 - `app/settings.jsx`: Settings, content update status, and privacy policy.
 - `components/`: UI components (`Screen`, `AppText`, `Button`, `Card`, `Field`, `DateField`).
-- `data/strings/`: Modular string definitions (`common.js`, `fix.js`, `find.js`, `settings.js`).
+- `data/strings/`: Modular English, Hindi, and Gujarati string files (`en/`, `hi/`, `gu/`).
 - `data/content/`: Bundled offline JSON files synchronized from backend.
 - `utils/CasesContext.jsx`: React Context managing saved cases on the device.
 - `utils/dates.js`: Safe numeric date calculations and ISO validation.

@@ -1,6 +1,6 @@
-// This file stores string definitions for the Settings, theme picker, privacy, and data wipe UI.
+// This file stores English string definitions for the Settings, theme, language, privacy, and data wipe UI.
 // It exports a plain JavaScript object merged into data/strings.js.
-// Keeping strings here keeps every message translated cleanly later.
+// Keeping strings here keeps every message aligned across English, Hindi, and Gujarati.
 
 const settings = {
   title: 'Settings & Privacy',
@@ -12,6 +12,13 @@ const settings = {
     light: 'Light',
     dark: 'Dark',
   },
+  languageTitle: 'Language',
+  languageOptions: {
+    en: 'English',
+    hi: 'हिन्दी',
+    gu: 'ગુજરાતી',
+  },
+  languageBackendNote: 'Some guides are still in English only.',
   aboutTitle: 'About Dastak',
   aboutBody:
     'Dastak helps Indian households resolve disputes and recover money.',
@@ -25,7 +32,7 @@ const settings = {
   sourceBundled: 'built into the app',
   deleteTitle: 'Delete all my data',
   deleteBody:
-    'Removes your saved cases, family members, money checks, medicines, and saved guide copies from this phone. Keeps your theme choice.',
+    'Removes your saved cases, family members, money checks, medicines, and saved guide copies from this phone. Keeps your theme and language choices.',
   deleteButton: 'Delete all my data',
   deleteConfirmText:
     'Delete all your cases, people, money records and medicines from this phone? This cannot be undone.',

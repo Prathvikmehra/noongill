@@ -1,8 +1,8 @@
-// This file builds plain-English phone call scripts using only verified facts the user entered.
-// It is pure JavaScript (no React Native imports) using templates from strings/scripts.js and helpers.
-// It is used by CallScript.jsx and verified directly in Node.
+// This file builds phone call scripts in the active language using only entered user facts.
+// It is pure JavaScript (no React Native imports) reading scripts templates via t() and helpers.
+// It is used by CallScript.jsx and verified directly in Node across languages.
 
-import s from '../data/strings/scripts.js';
+import { t } from '../data/strings.js';
 import { isValidDate, showDate } from './dates.js';
 import { parseAmount, showRupees } from './money.js';
 
@@ -13,6 +13,8 @@ function fill(template, vars) {
   }
   return out;
 }
+
+const ts = (key) => t(`scripts.${key}`);
 
 export function buildScript(caseItem, step) {
   const scriptId = step && step.scriptId;
@@ -27,28 +29,30 @@ export function buildScript(caseItem, step) {
 
   if (scriptId === 'rbi14448') {
     const lines = [];
-    if (company) lines.push(fill(s.rbiComplaintAgainst, { company }));
-    if (date) lines.push(fill(s.rbiIncidentDate, { date }));
+    if (company) lines.push(fill(ts('rbiComplaintAgainst'), { company }));
+    if (date) lines.push(fill(ts('rbiIncidentDate'), { date }));
     lines.push(
-      reference ? fill(s.rbiStatusWithRef, { reference }) : s.rbiStatusNoRef
+      reference
+        ? fill(ts('rbiStatusWithRef'), { reference })
+        : ts('rbiStatusNoRef')
     );
-    lines.push(s.rbiGuideOmbudsman);
+    lines.push(ts('rbiGuideOmbudsman'));
     return lines;
   }
 
   if (scriptId === 'cyber1930' || scriptId === 'nch1915') {
     const isCyber = scriptId === 'cyber1930';
-    const lines = [isCyber ? s.cyber1930Opener : s.nch1915Opener];
-    if (amount) lines.push(fill(s.amountLine, { amount }));
+    const lines = [ts(isCyber ? 'cyber1930Opener' : 'nch1915Opener')];
+    if (amount) lines.push(fill(ts('amountLine'), { amount }));
     if (company) {
       lines.push(
-        fill(isCyber ? s.cyberCompanyLine : s.nchCompanyLine, { company })
+        fill(ts(isCyber ? 'cyberCompanyLine' : 'nchCompanyLine'), { company })
       );
     }
-    if (reference) lines.push(fill(s.referenceLine, { reference }));
-    if (date) lines.push(fill(s.incidentDateLine, { date }));
-    if (!isCyber) lines.push(s.nchLanguagePreference);
-    lines.push(isCyber ? s.cyber1930Closer : s.nch1915Closer);
+    if (reference) lines.push(fill(ts('referenceLine'), { reference }));
+    if (date) lines.push(fill(ts('incidentDateLine'), { date }));
+    if (!isCyber) lines.push(ts('nchLanguagePreference'));
+    lines.push(ts(isCyber ? 'cyber1930Closer' : 'nch1915Closer'));
     return lines;
   }
 

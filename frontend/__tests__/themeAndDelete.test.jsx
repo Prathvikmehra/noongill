@@ -62,9 +62,10 @@ test('Dark mode applies darkColors.background on three screens', async () => {
   }
 });
 
-test('deleteAllData clears storage except theme and resets every context', async () => {
+test('deleteAllData clears storage except theme and language and resets contexts', async () => {
   const ref = { current: null };
   await AsyncStorage.setItem('theme', JSON.stringify('dark'));
+  await AsyncStorage.setItem('language', JSON.stringify('hi'));
   await AsyncStorage.setItem(
     'content_contacts',
     JSON.stringify({ updatedOn: '2026-11-27' })
@@ -97,7 +98,10 @@ test('deleteAllData clears storage except theme and resets every context', async
     expect(res).toEqual({ ok: true });
   });
 
-  expect(await AsyncStorage.getAllKeys()).toEqual(['theme']);
+  expect((await AsyncStorage.getAllKeys()).sort()).toEqual([
+    'language',
+    'theme',
+  ]);
   expect(ref.current.cases.cases).toEqual([]);
   expect(ref.current.people.people).toEqual([
     { id: 'me', name: 'Me', relation: 'me' },

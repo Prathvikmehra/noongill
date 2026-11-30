@@ -1,4 +1,4 @@
-// This file stores string definitions for the Fix home, new case, and my cases screens.
+// This file stores English string definitions for the Fix home, new case, and my cases screens.
 // It exports a plain JavaScript object grouped by fix screens.
 // It is imported and merged with caseDetails by data/strings.js.
 

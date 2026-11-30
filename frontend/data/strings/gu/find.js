@@ -1,0 +1,86 @@
+// Machine-drafted. Needs review by a native speaker before release.
+// This file stores Gujarati string definitions for the Find tab, money radar, place guide, and add person screens.
+// It mirrors data/strings/en/find.js with plain everyday Gujarati and gentle sympathy wording.
+
+const find = {
+  title: 'તમારા બાકી પૈસા શોધો',
+  subtitle: 'ભૂલાયેલા પૈસાની તપાસ અને ઘરની દવાના ખર્ચનો હિસાબ રાખો.',
+  moneyButton: 'મની રડાર ખોલો',
+  medicineButton: 'દવા બચત ખોલો',
+  radarCardTitle: 'મની રડાર',
+  radarCheckedPrefix: 'તપાસેલ:',
+  radarOfWord: 'માંથી',
+  radarPlacesWord: 'જગ્યાઓ',
+  radarFoundPrefix: 'અત્યાર સુધી મળ્યા',
+  radarReceivedPrefix: 'મળી ગયા',
+  radarLoading: 'જગ્યાઓની વિગતો લોડ થઈ રહી છે...',
+  medicineCardTitle: 'દવા બચત',
+  medicineCardSubtitle: 'ઘરની દવાના ખર્ચની ખાનગી નોંધ રાખો.',
+  money: {
+    title: 'મની રડાર',
+    subtitle: 'પરિવારના દરેક સભ્યએ ભૂલાયેલા પૈસા માટે ક્યાં તપાસ કરી તે નોંધો.',
+    safetyTipTitle: 'સલામતી ટીપ',
+    addPersonChip: '+ સભ્ય ઉમેરો',
+    removeButton: 'આ સભ્યને દૂર કરો',
+    removePrefix: 'દૂર કરો',
+    removeSuffix: 'તેમના પૈસા અને દવાઓના રેકોર્ડ આ ફોનમાંથી દૂર થઈ જશે.',
+    removeCancel: 'રદ કરો',
+    removeConfirm: 'દૂર કરો',
+    passedSympathy:
+      'તમારા નુકસાન બદલ અમને ખૂબ દુઃખ છે. કોઈ ઉતાવળ નથી. તમે એક સમયે એક જ જગ્યા તપાસી શકો છો.',
+    passedNote:
+      'ક્લેમ કરવા માટે સામાન્ય રીતે મૃત્યુ પ્રમાણપત્ર અને તમે નોમિની અથવા કાયદેસરના વારસદાર છો તેનો પુરાવો જોઈએ છે. દરેક જગ્યાના નિયમો જુઓ.',
+    loading: 'સત્તાવાર જગ્યાઓ લોડ થઈ રહી છે...',
+    notLoadedYet: 'જગ્યાઓ હજી લોડ થઈ નથી',
+    statuses: {
+      notChecked: 'હજી તપાસ્યું નથી',
+      nothing: 'તપાસ્યું, કંઈ ન મળ્યું',
+      found: 'પૈસા મળ્યા',
+      claimStarted: 'ક્લેમ શરૂ કર્યો',
+      received: 'પૈસા મળી ગયા',
+    },
+  },
+  place: {
+    title: 'જગ્યાની વિગતો',
+    coversTitle: 'આમાં શું આવે છે',
+    keepReadyTitle: 'શું તૈયાર રાખવું',
+    howToSearchTitle: 'કેવી રીતે શોધવું',
+    howToClaimTitle: 'ક્લેમ કેવી રીતે કરવો',
+    openOfficialSite: 'સત્તાવાર સાઇટ ખોલો',
+    checkedOnPrefix: 'સંપર્ક વિગતો ચકાસ્યાની તારીખ:',
+    notCheckedWarning: 'હજી ચકાસ્યું નથી. કૃપા કરીને સત્તાવાર સાઇટ પર ખાતરી કરો.',
+    statusTitle: 'તમારી સ્થિતિ',
+    amountLabel: 'રકમ (રૂપિયામાં)',
+    amountPlaceholder: 'દા.ત. 1,50,000',
+    noteLabel: 'નોંધ',
+    notePlaceholder: 'દા.ત. શાખાનું નામ અથવા રેફરન્સ નંબર...',
+    saveButton: 'અપડેટ સાચવો',
+    savedMessage: 'સાચવાયું',
+    notLoaded: 'જગ્યાની વિગતો હજી લોડ થઈ નથી.',
+  },
+  person: {
+    title: 'સભ્ય ઉમેરો',
+    subtitle: 'પરિવારના સભ્યની તપાસ નોંધવા માટે ફક્ત નામ લખો.',
+    nameLabel: 'નામ',
+    namePlaceholder: 'દા.ત. પિતાજી અથવા માતાજી',
+    relationTitle: 'સંબંધ',
+    relations: {
+      me: 'હું',
+      parent: 'માતા-પિતા',
+      spouse: 'જીવનસાથી',
+      passed: 'દિવંગત સ્વજન',
+      other: 'અન્ય',
+    },
+    pickContacts: 'કોન્ટેક્ટ્સમાંથી પસંદ કરો',
+    permissionExplainTitle: 'કોન્ટેક્ટ્સ વાંચવા બાબતે',
+    permissionExplainBody:
+      'Dastak ફક્ત ત્યારે જ કોન્ટેક્ટ્સ વાંચે છે જ્યારે તમે કોન્ટેક્ટ્સમાંથી પસંદ કરો દબાવો, અને ફક્ત તમે પસંદ કરેલું નામ જ રાખે છે.',
+    permissionAllow: 'મંજૂરી આપો અને પસંદ કરો',
+    permissionCancel: 'અત્યારે નહીં',
+    permissionDenied: 'કોઈ વાંધો નહીં. તમે નામ ટાઇપ પણ કરી શકો છો.',
+    pickFailed: 'કોન્ટેક્ટ્સ ખૂલી શક્યા નહીં. તમે નામ ટાઇપ પણ કરી શકો છો.',
+    saveButton: 'સભ્ય સાચવો',
+  },
+};
+
+export default find;

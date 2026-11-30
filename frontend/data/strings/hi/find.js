@@ -1,0 +1,86 @@
+// Machine-drafted. Needs review by a native speaker before release.
+// This file stores Hindi string definitions for the Find tab, money radar, place guide, and add person screens.
+// It mirrors data/strings/en/find.js with plain everyday Hindi and respectful sympathy wording.
+
+const find = {
+  title: 'अपना बकाया पैसा खोजें',
+  subtitle: 'भूले हुए पैसों की खोज और घर की दवाइयों के खर्च का हिसाब रखें।',
+  moneyButton: 'मनी रडार खोलें',
+  medicineButton: 'दवा बचत खोलें',
+  radarCardTitle: 'मनी रडार',
+  radarCheckedPrefix: 'जांचा गया:',
+  radarOfWord: 'में से',
+  radarPlacesWord: 'जगहें',
+  radarFoundPrefix: 'अब तक मिला',
+  radarReceivedPrefix: 'मिल चुके',
+  radarLoading: 'जगहों की जानकारी लोड हो रही है...',
+  medicineCardTitle: 'दवा बचत',
+  medicineCardSubtitle: 'घर की दवाइयों के खर्च का निजी हिसाब रखें।',
+  money: {
+    title: 'मनी रडार',
+    subtitle: 'परिवार के हर सदस्य ने भूले हुए पैसों के लिए कहां जांचा, ट्रैक करें।',
+    safetyTipTitle: 'सुरक्षा सुझाव',
+    addPersonChip: '+ सदस्य जोड़ें',
+    removeButton: 'इस सदस्य को हटाएं',
+    removePrefix: 'हटाएं',
+    removeSuffix: 'इनके पैसे और दवाइयों के रिकॉर्ड इस फोन से हट जाएंगे।',
+    removeCancel: 'रद्द करें',
+    removeConfirm: 'हटाएं',
+    passedSympathy:
+      'आपके नुकसान का हमें गहरा दुख है। कोई जल्दी नहीं है। आप एक समय में एक ही जगह जांच सकते हैं।',
+    passedNote:
+      'क्लेम करने के लिए आमतौर पर मृत्यु प्रमाण पत्र और नॉमिनी या कानूनी उत्तराधिकारी होने का सबूत चाहिए। हर जगह के नियम देखें।',
+    loading: 'आधिकारिक जगहें लोड हो रही हैं...',
+    notLoadedYet: 'जगहें अभी लोड नहीं हुईं',
+    statuses: {
+      notChecked: 'अभी जांच नहीं हुई',
+      nothing: 'जांचा, कुछ नहीं मिला',
+      found: 'पैसे मिले',
+      claimStarted: 'क्लेम शुरू किया',
+      received: 'पैसे मिल गए',
+    },
+  },
+  place: {
+    title: 'जगह की जानकारी',
+    coversTitle: 'इसमें क्या शामिल है',
+    keepReadyTitle: 'क्या तैयार रखें',
+    howToSearchTitle: 'कैसे खोजें',
+    howToClaimTitle: 'क्लेम कैसे करें',
+    openOfficialSite: 'आधिकारिक साइट खोलें',
+    checkedOnPrefix: 'संपर्क जानकारी की जांच तारीख:',
+    notCheckedWarning: 'अभी जांच नहीं हुई। कृपया आधिकारिक साइट पर पुष्टि करें।',
+    statusTitle: 'आपकी स्थिति',
+    amountLabel: 'रकम (रुपयों में)',
+    amountPlaceholder: 'जैसे 1,50,000',
+    noteLabel: 'नोट',
+    notePlaceholder: 'जैसे शाखा का नाम या रेफरेंस नंबर...',
+    saveButton: 'अपडेट सहेजें',
+    savedMessage: 'सहेजा गया',
+    notLoaded: 'जगह की जानकारी अभी लोड नहीं हुई।',
+  },
+  person: {
+    title: 'सदस्य जोड़ें',
+    subtitle: 'परिवार के किसी सदस्य की जांच ट्रैक करने के लिए केवल नाम लिखें।',
+    nameLabel: 'नाम',
+    namePlaceholder: 'जैसे पिताजी या माताजी',
+    relationTitle: 'रिश्ता',
+    relations: {
+      me: 'मैं',
+      parent: 'माता-पिता',
+      spouse: 'जीवनसाथी',
+      passed: 'दिवंगत परिजन',
+      other: 'अन्य',
+    },
+    pickContacts: 'कॉन्टैक्ट्स से चुनें',
+    permissionExplainTitle: 'कॉन्टैक्ट्स पढ़ना',
+    permissionExplainBody:
+      'Dastak कॉन्टैक्ट्स केवल तब पढ़ता है जब आप कॉन्टैक्ट्स से चुनें दबाते हैं, और केवल वही नाम रखता है जिसे आप चुनते हैं।',
+    permissionAllow: 'अनुमति दें और चुनें',
+    permissionCancel: 'अभी नहीं',
+    permissionDenied: 'कोई बात नहीं। आप नाम टाइप भी कर सकते हैं।',
+    pickFailed: 'कॉन्टैक्ट्स नहीं खुल सके। आप नाम टाइप भी कर सकते हैं।',
+    saveButton: 'सदस्य सहेजें',
+  },
+};
+
+export default find;

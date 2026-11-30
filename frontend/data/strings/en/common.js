@@ -1,4 +1,4 @@
-// This file stores shared string definitions used across multiple screens in Dastak.
+// This file stores shared English string definitions used across multiple screens in Dastak.
 // It exports a plain JavaScript object grouped by category.
 // It is imported and merged by data/strings.js.
 

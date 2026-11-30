@@ -1,6 +1,6 @@
-// This file stores string definitions for the Find tab, money radar, place guide, add person, and medicine screens.
+// This file stores English string definitions for the Find tab, money radar, place guide, and add person screens.
 // It exports a plain JavaScript object merged into data/strings.js.
-// Keeping every string here supports future Hindi and Gujarati translations cleanly.
+// Keeping every string here ensures Hindi and Gujarati translations stay aligned cleanly.
 
 const find = {
   title: 'Find What You Are Owed',

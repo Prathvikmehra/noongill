@@ -1,10 +1,11 @@
-// This file provides a test Tree wrapping ThemeProvider and all four offline data providers.
+// This file provides a test Tree wrapping Theme, Language, and all four offline data providers.
 // It waits until all AsyncStorage contexts finish loading so tests avoid timing races.
 // Used only by Jest suites inside __tests__/.
 
 import React, { useEffect } from 'react';
 import { Text } from 'react-native';
 import { ThemeProvider, useTheme } from './ThemeContext';
+import { LanguageProvider, useLanguage } from './LanguageContext';
 import { MedicineProvider, useMedicines } from './MedicineContext';
 import { MoneyProvider, useMoney } from './MoneyContext';
 import { PeopleProvider, usePeople } from './PeopleContext';
@@ -12,15 +13,22 @@ import { CasesProvider, useCases } from './CasesContext';
 
 function Probe({ ctxRef }) {
   const theme = useTheme();
+  const language = useLanguage();
   const cases = useCases();
   const people = usePeople();
   const money = useMoney();
   const medicines = useMedicines();
   const allLoaded =
-    cases.loaded && people.loaded && money.loaded && medicines.loaded;
+    cases.loaded &&
+    people.loaded &&
+    money.loaded &&
+    medicines.loaded &&
+    language.loaded;
 
   useEffect(() => {
-    if (ctxRef) ctxRef.current = { theme, cases, people, money, medicines };
+    if (ctxRef) {
+      ctxRef.current = { theme, language, cases, people, money, medicines };
+    }
   });
   return allLoaded ? <Text testID="providers-ready">ready</Text> : null;
 }
@@ -32,8 +40,10 @@ export function Tree({ ctxRef, children }) {
         <MoneyProvider>
           <PeopleProvider>
             <CasesProvider>
-              <Probe ctxRef={ctxRef} />
-              {children}
+              <LanguageProvider>
+                <Probe ctxRef={ctxRef} />
+                {children}
+              </LanguageProvider>
             </CasesProvider>
           </PeopleProvider>
         </MoneyProvider>
