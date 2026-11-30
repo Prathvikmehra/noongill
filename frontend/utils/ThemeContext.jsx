@@ -38,7 +38,7 @@ export function ThemeProvider({ children }) {
   const colors = isDark ? darkColors : lightColors;
 
   return (
-    <ThemeContext.Provider value={{ mode, setMode, isDark, colors }}>
+    <ThemeContext.Provider value={{ mode, setMode, isDark, colors, loaded }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -53,5 +53,10 @@ export function useColors() {
 export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error('useTheme must be used within a ThemeProvider');
-  return { mode: ctx.mode, setMode: ctx.setMode, isDark: ctx.isDark };
+  return {
+    mode: ctx.mode,
+    setMode: ctx.setMode,
+    isDark: ctx.isDark,
+    loaded: ctx.loaded,
+  };
 }

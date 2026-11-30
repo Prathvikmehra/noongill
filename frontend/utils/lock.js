@@ -3,6 +3,7 @@
 // Used by LockCard.jsx and LockScreen.jsx so biometric/PIN checks stay in one small helper.
 
 import * as LocalAuthentication from 'expo-local-authentication';
+import { logWarn } from './log';
 
 export async function canUseDeviceLock() {
   try {
@@ -10,7 +11,7 @@ export async function canUseDeviceLock() {
     const enrolled = await LocalAuthentication.isEnrolledAsync();
     return Boolean(hw && enrolled);
   } catch (err) {
-    console.warn('Could not check device lock:', err);
+    logWarn(`Could not check device lock: ${err?.message || err}`);
     return false;
   }
 }
@@ -24,7 +25,7 @@ export async function promptDeviceUnlock(promptMessage, cancelLabel) {
     });
     return Boolean(res && res.success);
   } catch (err) {
-    console.warn('Authentication prompt failed:', err);
+    logWarn(`Authentication prompt failed: ${err?.message || err}`);
     return false;
   }
 }

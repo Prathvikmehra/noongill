@@ -1,5 +1,5 @@
-// This file displays Settings: Language and Theme pickers, content update date, privacy, and wipe.
-// It uses Screen, Card, LanguageCard, ThemeCard, DeleteDataCard, Button, useContent, and strings.
+// This file displays Settings: Language, Theme, Reminders, App lock, Debug info, Privacy, and Wipe.
+// It uses Screen, Card, LanguageCard, ThemeCard, RemindersCard, LockCard, DebugInfoCard, and DeleteDataCard.
 // Accessed via the gear icon in the Fix and Find tab headers.
 
 import React from 'react';
@@ -13,13 +13,13 @@ import LanguageCard from '../components/LanguageCard';
 import ThemeCard from '../components/ThemeCard';
 import RemindersCard from '../components/RemindersCard';
 import LockCard from '../components/LockCard';
+import DebugInfoCard from '../components/DebugInfoCard';
 import DeleteDataCard from '../components/DeleteDataCard';
 import useContent from '../utils/useContent';
 import { t } from '../data/strings';
 
 export default function SettingsScreen() {
-  const { updatedOn, source, loading } = useContent('contacts');
-
+  const { version, updatedOn, source, loading } = useContent('contacts');
   const sourceLabel =
     source === 'network'
       ? t('settings.sourceInternet')
@@ -48,14 +48,11 @@ export default function SettingsScreen() {
           {statusText}
         </AppText>
       </Card>
-      <Card>
-        <AppText bold size="subtitle">
-          {t('settings.aboutTitle')}
-        </AppText>
-        <AppText size="body" style={styles.bodyText}>
-          {t('settings.aboutBody')}
-        </AppText>
-      </Card>
+      <DebugInfoCard
+        sourceLabel={sourceLabel}
+        updatedOn={updatedOn}
+        version={version}
+      />
       <Card>
         <AppText bold size="subtitle">
           {t('settings.privacyTitle')}

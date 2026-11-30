@@ -27,6 +27,7 @@ const makeStyles = (colors) =>
 
 export default function CopyButton({
   text,
+  label,
   accessibilityLabel,
   style,
   testID,
@@ -42,16 +43,16 @@ export default function CopyButton({
     const clean = typeof text === 'string' ? text : '';
     if (!clean) return;
     await Clipboard.setStringAsync(clean);
-    const label = t('common.copied');
+    const copiedLabel = t('common.copied');
     setCopied(true);
-    AccessibilityInfo.announceForAccessibility(label);
+    AccessibilityInfo.announceForAccessibility(copiedLabel);
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <TouchableOpacity
-      accessibilityLabel={accessibilityLabel || t('common.copy')}
+      accessibilityLabel={accessibilityLabel || label || t('common.copy')}
       accessibilityLiveRegion="polite"
       accessibilityRole="button"
       activeOpacity={0.8}
@@ -64,7 +65,7 @@ export default function CopyButton({
         color={copied ? colors.success : colors.primary}
         size="body"
       >
-        {copied ? t('common.copied') : t('common.copy')}
+        {copied ? t('common.copied') : label || t('common.copy')}
       </AppText>
     </TouchableOpacity>
   );

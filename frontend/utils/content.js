@@ -40,6 +40,7 @@ export async function loadContent(name) {
         await saveData(storageKey, data);
         return {
           items: data.items,
+          version: data.version ?? null,
           updatedOn: data.updatedOn,
           source: 'network',
           ...(data.safetyTip ? { safetyTip: data.safetyTip } : {}),
@@ -55,6 +56,7 @@ export async function loadContent(name) {
   if (saved && saved.items) {
     return {
       items: saved.items,
+      version: saved.version ?? null,
       updatedOn: saved.updatedOn,
       source: 'cache',
       ...(saved.safetyTip ? { safetyTip: saved.safetyTip } : {}),
@@ -64,6 +66,7 @@ export async function loadContent(name) {
   // Level 3: Fall back to static offline copy bundled inside the application
   return {
     items: fallback.items,
+    version: fallback.version ?? null,
     updatedOn: fallback.updatedOn,
     source: 'bundled',
     ...(fallback.safetyTip ? { safetyTip: fallback.safetyTip } : {}),

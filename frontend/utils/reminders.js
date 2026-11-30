@@ -4,6 +4,7 @@
 
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
+import { logWarn } from './log';
 
 export const REMINDER_CHANNEL_ID = 'reminders';
 
@@ -25,7 +26,7 @@ export async function ensureReminderPermission() {
     const requested = await Notifications.requestPermissionsAsync();
     return Boolean(requested?.granted || requested?.status === 'granted');
   } catch (err) {
-    console.warn('Reminder permission request failed:', err);
+    logWarn(`Reminder permission request failed: ${err?.message || err}`);
     return false;
   }
 }
@@ -35,7 +36,7 @@ export async function cancelAllReminders() {
     await Notifications.cancelAllScheduledNotificationsAsync();
     return { ok: true };
   } catch (err) {
-    console.warn('Could not cancel reminders:', err);
+    logWarn(`Could not cancel reminders: ${err?.message || err}`);
     return { ok: false };
   }
 }
@@ -57,7 +58,7 @@ export async function syncReminders(plan, channelName) {
     await ensureChannel(channelName);
     await Notifications.cancelAllScheduledNotificationsAsync();
   } catch (err) {
-    console.warn('Could not prepare reminder sync:', err);
+    logWarn(`Could not prepare reminder sync: ${err?.message || err}`);
     return { scheduled: 0, failed: (plan || []).length, permission: false };
   }
 
@@ -76,7 +77,7 @@ export async function syncReminders(plan, channelName) {
       });
       scheduled += 1;
     } catch (err) {
-      console.warn(`Could not schedule reminder ${item.id}:`, err);
+      logWarn(`Could not schedule reminder ${item.id}: ${err?.message || err}`);
       failed += 1;
     }
   }

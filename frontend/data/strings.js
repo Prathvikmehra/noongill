@@ -2,6 +2,7 @@
 // LanguageContext sets activeLanguage here; if a key is missing in hi/gu it warns and uses English.
 // Keeping one lookup function lets screens stay simple while switching languages on remount.
 
+import { logWarn } from '../utils/log.js';
 import enCommon from './strings/en/common.js';
 import enFix from './strings/en/fix.js';
 import enCaseDetails from './strings/en/caseDetails.js';
@@ -87,11 +88,9 @@ export function setAppLanguage(lang) {
   activeLanguage = LANGUAGES.includes(lang) ? lang : 'en';
   return activeLanguage;
 }
-
 export function getAppLanguage() {
   return activeLanguage;
 }
-
 function lookup(bundle, path) {
   let current = bundle;
   for (const key of path.split('.')) {
@@ -109,11 +108,11 @@ export function t(path) {
   if (activeLanguage !== 'en') {
     const enVal = lookup(bundles.en, path);
     if (enVal !== undefined) {
-      console.warn(`Missing ${activeLanguage} translation: ${path}`);
+      logWarn(`Missing ${activeLanguage} translation: ${path}`);
       return enVal;
     }
   }
-  console.warn(`Missing string: ${path}`);
+  logWarn(`Missing string: ${path}`);
   return path;
 }
 

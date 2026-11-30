@@ -5,6 +5,7 @@
 import { useState, useEffect } from 'react';
 // Named import: uses curly braces { loadContent } to import an exact function by name rather than a default export.
 import { loadContent } from './content';
+import { logWarn } from './log';
 import bundledContacts from '../data/content/contacts.json';
 import bundledLadders from '../data/content/ladders.json';
 import bundledPlaces from '../data/content/places.json';
@@ -20,6 +21,7 @@ const BUNDLED = {
 export default function useContent(name) {
   const [data, setData] = useState({
     items: [],
+    version: null,
     updatedOn: null,
     source: null,
     safetyTip: null,
@@ -39,14 +41,12 @@ export default function useContent(name) {
           setData(result);
         }
       } catch (err) {
-        console.warn(
-          `Failed to load content "${name}", using bundled copy:`,
-          err
-        );
+        logWarn(`Failed to load content "${name}": ${err?.message || err}`);
         const fallback = BUNDLED[name];
         if (isMounted && fallback) {
           setData({
             items: fallback.items || [],
+            version: fallback.version ?? null,
             updatedOn: fallback.updatedOn || null,
             source: 'bundled',
             safetyTip: fallback.safetyTip || null,
@@ -68,6 +68,7 @@ export default function useContent(name) {
 
   return {
     items: data.items,
+    version: data.version,
     updatedOn: data.updatedOn,
     source: data.source,
     safetyTip: data.safetyTip,

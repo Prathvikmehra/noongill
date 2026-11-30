@@ -1,10 +1,11 @@
 // This file defines the root navigation stack and wraps the app in theme, data, lock, and language providers.
-// It configures the notification handler once on startup and mounts RemindersSync and LockGate.
-// It uses Stack, StatusBar, ThemeProvider, LanguageProvider, RemindersProvider, LockProvider, and contexts.
+// It holds the splash screen until AppReadyGate confirms fonts and all contexts are loaded.
+// It uses Stack, StatusBar, SplashScreen, AppReadyGate, LockGate, RemindersSync, and providers.
 
 import React from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as SplashScreen from 'expo-splash-screen';
 import { t } from '../data/strings';
 import { ThemeProvider, useColors, useTheme } from '../utils/ThemeContext';
 import { LanguageProvider } from '../utils/LanguageContext';
@@ -14,10 +15,12 @@ import { CasesProvider } from '../utils/CasesContext';
 import { MedicineProvider } from '../utils/MedicineContext';
 import { MoneyProvider } from '../utils/MoneyContext';
 import { PeopleProvider } from '../utils/PeopleContext';
+import AppReadyGate from '../components/AppReadyGate';
 import RemindersSync from '../components/RemindersSync';
 import LockGate from '../components/LockGate';
 import { setupNotificationHandler } from '../utils/reminders';
 
+SplashScreen.preventAutoHideAsync().catch(() => {});
 setupNotificationHandler();
 
 function RootStack() {
@@ -53,10 +56,12 @@ export default function RootLayout() {
               <RemindersProvider>
                 <LockProvider>
                   <LanguageProvider>
-                    <RemindersSync />
-                    <LockGate>
-                      <RootStack />
-                    </LockGate>
+                    <AppReadyGate>
+                      <RemindersSync />
+                      <LockGate>
+                        <RootStack />
+                      </LockGate>
+                    </AppReadyGate>
                   </LanguageProvider>
                 </LockProvider>
               </RemindersProvider>
