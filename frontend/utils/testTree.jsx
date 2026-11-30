@@ -1,4 +1,4 @@
-// This file provides a test Tree wrapping Theme, Language, Reminders, and all four data providers.
+// This file provides a test Tree wrapping Theme, Language, Reminders, Lock, and data providers.
 // It waits until all AsyncStorage contexts finish loading so tests avoid timing races.
 // Used only by Jest suites inside __tests__/.
 
@@ -7,6 +7,7 @@ import { Text } from 'react-native';
 import { ThemeProvider, useTheme } from './ThemeContext';
 import { LanguageProvider, useLanguage } from './LanguageContext';
 import { RemindersProvider, useReminders } from './RemindersContext';
+import { LockProvider, useLock } from './LockContext';
 import { MedicineProvider, useMedicines } from './MedicineContext';
 import { MoneyProvider, useMoney } from './MoneyContext';
 import { PeopleProvider, usePeople } from './PeopleContext';
@@ -16,6 +17,7 @@ function Probe({ ctxRef }) {
   const theme = useTheme();
   const language = useLanguage();
   const reminders = useReminders();
+  const lock = useLock();
   const cases = useCases();
   const people = usePeople();
   const money = useMoney();
@@ -26,7 +28,8 @@ function Probe({ ctxRef }) {
     money.loaded &&
     medicines.loaded &&
     language.loaded &&
-    reminders.loaded;
+    reminders.loaded &&
+    lock.loaded;
 
   useEffect(() => {
     if (ctxRef) {
@@ -34,6 +37,7 @@ function Probe({ ctxRef }) {
         theme,
         language,
         reminders,
+        lock,
         cases,
         people,
         money,
@@ -52,10 +56,12 @@ export function Tree({ ctxRef, children }) {
           <PeopleProvider>
             <CasesProvider>
               <RemindersProvider>
-                <LanguageProvider>
-                  <Probe ctxRef={ctxRef} />
-                  {children}
-                </LanguageProvider>
+                <LockProvider>
+                  <LanguageProvider>
+                    <Probe ctxRef={ctxRef} />
+                    {children}
+                  </LanguageProvider>
+                </LockProvider>
               </RemindersProvider>
             </CasesProvider>
           </PeopleProvider>

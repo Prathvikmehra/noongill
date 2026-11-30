@@ -24,13 +24,12 @@ jest.mock('expo-location', () => ({}));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
 jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
-  setNotificationChannelAsync: jest.fn(),
-  getPermissionsAsync: jest.fn(async () => ({ granted: false })),
-  requestPermissionsAsync: jest.fn(async () => ({ granted: false })),
   cancelAllScheduledNotificationsAsync: jest.fn(async () => {}),
-  scheduleNotificationAsync: jest.fn(async () => 'id'),
-  SchedulableTriggerInputTypes: { DATE: 'date' },
-  AndroidImportance: { DEFAULT: 5 },
+}));
+jest.mock('expo-local-authentication', () => ({
+  hasHardwareAsync: jest.fn(async () => false),
+  isEnrolledAsync: jest.fn(async () => false),
+  authenticateAsync: jest.fn(async () => ({ success: false })),
 }));
 jest.setTimeout(60000);
 

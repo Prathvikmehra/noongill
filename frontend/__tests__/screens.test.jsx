@@ -47,10 +47,8 @@ jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
   cancelAllScheduledNotificationsAsync: jest.fn(async () => {}),
 }));
-jest.mock('expo-clipboard', () => ({
-  setStringAsync: jest.fn(async () => true),
-  getStringAsync: jest.fn(async () => ''),
-}));
+jest.mock('expo-clipboard', () => ({}));
+jest.mock('expo-local-authentication', () => ({}));
 jest.setTimeout(60000);
 
 const setP = (o) => {

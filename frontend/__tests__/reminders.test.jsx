@@ -35,6 +35,7 @@ jest.mock('expo-notifications', () => ({
   scheduleNotificationAsync: jest.fn(async () => 'id'),
   SchedulableTriggerInputTypes: { DATE: 'date' },
 }));
+jest.mock('expo-local-authentication', () => ({}));
 jest.setTimeout(60000);
 
 beforeEach(async () => {
@@ -62,7 +63,7 @@ test('Turning reminders On schedules DATE triggers, Off cancels, resolve re-sync
   await act(async () => {
     cid = ref.current.cases.addCase({ issue: 'refund', company: 'ShopMart' });
   });
-  await fireEvent.press(screen.getByText(t('settings.remindersOn')));
+  await fireEvent.press(screen.getByTestId('reminders-on'));
   expect(screen.getByText(t('settings.remindersExplainBody'))).toBeTruthy();
   await fireEvent.press(screen.getByText(t('settings.remindersContinue')));
   await screen.findByText(t('settings.remindersExactNote'));
@@ -77,7 +78,7 @@ test('Turning reminders On schedules DATE triggers, Off cancels, resolve re-sync
   });
   expect(Notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
   expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
-  await fireEvent.press(screen.getByText(t('settings.remindersOff')));
+  await fireEvent.press(screen.getByTestId('reminders-off'));
   expect(ref.current.reminders.enabled).toBe(false);
 });
 
@@ -86,7 +87,7 @@ test('Denied permission keeps Off and opens settings; Place follow-up checks tog
   mockPerm = { granted: false };
   const ref = { current: null };
   const v1 = await mount(<SettingsScreen />, ref);
-  await fireEvent.press(screen.getByText(t('settings.remindersOn')));
+  await fireEvent.press(screen.getByTestId('reminders-on'));
   await fireEvent.press(screen.getByText(t('settings.remindersContinue')));
   await screen.findByText(t('settings.remindersDenied'));
   expect(ref.current.reminders.enabled).toBe(false);

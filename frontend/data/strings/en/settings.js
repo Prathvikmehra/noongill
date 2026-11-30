@@ -32,6 +32,21 @@ const settings = {
   remindersOpenSettings: 'Open phone settings',
   remindersExactNote:
     'Reminders stay on your phone and may arrive a few minutes late.',
+  lockTitle: 'App lock',
+  lockOn: 'On',
+  lockOff: 'Off',
+  lockConfirmPrompt: 'Confirm it is you to turn on the lock',
+  lockNoHardware:
+    "Your phone has no screen lock set up. Set one in your phone's settings first.",
+  lockOpenSettings: 'Open phone settings',
+  lockScreenBody: 'Your cases and records are private.',
+  lockUnlockButton: 'Unlock',
+  lockPrompt: 'Unlock Dastak',
+  lockCancel: 'Cancel',
+  lockFailed: 'That did not work. Try again.',
+  lockDisabledPhone:
+    "Your phone's screen lock is off, so Dastak cannot check it is you.",
+  lockContinueWithout: 'Continue without lock',
   aboutTitle: 'About Dastak',
   aboutBody:
     'Dastak helps Indian households resolve disputes and recover money.',

@@ -30,6 +30,21 @@ const settings = {
   remindersDenied: 'रिमाइंडर बंद हैं। आप अभी भी ऐप के अंदर अपना अगला कदम देख सकते हैं।',
   remindersOpenSettings: 'फोन सेटिंग्स खोलें',
   remindersExactNote: 'रिमाइंडर आपके फोन में रहते हैं और कुछ मिनट देरी से आ सकते हैं।',
+  lockTitle: 'ऐप लॉक',
+  lockOn: 'चालू',
+  lockOff: 'बंद',
+  lockConfirmPrompt: 'लॉक चालू करने के लिए पुष्टि करें कि यह आप हैं',
+  lockNoHardware:
+    'आपके फोन में कोई स्क्रीन लॉक सेट नहीं है। पहले अपने फोन की सेटिंग्स में एक लॉक लगाएं।',
+  lockOpenSettings: 'फोन सेटिंग्स खोलें',
+  lockScreenBody: 'आपके केस और रिकॉर्ड निजी हैं।',
+  lockUnlockButton: 'अनलॉक करें',
+  lockPrompt: 'Dastak अनलॉक करें',
+  lockCancel: 'रद्द करें',
+  lockFailed: 'वह काम नहीं कर पाया। फिर कोशिश करें।',
+  lockDisabledPhone:
+    'आपके फोन का स्क्रीन लॉक बंद है, इसलिए Dastak यह नहीं जांच सकता कि यह आप हैं।',
+  lockContinueWithout: 'बिना लॉक के आगे बढ़ें',
   aboutTitle: 'Dastak के बारे में',
   aboutBody:
     'Dastak भारतीय परिवारों को शिकायतें सुलझाने और अपना पैसा वापस पाने में मदद करता है।',

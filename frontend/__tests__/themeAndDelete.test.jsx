@@ -42,6 +42,11 @@ jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
   cancelAllScheduledNotificationsAsync: jest.fn(async () => {}),
 }));
+jest.mock('expo-local-authentication', () => ({
+  hasHardwareAsync: jest.fn(async () => false),
+  isEnrolledAsync: jest.fn(async () => false),
+  authenticateAsync: jest.fn(async () => ({ success: false })),
+}));
 jest.setTimeout(60000);
 
 beforeEach(async () => {

@@ -48,6 +48,7 @@ export default function RemindersCard() {
             key={String(c.value)}
             onPress={() => onPick(c.value)}
             style={[styles.chip, enabled === c.value && styles.active]}
+            testID={c.value ? 'reminders-on' : 'reminders-off'}
           >
             <AppText
               bold={enabled === c.value}
