@@ -8,6 +8,7 @@ import Card from './Card';
 import AppText from './AppText';
 import DoNowActions from './DoNowActions';
 import { useColors } from '../utils/ThemeContext';
+import { useLocalize } from '../utils/useLocalize';
 import { t } from '../data/strings';
 import { showDate } from '../utils/dates';
 import { buildDraft } from '../utils/draft';
@@ -22,6 +23,7 @@ export default function DoNowCard({
   loading,
 }) {
   const colors = useColors();
+  const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const draftText = buildDraft(caseItem, active, contact?.name);
   const onShare = async () => {
@@ -53,14 +55,14 @@ export default function DoNowCard({
       ) : (
         <>
           <AppText bold size="subtitle" style={styles.who}>
-            {active.who}
+            {localize(active.who)}
           </AppText>
           <AppText size="body" style={styles.how}>
-            {active.how}
+            {localize(active.how)}
           </AppText>
           <AppText size="caption" style={styles.hint}>
             {upcoming
-              ? `${t('fix.caseDetails.nextStepIn')} ${daysLeft} ${t('fix.caseDetails.days')}: ${upcoming.who}`
+              ? `${t('fix.caseDetails.nextStepIn')} ${daysLeft} ${t('fix.caseDetails.days')}: ${localize(upcoming.who)}`
               : t('fix.caseDetails.lastStep')}
           </AppText>
           <DoNowActions

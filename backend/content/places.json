@@ -1,84 +1,330 @@
 {
   "version": 1,
   "updatedOn": "2026-11-27",
-  "safetyTip": "Never share an OTP with anyone who offers to find your money. Official searches are free.",
+  "translationStatus": "Machine-drafted. Needs review by a native speaker before release.",
+  "safetyTip": {
+    "en": "Never share an OTP with anyone who offers to find your money. Official searches are free.",
+    "hi": "जो भी आपके पैसे खोजने की पेशकश करे, उसे कभी भी ओटीपी न दें। आधिकारिक खोज मुफ्त होती है।",
+    "gu": "જે કોઈ તમારા પૈસા શોધી આપવાની વાત કરે તેને ક્યારેય ઓટીપી આપશો નહીં. સત્તાવાર શોધ વિનામૂલ્યે હોય છે."
+  },
   "items": [
     {
-      "id": "udgam", "name": "UDGAM Portal", "contactId": "udgam", "contentStatus": "checked-against-secondary-sources",
-      "covers": "Covers deposits across many major banks, not every bank; does not cover post office, PF or insurance.",
+      "id": "udgam",
+      "name": { "en": "UDGAM Portal", "hi": "उद्गम पोर्टल", "gu": "ઉદ્ગમ પોર્ટલ" },
+      "contactId": "udgam",
+      "contentStatus": "checked-against-secondary-sources",
+      "covers": {
+        "en": "Covers deposits across many major banks, not every bank; does not cover post office, PF or insurance.",
+        "hi": "कई प्रमुख बैंकों में जमा राशि को कवर करता है, हर बैंक को नहीं; इसमें डाकघर, पीएफ या बीमा शामिल नहीं हैं।",
+        "gu": "ઘણી મોટી બેંકોની થાપણોને આવરી લે છે, દરેક બેંકને નહીં; તેમાં પોસ્ટ ઓફિસ, પીએફ કે વીમો સામેલ નથી."
+      },
       "keepReady": [
-        "Identity proof (PAN, voter ID, driving licence, passport or date of birth)", "Address proof",
-        "Old passbook or deposit proof if you have it", "For nominee claims: death certificate of the account holder",
-        "For legal heir claims: succession certificate or legal heir proof"
+        {
+          "en": "Identity proof (PAN, voter ID, driving licence, passport or date of birth)",
+          "hi": "पहचान प्रमाण (पैन, वोटर आईडी, ड्राइविंग लाइसेंस, पासपोर्ट या जन्म तिथि)",
+          "gu": "ઓળખનો પુરાવો (પાન, મતદાર આઈડી, ડ્રાઈવિંગ લાયસન્સ, પાસપોર્ટ અથવા જન્મ તારીખ)"
+        },
+        { "en": "Address proof", "hi": "पते का प्रमाण", "gu": "સરનામાનો પુરાવો" },
+        {
+          "en": "Old passbook or deposit proof if you have it",
+          "hi": "यदि उपलब्ध हो तो पुरानी पासबुक या जमा रसीद",
+          "gu": "જો તમારી પાસે હોય તો જૂની પાસબુક અથવા થાપણનો પુરાવો"
+        },
+        {
+          "en": "For nominee claims: death certificate of the account holder",
+          "hi": "नॉमिनी के दावों के लिए: खाताधारक का मृत्यु प्रमाण पत्र",
+          "gu": "નોમિનીના દાવા માટે: ખાતાધારકનું મરણ પ્રમાણપત્ર"
+        },
+        {
+          "en": "For legal heir claims: succession certificate or legal heir proof",
+          "hi": "कानूनी वारिस के दावों के लिए: उत्तराधिकार प्रमाण पत्र या कानूनी वारिस प्रमाण",
+          "gu": "કાયદેસરના વારસદારના દાવા માટે: વારસાઈ પ્રમાણપત્ર અથવા કાયદેસરના વારસદારનો પુરાવો"
+        }
       ],
       "howToSearch": [
-        "Register with your name, mobile number and a password.", "Confirm with the OTP and log in.",
-        "Enter the account holder’s name, select the bank or banks, and provide one ID detail."
+        {
+          "en": "Register with your name, mobile number and a password.",
+          "hi": "अपने नाम, मोबाइल नंबर और पासवर्ड से पंजीकरण करें।",
+          "gu": "તમારા નામ, મોબાઈલ નંબર અને પાસવર્ડથી નોંધણી કરો."
+        },
+        {
+          "en": "Confirm with the OTP and log in.",
+          "hi": "ओटीपी से पुष्टि करें और लॉग इन करें।",
+          "gu": "ઓટીપી વડે પુષ્ટિ કરો અને લોગ ઈન કરો."
+        },
+        {
+          "en": "Enter the account holder’s name, select the bank or banks, and provide one ID detail.",
+          "hi": "खाताधारक का नाम दर्ज करें, बैंक चुनें, और एक पहचान विवरण दें।",
+          "gu": "ખાતાધારકનું નામ દાખલ કરો, બેંક અથવા બેંકો પસંદ કરો, અને એક ઓળખ વિગત આપો."
+        }
       ],
       "howToClaim": [
-        "UDGAM only shows where the money is. The claim itself is made directly at the bank.",
-        "Visit the bank branch with a claim form and KYC documents.",
-        "If the official site says something different, follow the official site."
+        {
+          "en": "UDGAM only shows where the money is. The claim itself is made directly at the bank.",
+          "hi": "उद्गम केवल यह दिखाता है कि पैसा कहाँ है। दावा सीधे बैंक में करना होता है।",
+          "gu": "ઉદ્ગમ માત્ર પૈસા ક્યાં છે તે બતાવે છે. દાવો સીધો બેંકમાં કરવાનો રહે છે."
+        },
+        {
+          "en": "Visit the bank branch with a claim form and KYC documents.",
+          "hi": "दावा फॉर्म और केवाईसी दस्तावेजों के साथ बैंक शाखा में जाएं।",
+          "gu": "ક્લેમ ફોર્મ અને કેવાયસી દસ્તાવેજો સાથે બેંકની શાખામાં જાઓ."
+        },
+        {
+          "en": "If the official site says something different, follow the official site.",
+          "hi": "यदि आधिकारिक वेबसाइट कुछ अलग बताती है, तो आधिकारिक वेबसाइट का ही पालन करें।",
+          "gu": "જો સત્તાવાર વેબસાઈટ કંઈક અલગ જણાવે, તો સત્તાવાર વેબસાઈટ મુજબ જ કરો."
+        }
       ]
     },
     {
-      "id": "bimabharosa", "name": "Bima Bharosa", "contactId": "bimabharosa", "contentStatus": "checked-against-secondary-sources",
-      "covers": "Unclaimed policy amounts across life and general insurance companies in India.",
-      "keepReady": ["Policy number if available", "Date of birth of the policyholder", "Identity proof and bank details for claim payout"],
+      "id": "bimabharosa",
+      "name": { "en": "Bima Bharosa", "hi": "बीमा भरोसा", "gu": "વીમા ભરોસા" },
+      "contactId": "bimabharosa",
+      "contentStatus": "checked-against-secondary-sources",
+      "covers": {
+        "en": "Unclaimed policy amounts across life and general insurance companies in India.",
+        "hi": "भारत में जीवन और सामान्य बीमा कंपनियों की बिना दावा की गई पॉलिसी राशि।",
+        "gu": "ભારતમાં જીવન અને સામાન્ય વીમા કંપનીઓની દાવા વગરની પોલિસીની રકમ."
+      },
+      "keepReady": [
+        {
+          "en": "Policy number if available",
+          "hi": "यदि उपलब्ध हो तो पॉलिसी नंबर",
+          "gu": "જો ઉપલબ્ધ હોય તો પોલિસી નંબર"
+        },
+        {
+          "en": "Date of birth of the policyholder",
+          "hi": "पॉलिसीधारक की जन्म तिथि",
+          "gu": "પોલિસીધારકની જન્મ તારીખ"
+        },
+        {
+          "en": "Identity proof and bank details for claim payout",
+          "hi": "दावा भुगतान के लिए पहचान प्रमाण और बैंक विवरण",
+          "gu": "દાવાની રકમ મેળવવા માટે ઓળખનો પુરાવો અને બેંક વિગતો"
+        }
+      ],
       "howToSearch": [
-        "Open Bima Bharosa’s Unclaimed Amount page to find links to each insurer’s search page.",
-        "You can also use the IRDAI query form on the site, which asks for name, mobile number, date of birth, insurer, and policy number."
+        {
+          "en": "Open Bima Bharosa’s Unclaimed Amount page to find links to each insurer’s search page.",
+          "hi": "प्रत्येक बीमा कंपनी के खोज पृष्ठ के लिंक पाने के लिए बीमा भरोसा का बिना दावा राशि पृष्ठ खोलें।",
+          "gu": "દરેક વીમા કંપનીના શોધ પેજની લિંક મેળવવા માટે વીમા ભરોસાનું દાવા વગરની રકમનું પેજ ખોલો."
+        },
+        {
+          "en": "You can also use the IRDAI query form on the site, which asks for name, mobile number, date of birth, insurer, and policy number.",
+          "hi": "आप वेबसाइट पर इरडाई पूछताछ फॉर्म का भी उपयोग कर सकते हैं, जिसमें नाम, मोबाइल नंबर, जन्म तिथि, बीमा कंपनी और पॉलिसी नंबर पूछा जाता है।",
+          "gu": "તમે વેબસાઈટ પર ઈરડાઈ પૂછપરછ ફોર્મનો પણ ઉપયોગ કરી શકો છો, જેમાં નામ, મોબાઈલ નંબર, જન્મ તારીખ, વીમા કંપની અને પોલિસી નંબર પૂછવામાં આવે છે."
+        }
       ],
       "howToClaim": [
-        "Contact the insurer with KYC and bank details.",
-        "If the official site says something different, follow the official site."
+        {
+          "en": "Contact the insurer with KYC and bank details.",
+          "hi": "केवाईसी और बैंक विवरण के साथ बीमा कंपनी से संपर्क करें।",
+          "gu": "કેવાયસી અને બેંક વિગતો સાથે વીમા કંપનીનો સંપર્ક કરો."
+        },
+        {
+          "en": "If the official site says something different, follow the official site.",
+          "hi": "यदि आधिकारिक वेबसाइट कुछ अलग बताती है, तो आधिकारिक वेबसाइट का ही पालन करें।",
+          "gu": "જો સત્તાવાર વેબસાઈટ કંઈક અલગ જણાવે, તો સત્તાવાર વેબસાઈટ મુજબ જ કરો."
+        }
       ]
     },
     {
-      "id": "mfcentral", "name": "MF Central / AMFI", "contactId": "mfcentral", "contentStatus": "checked-against-secondary-sources",
-      "covers": "Unclaimed dividends and redemption payouts from Indian mutual funds.",
-      "keepReady": ["PAN of the investor", "Mobile number registered with your mutual fund folio", "Bank account details and cancelled cheque for bank mandate update"],
+      "id": "mfcentral",
+      "name": { "en": "MF Central / AMFI", "hi": "एमएफ सेंट्रल / एएमएफआई", "gu": "એમએફ સેન્ટ્રલ / એએમએફઆઈ" },
+      "contactId": "mfcentral",
+      "contentStatus": "checked-against-secondary-sources",
+      "covers": {
+        "en": "Unclaimed dividends and redemption payouts from Indian mutual funds.",
+        "hi": "भारतीय म्यूचुअल फंड से बिना दावा किए गए लाभांश और रिडेम्प्शन भुगतान।",
+        "gu": "ભારતીય મ્યુચ્યુઅલ ફંડ્સમાંથી દાવા વગરના ડિવિડન્ડ અને રિડેમ્પશનની રકમ."
+      },
+      "keepReady": [
+        { "en": "PAN of the investor", "hi": "निवेशक का पैन", "gu": "રોકાણકારનું પાન" },
+        {
+          "en": "Mobile number registered with your mutual fund folio",
+          "hi": "आपके म्यूचुअल फंड फोलियो में पंजीकृत मोबाइल नंबर",
+          "gu": "તમારા મ્યુચ્યુઅલ ફંડ ફોલિયોમાં નોંધાયેલો મોબાઈલ નંબર"
+        },
+        {
+          "en": "Bank account details and cancelled cheque for bank mandate update",
+          "hi": "बैंक विवरण अपडेट करने के लिए बैंक खाते का विवरण और कैंसल चेक",
+          "gu": "બેંક વિગતો અપડેટ કરવા માટે બેંક ખાતાની વિગતો અને કેન્સલ કરેલો ચેક"
+        }
+      ],
       "howToSearch": [
-        "Log in to MF Central using your PAN and registered mobile number.",
-        "Check the unclaimed dividend and redemption section across mutual funds."
+        {
+          "en": "Log in to MF Central using your PAN and registered mobile number.",
+          "hi": "अपने पैन और पंजीकृत मोबाइल नंबर का उपयोग करके एमएफ सेंट्रल में लॉग इन करें।",
+          "gu": "તમારા પાન અને નોંધાયેલા મોબાઈલ નંબરનો ઉપયોગ કરીને એમએફ સેન્ટ્રલમાં લોગ ઈન કરો."
+        },
+        {
+          "en": "Check the unclaimed dividend and redemption section across mutual funds.",
+          "hi": "विभिन्न म्यूचुअल फंड में बिना दावा किए गए लाभांश और रिडेम्प्शन अनुभाग की जांच करें।",
+          "gu": "તમામ મ્યુચ્યુઅલ ફંડ્સમાં દાવા વગરના ડિવિડન્ડ અને રિડેમ્પશન વિભાગની તપાસ કરો."
+        }
       ],
       "howToClaim": [
-        "Submit a request on MF Central or contact the fund house (AMC) with updated bank details.",
-        "If the official site says something different, follow the official site."
+        {
+          "en": "Submit a request on MF Central or contact the fund house (AMC) with updated bank details.",
+          "hi": "एमएफ सेंट्रल पर अनुरोध सबमिट करें या अपडेट किए गए बैंक विवरण के साथ फंड हाउस से संपर्क करें।",
+          "gu": "એમએફ સેન્ટ્રલ પર વિનંતી સબમિટ કરો અથવા અપડેટ કરેલી બેંક વિગતો સાથે ફંડ હાઉસનો સંપર્ક કરો."
+        },
+        {
+          "en": "If the official site says something different, follow the official site.",
+          "hi": "यदि आधिकारिक वेबसाइट कुछ अलग बताती है, तो आधिकारिक वेबसाइट का ही पालन करें।",
+          "gu": "જો સત્તાવાર વેબસાઈટ કંઈક અલગ જણાવે, તો સત્તાવાર વેબસાઈટ મુજબ જ કરો."
+        }
       ]
     },
     {
-      "id": "iepf", "name": "IEPF Authority", "contactId": "iepf", "contentStatus": "checked-against-secondary-sources",
-      "covers": "Unclaimed dividends, matured deposits, debentures, and shares transferred to the Investor Education and Protection Fund after 7 years of non-claim.",
-      "keepReady": ["PAN and Aadhaar of the claimant", "Client Master List (CML) for shares or original share certificates", "Bank details, cancelled cheque, and indemnity bond"],
-      "howToSearch": ["Visit the IEPF search page at iepf.gov.in.", "Search by investor name, folio number, or company name."],
-      "howToClaim": [
-        "Register on MCA21 and file Form IEPF-5 online.",
-        "Send the printed form along with original documents to the company nodal officer.",
-        "If the official site says something different, follow the official site."
-      ]
-    },
-    {
-      "id": "epfo", "name": "EPFO Member Portal", "contactId": "epfo", "contentStatus": "checked-against-secondary-sources",
-      "covers": "Provident fund balances in inoperative or un-transferred EPF accounts.",
-      "keepReady": ["Universal Account Number (UAN) or previous PF member ID", "Aadhaar linked with mobile for OTP", "Bank account details seeded with EPFO"],
+      "id": "iepf",
+      "name": { "en": "IEPF Authority", "hi": "आईईपीएफ प्राधिकरण", "gu": "આઈઈપીએફ સત્તામંડળ" },
+      "contactId": "iepf",
+      "contentStatus": "checked-against-secondary-sources",
+      "covers": {
+        "en": "Unclaimed dividends, matured deposits, debentures, and shares transferred to the Investor Education and Protection Fund after 7 years of non-claim.",
+        "hi": "7 वर्षों तक दावा न किए जाने के बाद निवेशक शिक्षा और संरक्षण निधि में स्थानांतरित बिना दावा वाले लाभांश, परिपक्व जमा, डिबेंचर और शेयर।",
+        "gu": "7 વર્ષ સુધી દાવો ન કરવાને કારણે રોકાણકાર શિક્ષણ અને સુરક્ષા નિધિમાં ટ્રાન્સફર કરાયેલા દાવા વગરના ડિવિડન્ડ, પાકેલી થાપણો, ડિબેન્ચર અને શેરો."
+      },
+      "keepReady": [
+        {
+          "en": "PAN and Aadhaar of the claimant",
+          "hi": "दावेदार का पैन और आधार",
+          "gu": "દાવેદારનું પાન અને આધાર"
+        },
+        {
+          "en": "Client Master List (CML) for shares or original share certificates",
+          "hi": "शेयरों के लिए क्लाइंट मास्टर लिस्ट या मूल शेयर प्रमाण पत्र",
+          "gu": "શેરો માટે ક્લાયન્ટ માસ્ટર લિસ્ટ અથવા મૂળ શેર પ્રમાણપત્રો"
+        },
+        {
+          "en": "Bank details, cancelled cheque, and indemnity bond",
+          "hi": "बैंक विवरण, कैंसल चेक और क्षतिपूर्ति बॉन्ड",
+          "gu": "બેંક વિગતો, કેન્સલ ચેક અને ક્ષતિપૂર્તિ બોન્ડ"
+        }
+      ],
       "howToSearch": [
-        "Log in to the EPFO Unified Member Portal using your UAN and password.",
-        "Check your passbook balance and verify your service history."
+        {
+          "en": "Visit the IEPF search page at iepf.gov.in.",
+          "hi": "iepf.gov.in पर आईईपीएफ खोज पृष्ठ पर जाएं।",
+          "gu": "iepf.gov.in પર આઈઈપીએફ શોધ પેજની મુલાકાત લો."
+        },
+        {
+          "en": "Search by investor name, folio number, or company name.",
+          "hi": "निवेशक के नाम, फोलियो नंबर या कंपनी के नाम से खोजें।",
+          "gu": "રોકાણકારનું નામ, ફોલિયો નંબર અથવા કંપનીના નામથી શોધો."
+        }
       ],
       "howToClaim": [
-        "Submit an online transfer or claim form (Form 19/10C/31) through the portal.",
-        "If the official site says something different, follow the official site."
+        {
+          "en": "Register on MCA21 and file Form IEPF-5 online.",
+          "hi": "एमसीए21 पर पंजीकरण करें और ऑनलाइन फॉर्म आईईपीएफ-5 भरें।",
+          "gu": "એમસીએ21 પર નોંધણી કરો અને ઓનલાઈન ફોર્મ આઈઈપીએફ-5 ફાઈલ કરો."
+        },
+        {
+          "en": "Send the printed form along with original documents to the company nodal officer.",
+          "hi": "प्रिंट किए गए फॉर्म को मूल दस्तावेजों के साथ कंपनी के नोडल अधिकारी को भेजें।",
+          "gu": "પ્રિન્ટ કરેલું ફોર્મ મૂળ દસ્તાવેજો સાથે કંપનીના નોડલ અધિકારીને મોકલો."
+        },
+        {
+          "en": "If the official site says something different, follow the official site.",
+          "hi": "यदि आधिकारिक वेबसाइट कुछ अलग बताती है, तो आधिकारिक वेबसाइट का ही पालन करें।",
+          "gu": "જો સત્તાવાર વેબસાઈટ કંઈક અલગ જણાવે, તો સત્તાવાર વેબસાઈટ મુજબ જ કરો."
+        }
       ]
     },
     {
-      "id": "postoffice", "name": "Department of Posts", "contactId": "postoffice", "contentStatus": "general-guidance",
-      "covers": "Older post office certificates or savings passbooks.",
-      "keepReady": ["Original certificate or passbook", "Identity proof and address proof"],
-      "howToSearch": ["There is no central online search for older certificates or passbooks."],
+      "id": "epfo",
+      "name": { "en": "EPFO Member Portal", "hi": "ईपीएफओ सदस्य पोर्टल", "gu": "ઈપીએફઓ સભ્ય પોર્ટલ" },
+      "contactId": "epfo",
+      "contentStatus": "checked-against-secondary-sources",
+      "covers": {
+        "en": "Provident fund balances in inoperative or un-transferred EPF accounts.",
+        "hi": "निष्क्रिय या बिना स्थानांतरित ईपीएफ खातों में भविष्य निधि शेष राशि।",
+        "gu": "નિષ્ક્રિય અથવા ટ્રાન્સફર ન થયેલા ઈપીએફ ખાતાઓમાં પ્રોવિડન્ટ ફંડની જમા રકમ."
+      },
+      "keepReady": [
+        {
+          "en": "Universal Account Number (UAN) or previous PF member ID",
+          "hi": "यूनिवर्सल अकाउंट नंबर (यूएएन) या पिछला पीएफ सदस्य आईडी",
+          "gu": "યુનિવર્સલ એકાઉન્ટ નંબર (યુએએન) અથવા જૂનું પીએફ સભ્ય આઈડી"
+        },
+        {
+          "en": "Aadhaar linked with mobile for OTP",
+          "hi": "ओटीपी के लिए मोबाइल से जुड़ा आधार",
+          "gu": "ઓટીપી માટે મોબાઈલ સાથે લિંક કરેલ આધાર"
+        },
+        {
+          "en": "Bank account details seeded with EPFO",
+          "hi": "ईपीएफओ में दर्ज बैंक खाते का विवरण",
+          "gu": "ઈપીએફઓમાં નોંધાયેલ બેંક ખાતાની વિગતો"
+        }
+      ],
+      "howToSearch": [
+        {
+          "en": "Log in to the EPFO Unified Member Portal using your UAN and password.",
+          "hi": "अपने यूएएन और पासवर्ड का उपयोग करके ईपीएफओ यूनिफाइड सदस्य पोर्टल में लॉग इन करें।",
+          "gu": "તમારા યુએએન અને પાસવર્ડનો ઉપયોગ કરીને ઈપીએફઓ યુનિફાઈડ મેમ્બર પોર્ટલમાં લોગ ઈન કરો."
+        },
+        {
+          "en": "Check your passbook balance and verify your service history.",
+          "hi": "अपनी पासबुक का बैलेंस जांचें और सेवा इतिहास सत्यापित करें।",
+          "gu": "તમારું પાસબુક બેલેન્સ તપાસો અને નોકરીનો ઈતિહાસ ચકાસો."
+        }
+      ],
       "howToClaim": [
-        "Visit the issuing post office or your nearest Head Post Office with the original certificate or passbook and ID, and ask what form and documents they need.",
-        "If the official site says something different, follow the official site."
+        {
+          "en": "Submit an online transfer or claim form (Form 19/10C/31) through the portal.",
+          "hi": "पोर्टल के माध्यम से ऑनलाइन ट्रांसफर या दावा फॉर्म (फॉर्म 19/10सी/31) जमा करें।",
+          "gu": "પોર્ટલ દ્વારા ઓનલાઈન ટ્રાન્સફર અથવા ક્લેમ ફોર્મ (ફોર્મ 19/10સી/31) સબમિટ કરો."
+        },
+        {
+          "en": "If the official site says something different, follow the official site.",
+          "hi": "यदि आधिकारिक वेबसाइट कुछ अलग बताती है, तो आधिकारिक वेबसाइट का ही पालन करें।",
+          "gu": "જો સત્તાવાર વેબસાઈટ કંઈક અલગ જણાવે, તો સત્તાવાર વેબસાઈટ મુજબ જ કરો."
+        }
+      ]
+    },
+    {
+      "id": "postoffice",
+      "name": { "en": "Department of Posts", "hi": "डाक विभाग", "gu": "ટપાલ વિભાગ" },
+      "contactId": "postoffice",
+      "contentStatus": "general-guidance",
+      "covers": {
+        "en": "Older post office certificates or savings passbooks.",
+        "hi": "डाकघर के पुराने प्रमाण पत्र या बचत पासबुक।",
+        "gu": "પોસ્ટ ઓફિસના જૂના પ્રમાણપત્રો અથવા બચત પાસબુક."
+      },
+      "keepReady": [
+        {
+          "en": "Original certificate or passbook",
+          "hi": "मूल प्रमाण पत्र या पासबुक",
+          "gu": "મૂળ પ્રમાણપત્ર અથવા પાસબુક"
+        },
+        {
+          "en": "Identity proof and address proof",
+          "hi": "पहचान प्रमाण और पते का प्रमाण",
+          "gu": "ઓળખનો પુરાવો અને સરનામાનો પુરાવો"
+        }
+      ],
+      "howToSearch": [
+        {
+          "en": "There is no central online search for older certificates or passbooks.",
+          "hi": "पुराने प्रमाण पत्रों या पासबुक के लिए कोई केंद्रीय ऑनलाइन खोज सुविधा नहीं है।",
+          "gu": "જૂના પ્રમાણપત્રો અથવા પાસબુક માટે કોઈ કેન્દ્રીય ઓનલાઈન શોધ સુવિધા નથી."
+        }
+      ],
+      "howToClaim": [
+        {
+          "en": "Visit the issuing post office or your nearest Head Post Office with the original certificate or passbook and ID, and ask what form and documents they need.",
+          "hi": "मूल प्रमाण पत्र या पासबुक और पहचान पत्र के साथ जारी करने वाले डाकघर या नजदीकी मुख्य डाकघर में जाएं, और पूछें कि उन्हें कौन सा फॉर्म और दस्तावेज चाहिए।",
+          "gu": "મૂળ પ્રમાણપત્ર અથવા પાસબુક અને ઓળખપત્ર સાથે જારી કરનાર પોસ્ટ ઓફિસ અથવા નજીકની મુખ્ય પોસ્ટ ઓફિસમાં જાઓ, અને પૂછો કે કયા ફોર્મ અને દસ્તાવેજોની જરૂર છે."
+        },
+        {
+          "en": "If the official site says something different, follow the official site.",
+          "hi": "यदि आधिकारिक वेबसाइट कुछ अलग बताती है, तो आधिकारिक वेबसाइट का ही पालन करें।",
+          "gu": "જો સત્તાવાર વેબસાઈટ કંઈક અલગ જણાવે, તો સત્તાવાર વેબસાઈટ મુજબ જ કરો."
+        }
       ]
     }
   ]

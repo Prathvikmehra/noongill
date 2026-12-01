@@ -8,6 +8,8 @@ import { Ionicons } from '@expo/vector-icons';
 import Card from './Card';
 import AppText from './AppText';
 import { useColors } from '../utils/ThemeContext';
+import { evidenceKey } from '../utils/localize';
+import { useLocalize } from '../utils/useLocalize';
 import { t } from '../data/strings';
 
 export default function EvidenceList({
@@ -17,9 +19,10 @@ export default function EvidenceList({
   onToggle,
 }) {
   const colors = useColors();
+  const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const list = Array.isArray(evidenceList) ? evidenceList : [];
-  const readyCount = list.filter((e) => evidenceMap[e]).length;
+  const readyCount = list.filter((e) => evidenceMap[evidenceKey(e)]).length;
 
   return (
     <Card>
@@ -42,22 +45,25 @@ export default function EvidenceList({
           {t('fix.caseDetails.noEvidence')}
         </AppText>
       ) : (
-        list.map((e, idx) => (
-          <TouchableOpacity
-            key={idx}
-            onPress={() => onToggle(e)}
-            style={styles.row}
-          >
-            <Ionicons
-              color={evidenceMap[e] ? colors.success : colors.muted}
-              name={evidenceMap[e] ? 'checkbox-outline' : 'square-outline'}
-              size={24}
-            />
-            <AppText size="body" style={styles.text}>
-              {e}
-            </AppText>
-          </TouchableOpacity>
-        ))
+        list.map((e, idx) => {
+          const key = evidenceKey(e);
+          return (
+            <TouchableOpacity
+              key={idx}
+              onPress={() => onToggle(key)}
+              style={styles.row}
+            >
+              <Ionicons
+                color={evidenceMap[key] ? colors.success : colors.muted}
+                name={evidenceMap[key] ? 'checkbox-outline' : 'square-outline'}
+                size={24}
+              />
+              <AppText size="body" style={styles.text}>
+                {localize(e)}
+              </AppText>
+            </TouchableOpacity>
+          );
+        })
       )}
     </Card>
   );

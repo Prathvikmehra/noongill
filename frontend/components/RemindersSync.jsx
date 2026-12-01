@@ -42,6 +42,7 @@ export default function RemindersSync() {
       today: todayText(),
       now,
       t,
+      lang: language,
     });
     syncReminders(plan, t('reminders.channelName'));
   }, [ready, enabled, cases, medicines, records, ladders, places, language]);

@@ -7,10 +7,12 @@ import { StyleSheet, View } from 'react-native';
 import Card from './Card';
 import AppText from './AppText';
 import { useColors } from '../utils/ThemeContext';
+import { useLocalize } from '../utils/useLocalize';
 import { t } from '../data/strings';
 
 export default function Timeline({ steps, active, loading }) {
   const colors = useColors();
+  const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const list = Array.isArray(steps) ? steps : [];
 
@@ -41,7 +43,8 @@ export default function Timeline({ steps, active, loading }) {
               <View style={[styles.dot, isNow && styles.dotActive]} />
               <View style={styles.content}>
                 <AppText bold size="body">
-                  {s.who} ({t('fix.caseDetails.dayCount')} {s.dayOffset}+)
+                  {localize(s.who)} ({t('fix.caseDetails.dayCount')}{' '}
+                  {s.dayOffset}+)
                 </AppText>
                 <AppText size="caption" style={styles.status}>
                   [{mark}]

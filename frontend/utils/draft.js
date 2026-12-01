@@ -4,6 +4,7 @@
 
 import s from '../data/strings/en/scripts.js';
 import { isValidDate, showDate } from './dates.js';
+import { localize } from './localize.js';
 import { parseAmount, showRupees } from './money.js';
 
 function fill(template, vars) {
@@ -44,7 +45,7 @@ export function buildDraft(caseItem, step, recipientName) {
       step.contactId === 'cybercrime-portal');
   const recipient = isCyberStep
     ? s.cyberPortalRecipient
-    : (recipientName || '').trim() || (step && step.who ? step.who.trim() : '');
+    : (recipientName || '').trim() || localize(step?.who, 'en').trim();
 
   const parts = [];
   if (recipient) parts.push(fill(s.toLine, { recipient }));

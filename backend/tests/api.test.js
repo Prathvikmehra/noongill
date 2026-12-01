@@ -5,6 +5,7 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert';
 import app from '../server.js';
+import { assertI18nText, validateLadderI18n, validatePlaceI18n } from './contentValidation.js';
 
 describe('Dastak Backend API & Content Tests', () => {
   let server;
@@ -78,28 +79,32 @@ describe('Dastak Backend API & Content Tests', () => {
   test('ladders.json has 4 issues, valid steps, scriptIds, and valid contactIds', async () => {
     const contacts = (await (await fetch(`${baseUrl}/api/content/contacts`)).json()).items;
     const contactIds = new Set(contacts.map((c) => c.id));
-    const { items } = await (await fetch(`${baseUrl}/api/content/ladders`)).json();
-    const issues = new Set(items.map((l) => l.issue));
+    const ladders = await (await fetch(`${baseUrl}/api/content/ladders`)).json();
+    assert.ok(ladders.translationStatus, 'Missing ladders translationStatus');
+    const issues = new Set(ladders.items.map((l) => l.issue));
     ['refund', 'fraud', 'bank', 'insurance'].forEach((i) => assert.ok(issues.has(i), `Missing ladder ${i}`));
     const allowedScripts = new Set(['cyber1930', 'nch1915', 'rbi14448']);
-    for (const l of items) {
+    for (const l of ladders.items) {
+      validateLadderI18n(l);
       for (const s of l.steps) {
-        assert.ok(s.who && s.how && s.request, `Empty step fields in ${s.id}`);
         if (s.contactId !== null) assert.ok(contactIds.has(s.contactId), `Unknown contactId ${s.contactId}`);
         if (s.scriptId !== null) assert.ok(allowedScripts.has(s.scriptId), `Invalid scriptId ${s.scriptId}`);
       }
     }
+    assertI18nText(ladders.items[0].title, 'sample');
   });
 
   test('places.json and keywords.json validate required constraints', async () => {
-    const contacts = (await (await fetch(`${baseUrl}/api/content/contacts`)).json()).items;
-    const contactIds = new Set(contacts.map((c) => c.id));
+    const contacts = await (await fetch(`${baseUrl}/api/content/contacts`)).json();
+    assert.ok(contacts.translationStatus, 'Missing contacts translationStatus');
+    const contactIds = new Set(contacts.items.map((c) => c.id));
     const places = await (await fetch(`${baseUrl}/api/content/places`)).json();
     const ending = 'If the official site says something different, follow the official site.';
-    assert.strictEqual(typeof places.safetyTip, 'string');
+    assert.ok(places.translationStatus, 'Missing places translationStatus');
+    assertI18nText(places.safetyTip, 'places.safetyTip');
     for (const p of places.items) {
       assert.ok(contactIds.has(p.contactId), `Unknown place contactId ${p.contactId}`);
-      assert.strictEqual(p.howToClaim[p.howToClaim.length - 1], ending);
+      validatePlaceI18n(p, ending);
     }
     const keywords = await (await fetch(`${baseUrl}/api/content/keywords`)).json();
     const kwIssues = new Set(keywords.items.map((k) => k.issue));

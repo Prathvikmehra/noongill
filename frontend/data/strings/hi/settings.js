@@ -18,7 +18,8 @@ const settings = {
     hi: 'हिन्दी',
     gu: 'ગુજરાતી',
   },
-  languageBackendNote: 'कुछ गाइड अभी केवल अंग्रेजी में हैं।',
+  languageBackendNote:
+    'हिंदी और गुजराती गाइड मशीन द्वारा अनुवादित हैं। यदि कोई बात आधिकारिक वेबसाइट से अलग हो, तो आधिकारिक वेबसाइट का ही पालन करें।',
   remindersTitle: 'रिमाइंडर',
   remindersOn: 'चालू',
   remindersOff: 'बंद',

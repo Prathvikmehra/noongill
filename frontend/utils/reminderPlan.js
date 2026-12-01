@@ -3,6 +3,7 @@
 // It is used by RemindersSync.jsx to schedule local phone notifications cleanly.
 
 import { addDays, isCalendarDate, todayText } from './dates.js';
+import { localize } from './localize.js';
 
 // Examples:
 // atNineAm('2026-12-07') -> Date(2026, 11, 7, 9, 0, 0, 0)
@@ -32,7 +33,7 @@ function shorten(text, maxLen = 120) {
   return `${base}...`;
 }
 
-function planCases(cases, ladders, refToday, tr, out) {
+function planCases(cases, ladders, refToday, tr, lang, out) {
   for (const item of cases || []) {
     if (!item || item.resolvedOn || !isCalendarDate(item.createdOn)) continue;
     const ladder = (ladders || []).find((l) => l.issue === item.issue);
@@ -49,7 +50,9 @@ function planCases(cases, ladders, refToday, tr, out) {
           id: `case-${item.id}-${step.id}`,
           date,
           title,
-          body: shorten(`${step.who}: ${step.how}`),
+          body: shorten(
+            `${localize(step.who, lang)}: ${localize(step.how, lang)}`
+          ),
         });
       }
     }
@@ -75,7 +78,7 @@ function planMedicines(medicines, refToday, tr, out) {
   }
 }
 
-function planMoney(records, places, refToday, tr, out) {
+function planMoney(records, places, refToday, tr, lang, out) {
   for (const [personId, byPlace] of Object.entries(records || {})) {
     for (const [placeId, rec] of Object.entries(byPlace || {})) {
       if (!rec || !isCalendarDate(rec.followUp) || rec.followUp < refToday)
@@ -83,7 +86,7 @@ function planMoney(records, places, refToday, tr, out) {
       const date = atNineAm(rec.followUp);
       if (!date) continue;
       const found = (places || []).find((p) => p.id === placeId);
-      const placeName = found?.name || placeId;
+      const placeName = localize(found?.name, lang) || placeId;
       out.push({
         id: `money-${personId}-${placeId}`,
         date,
@@ -96,16 +99,17 @@ function planMoney(records, places, refToday, tr, out) {
 
 // Example: planReminders({ cases, now: new Date(2026, 10, 30, 15, 0) }) skips past times.
 export function planReminders(opts) {
-  const { cases, medicines, records, ladders, places, today, now, t } =
+  const { cases, medicines, records, ladders, places, today, now, t, lang } =
     opts || {};
   const refNow =
     now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
   const refToday = isCalendarDate(today) ? today : todayText();
   const tr = typeof t === 'function' ? t : (k) => k;
+  const language = lang || 'en';
   const out = [];
-  planCases(cases, ladders, refToday, tr, out);
+  planCases(cases, ladders, refToday, tr, language, out);
   planMedicines(medicines, refToday, tr, out);
-  planMoney(records, places, refToday, tr, out);
+  planMoney(records, places, refToday, tr, language, out);
   return out
     .filter((item) => item.date.getTime() > refNow.getTime())
     .sort((a, b) => a.date.getTime() - b.date.getTime());

@@ -13,11 +13,13 @@ import PassedNoteCard from '../../../components/PassedNoteCard';
 import PeopleChips from '../../../components/PeopleChips';
 import PlaceListItem from '../../../components/PlaceListItem';
 import { t } from '../../../data/strings';
+import { useLocalize } from '../../../utils/useLocalize';
 import useContent from '../../../utils/useContent';
 import { usePeople } from '../../../utils/PeopleContext';
 import { useMoney } from '../../../utils/MoneyContext';
 
 export default function MoneyRadarScreen() {
+  const localize = useLocalize();
   const { personId: paramId } = useLocalSearchParams();
   const { people, removePerson } = usePeople();
   const { getRecord } = useMoney();
@@ -55,7 +57,7 @@ export default function MoneyRadarScreen() {
             {t('find.money.safetyTipTitle')}
           </AppText>
           <AppText size="body" style={styles.tipText}>
-            {safetyTip}
+            {localize(safetyTip)}
           </AppText>
         </Card>
       ) : null}

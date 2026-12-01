@@ -1,6 +1,7 @@
 {
   "version": 1,
   "updatedOn": "2026-11-27",
+  "translationStatus": "Machine-drafted. Needs review by a native speaker before release.",
   "items": [
     {
       "id": "nch-phone", "name": "National Consumer Helpline", "phone": "1915", "website": null,

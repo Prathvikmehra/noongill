@@ -6,6 +6,7 @@ import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
 import { useColors } from '../utils/ThemeContext';
+import { useLocalize } from '../utils/useLocalize';
 import { t } from '../data/strings';
 
 function statusLabel(status) {
@@ -21,14 +22,15 @@ function statusLabel(status) {
 
 export default function PlaceListItem({ place, status, onPress }) {
   const colors = useColors();
+  const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
     <TouchableOpacity onPress={onPress} style={styles.card}>
       <AppText bold size="subtitle">
-        {place.name}
+        {localize(place.name)}
       </AppText>
       <AppText size="caption" style={styles.covers}>
-        {place.covers}
+        {localize(place.covers)}
       </AppText>
       <View style={styles.pill}>
         <AppText bold color={colors.primary} size="caption">

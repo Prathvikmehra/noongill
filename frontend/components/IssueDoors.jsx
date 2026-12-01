@@ -7,6 +7,7 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AppText from './AppText';
 import { useColors } from '../utils/ThemeContext';
+import { useLocalize } from '../utils/useLocalize';
 import { t } from '../data/strings';
 
 const ISSUES = [
@@ -18,9 +19,10 @@ const ISSUES = [
 
 export default function IssueDoors({ ladders, loading, onSelect }) {
   const colors = useColors();
+  const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const ladderMap = Object.fromEntries(
-    (ladders || []).map((l) => [l.issue, l.title])
+    (ladders || []).map((l) => [l.issue, localize(l.title)])
   );
 
   const getTitle = (key) => {

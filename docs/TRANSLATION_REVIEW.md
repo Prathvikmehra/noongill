@@ -20,3 +20,6 @@ All Hindi and Gujarati string files below are machine-drafted and should be revi
 | `frontend/data/strings/gu/settings.js`    | Gujarati | Settings, theme, language, privacy, wipe       |             |
 | `frontend/data/strings/gu/scripts.js`     | Gujarati | Spoken helpline scripts (letters stay English) |             |
 | `frontend/data/strings/gu/reminders.js`   | Gujarati | Local 9 AM notification titles and bodies      |             |
+| `backend/content/ladders.json`            | Hindi/Gujarati | `title`, `evidence[]`, `steps[].who`, `steps[].how` (needs review) | |
+| `backend/content/places.json`             | Hindi/Gujarati | `safetyTip`, `name`, `covers`, `keepReady[]`, `howToSearch[]`, `howToClaim[]` (needs review) | |
+| `backend/content/contacts.json`           | Plain English | `translationStatus` added; text fields not translated (not shown in UI / used in English drafts) (needs review) | |

@@ -71,7 +71,7 @@ beforeEach(async () => {
 
 test('Fix home shows door cards and routes guessed issue', async () => {
   await mount(<FixHome />);
-  expect(screen.getByText(ladders.items[0].title)).toBeTruthy();
+  expect(screen.getByText(ladders.items[0].title.en)).toBeTruthy();
   await type(t('fix.whatHappenedPlaceholder'), 'Flipkart order not delivered');
   await tap(t('fix.findRightDoor'));
   expect(router.push).toHaveBeenCalledWith({

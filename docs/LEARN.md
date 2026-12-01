@@ -5,7 +5,7 @@
 - `frontend/utils/CasesContext.jsx`: React Context managing the offline list of customer cases.
 - `frontend/utils/PeopleContext.jsx`, `MoneyContext.jsx`, `MedicineContext.jsx`: Shared household people, money records, and medicine logs.
 - `frontend/utils/dates.js`, `money.js`, `steps.js`, `medicineMath.js`: Pure calendar, Rupee, escalation, and medicine math helpers.
-- `frontend/utils/scripts.js`, `draft.js`, `links.js`, `router.js`: Call scripts, complaint drafts, safe links, and keyword routing.
+- `frontend/utils/scripts.js`, `draft.js`, `links.js`, `router.js`, `localize.js`, `useLocalize.js`: Call scripts, complaint drafts, safe links, keyword routing, and multilingual guide localization.
 - `frontend/components/`: Accessible UI blocks (`UrgentBanner`, `FraudShortcutCard`, `NewCaseStrip`, `DateField`, etc.).
 - `frontend/data/strings/`: Translations in `en/`, `hi/`, and `gu/` (`common.js`, `fix.js`, `caseDetails.js`, `find.js`, `medicine.js`, `settings.js`, `scripts.js`).
 - `frontend/scripts/`: Node checks (`sync-content.js`, `check-content.js`, `check-strings.js`).
@@ -50,7 +50,7 @@ React Context (`CasesContext.jsx`) acts as a global broadcast channel for state:
 - **Date.now() milliseconds**: Plain count of milliseconds elapsed since 1970, used to measure real-time 24-hour urgency safely.
 - **Named Export**: A function exported by exact name (`export function x`) and imported with `{ x }`.
 - **Language Remount (`key={language}` in `utils/LanguageContext.jsx`)**: React keeps a component alive unless its `key` changes. Wrapping `<RootStack />` in `<View key={language}>` inside `LanguageProvider` forces navigation tabs, headers, and screens to unmount and remount freshly whenever you pick Hindi or Gujarati, so every `t(...)` call reads the new language immediately while outer data contexts stay mounted.
-- **English Complaint Drafts & Guides**: Complaint letter drafts (`utils/draft.js`) stay in English because Indian portals and ombudsmen accept English letters; public backend guides (`ladders`, `places`, `contacts`) also remain English-only in this release.
+- **Multilingual Guides & English Drafts (`utils/localize.js`, `utils/useLocalize.js`)**: Public backend guides (`ladders.json`, `places.json`) store `{ en, hi, gu }` objects and are machine-translated (needs native-speaker review before release). `localize(value, lang)` picks the active language while `evidenceKey(label)` keeps saved evidence checkboxes in English so switching languages never loses progress. Complaint letter drafts (`utils/draft.js`) always stay in English because Indian portals accept English letters.
 - **Clipboard (`expo-clipboard`)**: `CopyButton.jsx` writes text to the system clipboard via `Clipboard.setStringAsync` when tapped, and `NewCaseFields.jsx` calls `Clipboard.getStringAsync` only when the user taps `Paste` so the app never reads the clipboard silently in the background.
 - **Authentication & AppState (`LockContext.jsx`, `LockGate.jsx`)**: `expo-local-authentication` checks the phone's own fingerprint, face, or PIN/pattern (and cannot protect a phone with no screen lock). `AppState` listens for background/active transitions and re-locks after >60 seconds away, ignoring transitions while the OS prompt itself is open.
 - **Splash Hold (`AppReadyGate.jsx`)**: Calling `SplashScreen.preventAutoHideAsync()` holds the splash until fonts and all contexts finish loading (with a 3-second safety timer so it can never hang).

@@ -10,6 +10,7 @@ import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
 import Button from '../../../components/Button';
 import { useColors } from '../../../utils/ThemeContext';
+import { useLocalize } from '../../../utils/useLocalize';
 import { t } from '../../../data/strings';
 import useContent from '../../../utils/useContent';
 import { useMoney } from '../../../utils/MoneyContext';
@@ -18,6 +19,7 @@ import { showRupees } from '../../../utils/money';
 
 export default function FindHomeScreen() {
   const colors = useColors();
+  const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { items: places } = useContent('places');
   const { records } = useMoney();
@@ -58,7 +60,7 @@ export default function FindHomeScreen() {
         ) : null}
         {udgam && udgam.covers ? (
           <AppText size="caption" style={styles.explain}>
-            {udgam.covers}
+            {localize(udgam.covers)}
           </AppText>
         ) : null}
         <Button

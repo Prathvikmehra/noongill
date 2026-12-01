@@ -6,6 +6,7 @@ import React, { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from './AppText';
 import { useColors } from '../utils/ThemeContext';
+import { useLocalize } from '../utils/useLocalize';
 import { t } from '../data/strings';
 import { todayText, daysBetween, isValidDate, showDate } from '../utils/dates';
 import { showRupees, parseAmount } from '../utils/money';
@@ -13,6 +14,7 @@ import { currentStep, daysToNext } from '../utils/steps';
 
 export default function CaseCard({ item, ladder, laddersLoading, onPress }) {
   const colors = useColors();
+  const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const steps = ladder ? ladder.steps : [];
   const rawDays = isValidDate(item.createdOn)
@@ -50,7 +52,7 @@ export default function CaseCard({ item, ladder, laddersLoading, onPress }) {
       </View>
       {!item.resolvedOn && active ? (
         <AppText size="body" style={styles.step}>
-          {t('fix.myCases.currentStepPrefix')} {active.who}
+          {t('fix.myCases.currentStepPrefix')} {localize(active.who)}
         </AppText>
       ) : null}
       <AppText

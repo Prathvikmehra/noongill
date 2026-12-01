@@ -8,6 +8,7 @@ import Card from './Card';
 import AppText from './AppText';
 import Button from './Button';
 import { useColors } from '../utils/ThemeContext';
+import { useLocalize } from '../utils/useLocalize';
 import { t } from '../data/strings';
 import { openWeb } from '../utils/links';
 import { showDate } from '../utils/dates';
@@ -30,6 +31,7 @@ function BulletSection({ title, items, bulletStyle }) {
 
 export default function PlaceGuideCard({ place, contact }) {
   const colors = useColors();
+  const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const verifiedText =
     contact && contact.verifiedOn
@@ -40,13 +42,13 @@ export default function PlaceGuideCard({ place, contact }) {
     <>
       <Card>
         <AppText bold size="title">
-          {place.name}
+          {localize(place.name)}
         </AppText>
         <AppText bold size="caption" style={styles.sectionTitle}>
           {t('find.place.coversTitle')}
         </AppText>
         <AppText size="body" style={styles.body}>
-          {place.covers}
+          {localize(place.covers)}
         </AppText>
         {contact && contact.website ? (
           <Button
@@ -61,17 +63,17 @@ export default function PlaceGuideCard({ place, contact }) {
       </Card>
       <BulletSection
         bulletStyle={styles.bullet}
-        items={place.keepReady}
+        items={localize(place.keepReady)}
         title={t('find.place.keepReadyTitle')}
       />
       <BulletSection
         bulletStyle={styles.bullet}
-        items={place.howToSearch}
+        items={localize(place.howToSearch)}
         title={t('find.place.howToSearchTitle')}
       />
       <BulletSection
         bulletStyle={styles.bullet}
-        items={place.howToClaim}
+        items={localize(place.howToClaim)}
         title={t('find.place.howToClaimTitle')}
       />
     </>

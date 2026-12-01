@@ -1,87 +1,255 @@
 {
   "version": 1,
   "updatedOn": "2026-11-27",
+  "translationStatus": "Machine-drafted. Needs review by a native speaker before release.",
   "items": [
     {
       "issue": "refund",
-      "title": "Failed online refund",
-      "evidence": ["Order ID", "Invoice or screenshot", "Chat or email with seller", "Promised delivery date"],
+      "title": {
+        "en": "Failed online refund",
+        "hi": "ऑनलाइन रिफंड न मिलना",
+        "gu": "ઓનલાઈન રિફંડ ન મળવું"
+      },
+      "evidence": [
+        { "en": "Order ID", "hi": "ऑर्डर आईडी", "gu": "ઓર્ડર આઈડી" },
+        { "en": "Invoice or screenshot", "hi": "बिल या स्क्रीनशॉट", "gu": "બિલ અથવા સ્ક્રીનશોટ" },
+        { "en": "Chat or email with seller", "hi": "विक्रेता के साथ चैट या ईमेल", "gu": "વેચનાર સાથેની ચેટ અથવા ઈમેલ" },
+        { "en": "Promised delivery date", "hi": "वादा की गई डिलीवरी तारीख", "gu": "આપેલી ડિલિવરી તારીખ" }
+      ],
       "steps": [
         {
-          "id": "refund-step-0", "dayOffset": 0, "who": "Seller grievance officer",
-          "how": "Send the complaint to the seller grievance officer and ask for resolution within 7 days. Keep a copy of your email or chat.",
-          "request": "I request a full refund of the amount within 7 days.", "contactId": null, "scriptId": null
+          "id": "refund-step-0",
+          "dayOffset": 0,
+          "who": {
+            "en": "Seller grievance officer",
+            "hi": "विक्रेता शिकायत अधिकारी",
+            "gu": "વેચનાર ફરિયાદ અધિકારી"
+          },
+          "how": {
+            "en": "Send the complaint to the seller grievance officer and ask for resolution within 7 days. Keep a copy of your email or chat.",
+            "hi": "विक्रेता के शिकायत अधिकारी को शिकायत भेजें और 7 दिनों के भीतर समाधान मांगें। अपने ईमेल या चैट की कॉपी संभालकर रखें।",
+            "gu": "વેચનારના ફરિયાદ અધિકારીને ફરિયાદ મોકલો અને 7 દિવસમાં ઉકેલ લાવવા કહો. તમારા ઈમેલ અથવા ચેટની નકલ સાચવી રાખો."
+          },
+          "request": "I request a full refund of the amount within 7 days.",
+          "contactId": null,
+          "scriptId": null
         },
         {
-          "id": "refund-step-7", "dayOffset": 7, "who": "National Consumer Helpline",
-          "how": "Call 1915, send a message on WhatsApp to 8800001915, or register your dispute on the National Consumer Helpline portal. You can speak Hindi or Gujarati on 1915.",
-          "request": "I request a full refund of the amount within 7 days.", "contactId": "nch-phone", "scriptId": "nch1915"
+          "id": "refund-step-7",
+          "dayOffset": 7,
+          "who": {
+            "en": "National Consumer Helpline",
+            "hi": "राष्ट्रीय उपभोक्ता हेल्पलाइन",
+            "gu": "રાષ્ટ્રીય ગ્રાહક હેલ્પલાઈન"
+          },
+          "how": {
+            "en": "Call 1915, send a message on WhatsApp to 8800001915, or register your dispute on the National Consumer Helpline portal. You can speak Hindi or Gujarati on 1915.",
+            "hi": "1915 पर कॉल करें, 8800001915 पर व्हाट्सएप संदेश भेजें, या राष्ट्रीय उपभोक्ता हेल्पलाइन पोर्टल पर अपनी शिकायत दर्ज करें। आप 1915 पर हिंदी या गुजराती में बात कर सकते हैं।",
+            "gu": "1915 પર કોલ કરો, 8800001915 પર વોટ્સએપ મેસેજ મોકલો, અથવા રાષ્ટ્રીય ગ્રાહક હેલ્પલાઈન પોર્ટલ પર તમારી ફરિયાદ નોંધાવો. તમે 1915 પર હિન્દી કે ગુજરાતીમાં વાત કરી શકો છો."
+          },
+          "request": "I request a full refund of the amount within 7 days.",
+          "contactId": "nch-phone",
+          "scriptId": "nch1915"
         },
         {
-          "id": "refund-step-30", "dayOffset": 30, "who": "e-Jagriti consumer commission",
-          "how": "File a formal consumer dispute online through the government e-Jagriti portal, which can order a refund.",
-          "request": "I request a full refund of the amount within 7 days.", "contactId": "e-jagriti", "scriptId": null
+          "id": "refund-step-30",
+          "dayOffset": 30,
+          "who": {
+            "en": "e-Jagriti consumer commission",
+            "hi": "ई-जागृति उपभोक्ता आयोग",
+            "gu": "ઈ-જાગૃતિ ગ્રાહક આયોગ"
+          },
+          "how": {
+            "en": "File a formal consumer dispute online through the government e-Jagriti portal, which can order a refund.",
+            "hi": "सरकारी ई-जागृति पोर्टल के माध्यम से ऑनलाइन औपचारिक उपभोक्ता शिकायत दर्ज करें, जो रिफंड का आदेश दे सकता है।",
+            "gu": "સરકારી ઈ-જાગૃતિ પોર્ટલ દ્વારા ઓનલાઈન સત્તાવાર ગ્રાહક ફરિયાદ દાખલ કરો, જે રિફંડનો આદેશ આપી શકે છે."
+          },
+          "request": "I request a full refund of the amount within 7 days.",
+          "contactId": "e-jagriti",
+          "scriptId": null
         }
       ]
     },
     {
       "issue": "fraud",
-      "title": "UPI and payment fraud",
-      "evidence": ["Transaction ID", "Screenshots of messages or calls", "Scammer number or UPI ID", "Bank SMS alert"],
+      "title": {
+        "en": "UPI and payment fraud",
+        "hi": "यूपीआई और भुगतान धोखाधड़ी",
+        "gu": "યુપીઆઈ અને ચુકવણી છેતરપિંડી"
+      },
+      "evidence": [
+        { "en": "Transaction ID", "hi": "लेनदेन आईडी", "gu": "ટ્રાન્ઝેક્શન આઈડી" },
+        { "en": "Screenshots of messages or calls", "hi": "संदेशों या कॉल के स्क्रीनशॉट", "gu": "મેસેજ અથવા કોલના સ્ક્રીનશોટ" },
+        { "en": "Scammer number or UPI ID", "hi": "धोखेबाज का नंबर या यूपीआई आईडी", "gu": "છેતરપિંડી કરનારનો નંબર અથવા યુપીઆઈ આઈડી" },
+        { "en": "Bank SMS alert", "hi": "बैंक एसएमएस अलर्ट", "gu": "બેંક એસએમએસ એલર્ટ" }
+      ],
       "steps": [
         {
-          "id": "fraud-step-0", "dayOffset": 0, "who": "Cybercrime helpline",
-          "how": "Call 1930 immediately today, then tell your bank. Reporting within 24 hours improves the chance of recovery before the scammer withdraws the money. Write down the acknowledgement number you are given. Also tell your bank. Reporting to 1930 does not replace telling your bank.",
-          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.", "contactId": "cybercrime-1930", "scriptId": "cyber1930"
+          "id": "fraud-step-0",
+          "dayOffset": 0,
+          "who": {
+            "en": "Cybercrime helpline",
+            "hi": "साइबर क्राइम हेल्पलाइन",
+            "gu": "સાયબર ક્રાઈમ હેલ્પલાઈન"
+          },
+          "how": {
+            "en": "Call 1930 immediately today, then tell your bank. Reporting within 24 hours improves the chance of recovery before the scammer withdraws the money. Write down the acknowledgement number you are given. Also tell your bank. Reporting to 1930 does not replace telling your bank.",
+            "hi": "आज तुरंत 1930 पर कॉल करें, फिर अपने बैंक को बताएं। 24 घंटे के भीतर शिकायत करने से धोखेबाज के पैसे निकालने से पहले पैसे वापस मिलने की संभावना बढ़ जाती है। आपको जो पावती संख्या मिले उसे लिख लें। अपने बैंक को भी जरूर बताएं। 1930 पर रिपोर्ट करना बैंक को बताने का विकल्प नहीं है।",
+            "gu": "આજે જ તરત 1930 પર કોલ કરો, પછી તમારી બેંકને જાણ કરો. 24 કલાકમાં જાણ કરવાથી છેતરપિંડી કરનાર પૈસા ઉપાડે તે પહેલાં રકમ પાછી મળવાની શક્યતા વધે છે. તમને મળેલો સ્વીકાર નંબર લખી લો. તમારી બેંકને પણ અવશ્ય જણાવો. 1930 પર જાણ કરવી એ બેંકને જણાવવાનો વિકલ્પ નથી."
+          },
+          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.",
+          "contactId": "cybercrime-1930",
+          "scriptId": "cyber1930"
         },
         {
-          "id": "fraud-step-1", "dayOffset": 1, "who": "Cybercrime portal",
-          "how": "Register your formal financial fraud complaint on the National Cyber Crime portal with transaction IDs and call screenshots.",
-          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.", "contactId": "cybercrime-portal", "scriptId": null
+          "id": "fraud-step-1",
+          "dayOffset": 1,
+          "who": {
+            "en": "Cybercrime portal",
+            "hi": "साइबर क्राइम पोर्टल",
+            "gu": "સાયબર ક્રાઈમ પોર્ટલ"
+          },
+          "how": {
+            "en": "Register your formal financial fraud complaint on the National Cyber Crime portal with transaction IDs and call screenshots.",
+            "hi": "लेनदेन आईडी और कॉल स्क्रीनशॉट के साथ राष्ट्रीय साइबर क्राइम पोर्टल पर अपनी औपचारिक वित्तीय धोखाधड़ी की शिकायत दर्ज करें।",
+            "gu": "ટ્રાન્ઝેક્શન આઈડી અને કોલના સ્ક્રીનશોટ સાથે રાષ્ટ્રીય સાયબર ક્રાઈમ પોર્ટલ પર તમારી સત્તાવાર નાણાકીય છેતરપિંડીની ફરિયાદ નોંધાવો."
+          },
+          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.",
+          "contactId": "cybercrime-portal",
+          "scriptId": null
         },
         {
-          "id": "fraud-step-30", "dayOffset": 30, "who": "RBI Ombudsman",
-          "how": "Complain to your bank in writing and keep the proof. If they do not reply in 30 days (some fraud and card cases have longer limits), or you are not happy with the reply, you can complain to the RBI Ombudsman for free at cms.rbi.org.in. Do this within 90 days. Not every company is covered. For help, call RBI on 14448.",
-          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.", "contactId": "rbi-cms", "scriptId": "rbi14448"
+          "id": "fraud-step-30",
+          "dayOffset": 30,
+          "who": {
+            "en": "RBI Ombudsman",
+            "hi": "आरबीआई लोकपाल",
+            "gu": "આરબીઆઈ લોકપાલ"
+          },
+          "how": {
+            "en": "Complain to your bank in writing and keep the proof. If they do not reply in 30 days (some fraud and card cases have longer limits), or you are not happy with the reply, you can complain to the RBI Ombudsman for free at cms.rbi.org.in. Do this within 90 days. Not every company is covered. For help, call RBI on 14448.",
+            "hi": "अपने बैंक को लिखित रूप में शिकायत करें और सबूत रखें। यदि वे 30 दिनों में जवाब नहीं देते (कुछ धोखाधड़ी और कार्ड मामलों की समय-सीमा अधिक होती है), या आप जवाब से संतुष्ट नहीं हैं, तो आप cms.rbi.org.in पर आरबीआई लोकपाल से मुफ्त शिकायत कर सकते हैं। यह 90 दिनों के भीतर करें। हर कंपनी इसमें शामिल नहीं है। मदद के लिए 14448 पर आरबीआई को कॉल करें।",
+            "gu": "તમારી બેંકને લેખિતમાં ફરિયાદ કરો અને તેનો પુરાવો સાચવો. જો તેઓ 30 દિવસમાં જવાબ ન આપે (અમુક છેતરપિંડી અને કાર્ડના કેસોમાં વધુ સમયમર્યાદા હોય છે), અથવા તમે જવાબથી સંતુષ્ટ ન હો, તો તમે cms.rbi.org.in પર આરબીઆઈ લોકપાલને વિનામૂલ્યે ફરિયાદ કરી શકો છો. આ 90 દિવસમાં કરો. દરેક કંપની આમાં આવરી લેવાયેલી નથી. મદદ માટે 14448 પર આરબીઆઈને કોલ કરો."
+          },
+          "request": "I request you to investigate this matter, freeze the receiving account where possible, and reverse the debit.",
+          "contactId": "rbi-cms",
+          "scriptId": "rbi14448"
         }
       ]
     },
     {
       "issue": "bank",
-      "title": "Bank account dispute",
-      "evidence": ["Account or card last 4 digits", "Statement showing the issue", "Complaint reference from the bank"],
+      "title": {
+        "en": "Bank account dispute",
+        "hi": "बैंक खाता विवाद",
+        "gu": "બેંક ખાતાની તકરાર"
+      },
+      "evidence": [
+        { "en": "Account or card last 4 digits", "hi": "खाते या कार्ड के अंतिम 4 अंक", "gu": "ખાતા અથવા કાર્ડના છેલ્લા 4 અંક" },
+        { "en": "Statement showing the issue", "hi": "समस्या दिखाने वाला स्टेटमेंट", "gu": "સમસ્યા દર્શાવતું સ્ટેટમેન્ટ" },
+        { "en": "Complaint reference from the bank", "hi": "बैंक से मिला शिकायत संदर्भ नंबर", "gu": "બેંક તરફથી મળેલો ફરિયાદ સંદર્ભ નંબર" }
+      ],
       "steps": [
         {
-          "id": "bank-step-0", "dayOffset": 0, "who": "Bank grievance team",
-          "how": "Submit your written dispute to your bank grievance team or nodal desk and collect a reference ticket number.",
-          "request": "I request you to investigate this matter, correct the error, and reply to me in writing.", "contactId": null, "scriptId": null
+          "id": "bank-step-0",
+          "dayOffset": 0,
+          "who": {
+            "en": "Bank grievance team",
+            "hi": "बैंक शिकायत टीम",
+            "gu": "બેંક ફરિયાદ ટીમ"
+          },
+          "how": {
+            "en": "Submit your written dispute to your bank grievance team or nodal desk and collect a reference ticket number.",
+            "hi": "अपनी बैंक शिकायत टीम या नोडल डेस्क को लिखित शिकायत दें और एक संदर्भ टिकट नंबर प्राप्त करें।",
+            "gu": "તમારી બેંકની ફરિયાદ ટીમ અથવા નોડલ ડેસ્કને લેખિત ફરિયાદ આપો અને સંદર્ભ ટિકિટ નંબર મેળવો."
+          },
+          "request": "I request you to investigate this matter, correct the error, and reply to me in writing.",
+          "contactId": null,
+          "scriptId": null
         },
         {
-          "id": "bank-step-30", "dayOffset": 30, "who": "RBI Ombudsman",
-          "how": "Complain to your bank in writing and keep the proof. If they do not reply in 30 days (some fraud and card cases have longer limits), or you are not happy with the reply, you can complain to the RBI Ombudsman for free at cms.rbi.org.in. Do this within 90 days. Not every company is covered. For help, call RBI on 14448.",
-          "request": "I request you to investigate this matter, correct the error, and reply to me in writing.", "contactId": "rbi-cms", "scriptId": "rbi14448"
+          "id": "bank-step-30",
+          "dayOffset": 30,
+          "who": {
+            "en": "RBI Ombudsman",
+            "hi": "आरबीआई लोकपाल",
+            "gu": "આરબીઆઈ લોકપાલ"
+          },
+          "how": {
+            "en": "Complain to your bank in writing and keep the proof. If they do not reply in 30 days (some fraud and card cases have longer limits), or you are not happy with the reply, you can complain to the RBI Ombudsman for free at cms.rbi.org.in. Do this within 90 days. Not every company is covered. For help, call RBI on 14448.",
+            "hi": "अपने बैंक को लिखित रूप में शिकायत करें और सबूत रखें। यदि वे 30 दिनों में जवाब नहीं देते (कुछ धोखाधड़ी और कार्ड मामलों की समय-सीमा अधिक होती है), या आप जवाब से संतुष्ट नहीं हैं, तो आप cms.rbi.org.in पर आरबीआई लोकपाल से मुफ्त शिकायत कर सकते हैं। यह 90 दिनों के भीतर करें। हर कंपनी इसमें शामिल नहीं है। मदद के लिए 14448 पर आरबीआई को कॉल करें।",
+            "gu": "તમારી બેંકને લેખિતમાં ફરિયાદ કરો અને તેનો પુરાવો સાચવો. જો તેઓ 30 દિવસમાં જવાબ ન આપે (અમુક છેતરપિંડી અને કાર્ડના કેસોમાં વધુ સમયમર્યાદા હોય છે), અથવા તમે જવાબથી સંતુષ્ટ ન હો, તો તમે cms.rbi.org.in પર આરબીઆઈ લોકપાલને વિનામૂલ્યે ફરિયાદ કરી શકો છો. આ 90 દિવસમાં કરો. દરેક કંપની આમાં આવરી લેવાયેલી નથી. મદદ માટે 14448 પર આરબીઆઈને કોલ કરો."
+          },
+          "request": "I request you to investigate this matter, correct the error, and reply to me in writing.",
+          "contactId": "rbi-cms",
+          "scriptId": "rbi14448"
         }
       ]
     },
     {
       "issue": "insurance",
-      "title": "Insurance claim rejection",
-      "evidence": ["Policy number", "Claim number", "Rejection letter", "Medical or loss documents"],
+      "title": {
+        "en": "Insurance claim rejection",
+        "hi": "बीमा दावा अस्वीकृत होना",
+        "gu": "વીમા દાવો નકારવો"
+      },
+      "evidence": [
+        { "en": "Policy number", "hi": "पॉलिसी नंबर", "gu": "પોલિસી નંબર" },
+        { "en": "Claim number", "hi": "दावा नंबर", "gu": "દાવો નંબર" },
+        { "en": "Rejection letter", "hi": "अस्वीकृति पत्र", "gu": "અસ્વીકાર પત્ર" },
+        { "en": "Medical or loss documents", "hi": "मेडिकल या नुकसान के दस्तावेज", "gu": "મેડિકલ અથવા નુકસાનના દસ્તાવેજો" }
+      ],
       "steps": [
         {
-          "id": "insurance-step-0", "dayOffset": 0, "who": "Insurer grievance officer",
-          "how": "Send a formal reconsideration letter to your insurance company grievance officer quoting your policy number and doctor reports.",
-          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.", "contactId": null, "scriptId": null
+          "id": "insurance-step-0",
+          "dayOffset": 0,
+          "who": {
+            "en": "Insurer grievance officer",
+            "hi": "बीमा कंपनी शिकायत अधिकारी",
+            "gu": "વીમા કંપની ફરિયાદ અધિકારી"
+          },
+          "how": {
+            "en": "Send a formal reconsideration letter to your insurance company grievance officer quoting your policy number and doctor reports.",
+            "hi": "अपनी पॉलिसी नंबर और डॉक्टर की रिपोर्ट का हवाला देते हुए अपनी बीमा कंपनी के शिकायत अधिकारी को पुनर्विचार के लिए औपचारिक पत्र भेजें।",
+            "gu": "તમારા પોલિસી નંબર અને ડોક્ટરના રિપોર્ટના ઉલ્લેખ સાથે તમારી વીમા કંપનીના ફરિયાદ અધિકારીને પુનર્વિચાર માટે સત્તાવાર પત્ર મોકલો."
+          },
+          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.",
+          "contactId": null,
+          "scriptId": null
         },
         {
-          "id": "insurance-step-15", "dayOffset": 15, "who": "IRDAI Bima Bharosa",
-          "how": "Register a complaint on the IRDAI Bima Bharosa portal if the insurer rejects without valid reason or does not respond within 15 days.",
-          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.", "contactId": "bimabharosa", "scriptId": null
+          "id": "insurance-step-15",
+          "dayOffset": 15,
+          "who": {
+            "en": "IRDAI Bima Bharosa",
+            "hi": "इरडाई बीमा भरोसा",
+            "gu": "ઈરડાઈ વીમા ભરોસા"
+          },
+          "how": {
+            "en": "Register a complaint on the IRDAI Bima Bharosa portal if the insurer rejects without valid reason or does not respond within 15 days.",
+            "hi": "यदि बीमा कंपनी बिना वैध कारण के दावा अस्वीकार करती है या 15 दिनों के भीतर जवाब नहीं देती है, तो इरडाई बीमा भरोसा पोर्टल पर शिकायत दर्ज करें।",
+            "gu": "જો વીમા કંપની યોગ્ય કારણ વિના દાવો નકારે અથવા 15 દિવસમાં જવાબ ન આપે, તો ઈરડાઈ વીમા ભરોસા પોર્ટલ પર ફરિયાદ નોંધાવો."
+          },
+          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.",
+          "contactId": "bimabharosa",
+          "scriptId": null
         },
         {
-          "id": "insurance-step-45", "dayOffset": 45, "who": "Insurance Ombudsman",
-          "how": "File a complaint with the Insurance Ombudsman in your state for an independent hearing, which can order the insurer to pay.",
-          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.", "contactId": "cioins", "scriptId": null
+          "id": "insurance-step-45",
+          "dayOffset": 45,
+          "who": {
+            "en": "Insurance Ombudsman",
+            "hi": "बीमा लोकपाल",
+            "gu": "વીમા લોકપાલ"
+          },
+          "how": {
+            "en": "File a complaint with the Insurance Ombudsman in your state for an independent hearing, which can order the insurer to pay.",
+            "hi": "स्वतंत्र सुनवाई के लिए अपने राज्य के बीमा लोकपाल के पास शिकायत दर्ज करें, जो बीमा कंपनी को भुगतान करने का आदेश दे सकता है।",
+            "gu": "સ્વતંત્ર સુનાવણી માટે તમારા રાજ્યના વીમા લોકપાલ પાસે ફરિયાદ દાખલ કરો, જે વીમા કંપનીને ચુકવણી કરવાનો આદેશ આપી શકે છે."
+          },
+          "request": "I request you to reconsider and settle the claim, or provide in writing the specific policy clause relied on for rejection.",
+          "contactId": "cioins",
+          "scriptId": null
         }
       ]
     }
