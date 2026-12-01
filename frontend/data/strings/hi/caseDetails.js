@@ -44,6 +44,10 @@ const caseDetails = {
   dialFailedBody: 'कृपया यह नंबर खुद डायल करें:',
   webFailedTitle: 'ब्राउज़र नहीं खुल सका',
   webFailedBody: 'कृपया यह पता खुद खोलें:',
+  deleteButton: 'इस केस को हटाएं',
+  deleteConfirm: 'इस केस को इस फोन से हटाएं? इसे वापस नहीं लाया जा सकता।',
+  deleteCancel: 'रद्द करें',
+  deleteConfirmBtn: 'हटाएं',
 };
 
 export default caseDetails;

@@ -77,6 +77,10 @@ export function CasesProvider({ children }) {
     );
   };
 
+  const removeCase = (id) => {
+    setCases((prev) => prev.filter((item) => item.id !== id));
+  };
+
   const resetAll = () => {
     skipNextSave.current = true;
     setCases((prev) => {
@@ -87,7 +91,7 @@ export function CasesProvider({ children }) {
 
   return (
     <CasesContext.Provider
-      value={{ cases, loaded, addCase, updateCase, resetAll }}
+      value={{ cases, loaded, addCase, updateCase, removeCase, resetAll }}
     >
       {children}
     </CasesContext.Provider>

@@ -1,33 +1,30 @@
 // This file renders the active case view with urgent banners, step actions, scripts, timeline, and resolve UI.
 // Route parameters in Expo Router are accessed via useLocalSearchParams to look up the case ID.
-// It uses Screen, Card, AppText, Button, UrgentBanner, DoNowCard, CallScript, Timeline, EvidenceList, ResolveCard.
+// It uses Screen, Card, AppText, Button, CaseHeaderCard, UrgentBanner, DoNowCard, CallScript, Timeline, EvidenceList.
 
-import React, { useMemo } from 'react';
-import { StyleSheet } from 'react-native';
+import React from 'react';
+import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
 import Button from '../../../components/Button';
+import CaseHeaderCard from '../../../components/CaseHeaderCard';
 import UrgentBanner from '../../../components/UrgentBanner';
 import DoNowCard from '../../../components/DoNowCard';
 import CallScript from '../../../components/CallScript';
 import Timeline from '../../../components/Timeline';
 import EvidenceList from '../../../components/EvidenceList';
 import ResolveCard from '../../../components/ResolveCard';
-import { useColors } from '../../../utils/ThemeContext';
 import { t } from '../../../data/strings';
 import useContent from '../../../utils/useContent';
 import { useCases } from '../../../utils/CasesContext';
 import { todayText, daysBetween, isValidDate } from '../../../utils/dates';
-import { showRupees, parseAmount } from '../../../utils/money';
 import { currentStep, nextStep, daysToNext } from '../../../utils/steps';
 
 export default function CaseDetailsScreen() {
-  const colors = useColors();
-  const styles = useMemo(() => makeStyles(colors), [colors]);
   const { id } = useLocalSearchParams();
-  const { cases, loaded, updateCase } = useCases();
+  const { cases, loaded, updateCase, removeCase } = useCases();
   const { items: ladders, loading: laddersLoading } = useContent('ladders');
   const { items: contacts, loading: contactsLoading } = useContent('contacts');
   const item = (cases || []).find((c) => c.id === id);
@@ -58,16 +55,22 @@ export default function CaseDetailsScreen() {
   const days = raw !== null ? Math.max(0, raw) : null;
   const active = currentStep(steps, days);
   const byId = (cid) => (contacts || []).find((c) => c.id === cid) || null;
-  const amt = parseAmount(item.amount);
-  const amountText =
-    amt !== null ? showRupees(amt) : t('fix.caseDetails.noAmount');
-  const daysText =
-    days !== null
-      ? `${t('fix.caseDetails.dayCount')} ${days} ${t('fix.caseDetails.dayOfYourCase')}`
-      : t('fix.caseDetails.dateMissing');
   const evidenceMap = item.evidence || {};
   const toggle = (k) =>
     updateCase(item.id, { evidence: { ...evidenceMap, [k]: !evidenceMap[k] } });
+
+  const onDelete = () =>
+    Alert.alert('', t('fix.caseDetails.deleteConfirm'), [
+      { text: t('fix.caseDetails.deleteCancel'), style: 'cancel' },
+      {
+        text: t('fix.caseDetails.deleteConfirmBtn'),
+        style: 'destructive',
+        onPress: () => {
+          removeCase(item.id);
+          router.replace('/fix/my-cases');
+        },
+      },
+    ]);
 
   return (
     <Screen>
@@ -75,17 +78,7 @@ export default function CaseDetailsScreen() {
         caseItem={item}
         phone={byId('cybercrime-1930')?.phone || null}
       />
-      <Card>
-        <AppText bold size="title">
-          {item.company || t('fix.caseDetails.noCompany')}
-        </AppText>
-        <AppText bold size="subtitle" style={styles.amount}>
-          {amountText}
-        </AppText>
-        <AppText size="caption" style={styles.badge}>
-          {daysText}
-        </AppText>
-      </Card>
+      <CaseHeaderCard days={days} item={item} />
       <DoNowCard
         active={active}
         caseItem={item}
@@ -109,12 +102,11 @@ export default function CaseDetailsScreen() {
         title={t('common.back')}
         variant="quiet"
       />
+      <Button
+        onPress={onDelete}
+        title={t('fix.caseDetails.deleteButton')}
+        variant="quiet"
+      />
     </Screen>
   );
 }
-
-const makeStyles = (colors) =>
-  StyleSheet.create({
-    amount: { marginTop: 4, color: colors.primary },
-    badge: { marginTop: 4, color: colors.muted },
-  });

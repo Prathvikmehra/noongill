@@ -44,6 +44,10 @@ const caseDetails = {
   dialFailedBody: 'Please dial this number manually:',
   webFailedTitle: 'Could not open browser',
   webFailedBody: 'Please open this address manually:',
+  deleteButton: 'Delete this case',
+  deleteConfirm: 'Delete this case from this phone? This cannot be undone.',
+  deleteCancel: 'Cancel',
+  deleteConfirmBtn: 'Delete',
 };
 
 export default caseDetails;
