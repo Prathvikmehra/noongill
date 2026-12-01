@@ -24,7 +24,8 @@ const makeStyles = (colors) =>
       borderWidth: 1,
       borderColor: colors.border,
     },
-    buttonText: { textAlign: 'center' },
+    // flexShrink allows long Hindi/Gujarati labels to wrap cleanly onto two lines instead of clipping.
+    buttonText: { textAlign: 'center', flexShrink: 1 },
     disabled: { opacity: 0.5 },
   });
 
