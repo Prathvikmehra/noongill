@@ -18,10 +18,12 @@ import { usePeople } from '../utils/PeopleContext';
 import { useMedicines } from '../utils/MedicineContext';
 import { useMoney } from '../utils/MoneyContext';
 import { getLogs } from '../utils/log';
+import useNetwork from '../utils/useNetwork';
 
 export default function DebugInfoCard({ version, updatedOn, sourceLabel }) {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
+  const { online } = useNetwork();
   const { mode } = useTheme();
   const { language } = useLanguage();
   const { enabled: remOn } = useReminders();
@@ -35,11 +37,18 @@ export default function DebugInfoCard({ version, updatedOn, sourceLabel }) {
     (sum, byPlace) => sum + Object.keys(byPlace || {}).length,
     0
   );
+  const netLabel =
+    online === true
+      ? t('settings.networkOnline')
+      : online === false
+        ? t('settings.networkOffline')
+        : t('settings.networkUnknown');
   const logs = getLogs();
   const appVer = Constants.expoConfig?.version || '1.0.0';
   const lines = [
     `${t('settings.debugVersion')}: ${appVer}`,
     `${t('settings.debugContent')}: v${version ?? '?'} | ${updatedOn || t('common.notLoadedYet')} (${sourceLabel || '-'})`,
+    `${t('settings.debugNetwork')}: ${netLabel}`,
     `${t('settings.debugLanguage')}: ${language} | ${t('settings.debugTheme')}: ${mode}`,
     `${t('settings.debugReminders')}: ${remOn ? t('settings.remindersOn') : t('settings.remindersOff')} | ${t('settings.debugLock')}: ${lockOn ? t('settings.lockOn') : t('settings.lockOff')}`,
     `${t('settings.debugCounts')}: ${cases.length} ${t('settings.debugCases')}, ${people.length} ${t('settings.debugPeople')}, ${medicines.length} ${t('settings.debugMedicines')}, ${moneyCount} ${t('settings.debugMoney')}`,

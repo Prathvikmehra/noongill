@@ -1,8 +1,8 @@
 // This file displays Settings: Language, Theme, Reminders, App lock, Debug info, Privacy, and Wipe.
-// It uses Screen, Card, LanguageCard, ThemeCard, RemindersCard, LockCard, DebugInfoCard, and DeleteDataCard.
-// Accessed via the gear icon in the Fix and Find tab headers.
+// It uses Screen, Card, LanguageCard, ThemeCard, RemindersCard, LockCard, DebugInfoCard, DeleteDataCard.
+// Accessed via the gear icon in the Fix and Find tab headers; shows offline notice via useNetwork().
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import Screen from '../components/Screen';
@@ -15,10 +15,15 @@ import RemindersCard from '../components/RemindersCard';
 import LockCard from '../components/LockCard';
 import DebugInfoCard from '../components/DebugInfoCard';
 import DeleteDataCard from '../components/DeleteDataCard';
+import { useColors } from '../utils/ThemeContext';
 import useContent from '../utils/useContent';
+import useNetwork from '../utils/useNetwork';
 import { t } from '../data/strings';
 
 export default function SettingsScreen() {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
+  const { online } = useNetwork();
   const { version, updatedOn, source, loading } = useContent('contacts');
   const sourceLabel =
     source === 'network'
@@ -47,6 +52,11 @@ export default function SettingsScreen() {
         <AppText size="body" style={styles.subtitle}>
           {statusText}
         </AppText>
+        {online === false ? (
+          <AppText size="caption" style={styles.offline}>
+            {t('settings.offlineNote')}
+          </AppText>
+        ) : null}
       </Card>
       <DebugInfoCard
         sourceLabel={sourceLabel}
@@ -71,7 +81,9 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  subtitle: { marginTop: 8 },
-  bodyText: { marginTop: 6 },
-});
+const makeStyles = (colors) =>
+  StyleSheet.create({
+    subtitle: { marginTop: 8 },
+    offline: { marginTop: 4, color: colors.muted },
+    bodyText: { marginTop: 6 },
+  });

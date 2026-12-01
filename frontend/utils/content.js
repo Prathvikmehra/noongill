@@ -1,7 +1,9 @@
 // This file loads public content using a 3-tier strategy: network, saved local copy, or bundled fallback.
-// It uses fetch with AbortController, saveData/loadData from storage.js, and static JSON imports.
+// It uses expo-network to skip fetch immediately when clearly offline, fetch with 3s timeout, and storage.js.
 // It is used by the useContent hook and app screens to access up-to-date dispute and guide data.
 
+import { getNetworkStateAsync } from 'expo-network';
+import { deriveOnline } from './useNetwork';
 import { saveData, loadData } from './storage';
 import bundledContacts from '../data/content/contacts.json';
 import bundledLadders from '../data/content/ladders.json';
@@ -15,60 +17,53 @@ const BUNDLED = {
   keywords: bundledKeywords,
 };
 
-// Empty string by default: if no URL is configured, we skip network fetch and rely on offline copies.
-const API_URL = process.env.EXPO_PUBLIC_API_URL || '';
+function resultOf(data, source) {
+  return {
+    items: data.items,
+    version: data.version ?? null,
+    updatedOn: data.updatedOn,
+    source,
+    ...(data.safetyTip ? { safetyTip: data.safetyTip } : {}),
+  };
+}
 
-// Named export: imported with matching name inside curly braces like { loadContent }, avoiding default export confusion.
-export async function loadContent(name) {
+async function checkOnline() {
+  try {
+    return deriveOnline(await getNetworkStateAsync());
+  } catch {
+    return null;
+  }
+}
+
+export async function loadContent(name, opts) {
   const fallback = BUNDLED[name] || { items: [], updatedOn: null };
   const storageKey = `content_${name}`;
+  const apiUrl = (opts?.apiUrl ?? process.env.EXPO_PUBLIC_API_URL) || '';
+  const online = apiUrl ? await checkOnline() : null;
 
-  // Level 1: Try fetching fresh data from the public backend server only if API_URL is provided
-  if (API_URL) {
+  // Level 1: Fetch from backend when URL is set unless device is clearly offline.
+  if (apiUrl && online !== false) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 3000);
-
     try {
-      const response = await fetch(`${API_URL}/api/content/${name}`, {
+      const res = await fetch(`${apiUrl}/api/content/${name}`, {
         signal: controller.signal,
       });
       clearTimeout(timer);
-
-      if (response.ok) {
-        const data = await response.json();
-        // Persist the newly fetched data on device so it is available offline later
+      if (res.ok) {
+        const data = await res.json();
         await saveData(storageKey, data);
-        return {
-          items: data.items,
-          version: data.version ?? null,
-          updatedOn: data.updatedOn,
-          source: 'network',
-          ...(data.safetyTip ? { safetyTip: data.safetyTip } : {}),
-        };
+        return resultOf(data, 'network');
       }
     } catch {
       clearTimeout(timer);
     }
   }
 
-  // Level 2: Try loading previously saved copy from device AsyncStorage
+  // Level 2: Load previously saved copy from AsyncStorage.
   const saved = await loadData(storageKey, null);
-  if (saved && saved.items) {
-    return {
-      items: saved.items,
-      version: saved.version ?? null,
-      updatedOn: saved.updatedOn,
-      source: 'cache',
-      ...(saved.safetyTip ? { safetyTip: saved.safetyTip } : {}),
-    };
-  }
+  if (saved && saved.items) return resultOf(saved, 'cache');
 
-  // Level 3: Fall back to static offline copy bundled inside the application
-  return {
-    items: fallback.items,
-    version: fallback.version ?? null,
-    updatedOn: fallback.updatedOn,
-    source: 'bundled',
-    ...(fallback.safetyTip ? { safetyTip: fallback.safetyTip } : {}),
-  };
+  // Level 3: Fall back to static offline copy bundled inside the app.
+  return resultOf(fallback, 'bundled');
 }
