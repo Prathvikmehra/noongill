@@ -78,10 +78,20 @@ test('Delete this case prompts confirmation, removes case, navigates, and syncs 
   expect(buttons[0].text).toBe(t('fix.caseDetails.deleteCancel'));
   expect(buttons[1].text).toBe(t('fix.caseDetails.deleteConfirmBtn'));
 
+  mockDirDelete.mockImplementationOnce(() => {
+    throw new Error('disk busy');
+  });
   await act(async () => {
     await buttons[1].onPress();
   });
-  expect(mockDirDelete).toHaveBeenCalledTimes(1);
+  expect(router.replace).not.toHaveBeenCalled();
+  expect(JSON.parse(await AsyncStorage.getItem('cases')).length).toBe(1);
+  expect(screen.getByText(t('fix.caseDetails.deleteFailed'))).toBeTruthy();
+
+  await act(async () => {
+    await buttons[1].onPress();
+  });
+  expect(mockDirDelete).toHaveBeenCalledTimes(2);
   expect(router.replace).toHaveBeenCalledWith('/fix/my-cases');
   expect(JSON.parse(await AsyncStorage.getItem('cases'))).toEqual([]);
   expect(spySync).toHaveBeenCalled();

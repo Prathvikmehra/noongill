@@ -3,13 +3,13 @@
 // It uses Screen, Card, AppText, Button, CaseHeaderCard, UrgentBanner, DoNowCard, CallScript, Timeline, EvidenceList.
 
 import React from 'react';
-import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import Screen from '../../../components/Screen';
 import Card from '../../../components/Card';
 import AppText from '../../../components/AppText';
 import Button from '../../../components/Button';
 import CaseHeaderCard from '../../../components/CaseHeaderCard';
+import DeleteCaseSection from '../../../components/DeleteCaseSection';
 import UrgentBanner from '../../../components/UrgentBanner';
 import DoNowCard from '../../../components/DoNowCard';
 import CallScript from '../../../components/CallScript';
@@ -59,19 +59,6 @@ export default function CaseDetailsScreen() {
   const toggle = (k) =>
     updateCase(item.id, { evidence: { ...evidenceMap, [k]: !evidenceMap[k] } });
 
-  const onDelete = () =>
-    Alert.alert('', t('fix.caseDetails.deleteConfirm'), [
-      { text: t('fix.caseDetails.deleteCancel'), style: 'cancel' },
-      {
-        text: t('fix.caseDetails.deleteConfirmBtn'),
-        style: 'destructive',
-        onPress: () => {
-          removeCase(item.id);
-          router.replace('/fix/my-cases');
-        },
-      },
-    ]);
-
   return (
     <Screen>
       <UrgentBanner
@@ -104,11 +91,7 @@ export default function CaseDetailsScreen() {
         title={t('common.back')}
         variant="quiet"
       />
-      <Button
-        onPress={onDelete}
-        title={t('fix.caseDetails.deleteButton')}
-        variant="quiet"
-      />
+      <DeleteCaseSection caseId={item.id} onRemove={removeCase} />
     </Screen>
   );
 }

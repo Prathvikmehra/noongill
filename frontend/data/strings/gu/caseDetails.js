@@ -48,6 +48,7 @@ const caseDetails = {
   deleteConfirm: 'આ કેસને આ ફોનમાંથી કાઢી નાખવો છે? આ પાછું લાવી શકાશે નહીં.',
   deleteCancel: 'રદ કરો',
   deleteConfirmBtn: 'કાઢી નાખો',
+  deleteFailed: 'અમે આ કેસના ફોટા કાઢી શક્યા નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
   addPhoto: 'ફોટો ઉમેરો',
   onePhoto: '1 ફોટો',
   manyPhotos: '{n} ફોટા',

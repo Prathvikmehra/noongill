@@ -6,6 +6,7 @@ import React from 'react';
 import { Alert } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { router } from 'expo-router';
 import { Tree } from '../utils/testTree';
 import { t } from '../data/strings';
 import PhotoViewScreen from '../app/(tabs)/fix/photo-view';
@@ -44,7 +45,10 @@ jest.mock('expo-file-system', () => ({
   File: jest.fn((...parts) => ({
     uri: parts.join('/'),
     exists: true,
-    delete: () => mockFs.deletedFiles.push(parts.join('/')),
+    delete: () => {
+      if (mockFs.failDel) throw new Error('disk locked');
+      mockFs.deletedFiles.push(parts.join('/'));
+    },
   })),
 }));
 jest.setTimeout(30000);
@@ -76,9 +80,21 @@ test('Deleting a photo removes file and case photo record on confirm', async () 
   await act(async () =>
     fireEvent.press(screen.getByText(t('fix.caseDetails.photo.deleteBtn')))
   );
+  mockFs.failDel = true;
+  await act(async () => await spy.mock.calls[0][2][1].onPress());
+  expect(router.back).not.toHaveBeenCalled();
+  expect(JSON.parse(await AsyncStorage.getItem('cases'))[0].photos.length).toBe(
+    1
+  );
+  expect(
+    screen.getByText(t('fix.caseDetails.photo.deleteFailed'))
+  ).toBeTruthy();
+
+  mockFs.failDel = false;
   await act(async () => await spy.mock.calls[0][2][1].onPress());
   expect(mockFs.deletedFiles).toEqual(['file:///doc/evidence/c1/p1.jpg']);
   expect(JSON.parse(await AsyncStorage.getItem('cases'))[0].photos).toEqual([]);
+  expect(router.back).toHaveBeenCalled();
   spy.mockRestore();
 });
 

@@ -48,6 +48,7 @@ const caseDetails = {
   deleteConfirm: 'Delete this case from this phone? This cannot be undone.',
   deleteCancel: 'Cancel',
   deleteConfirmBtn: 'Delete',
+  deleteFailed: "We could not delete this case's photos. Please try again.",
   addPhoto: 'Add photo',
   onePhoto: '1 photo',
   manyPhotos: '{n} photos',

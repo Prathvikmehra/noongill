@@ -80,8 +80,10 @@ export function CasesProvider({ children }) {
   };
 
   const removeCase = async (id) => {
-    await removeCasePhotos(id);
+    const res = await removeCasePhotos(id);
+    if (!res || !res.ok) return { ok: false };
     setCases((prev) => prev.filter((item) => item.id !== id));
+    return { ok: true };
   };
 
   const resetAll = () => {
