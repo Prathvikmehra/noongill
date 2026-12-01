@@ -48,6 +48,33 @@ const caseDetails = {
   deleteConfirm: 'આ કેસને આ ફોનમાંથી કાઢી નાખવો છે? આ પાછું લાવી શકાશે નહીં.',
   deleteCancel: 'રદ કરો',
   deleteConfirmBtn: 'કાઢી નાખો',
+  addPhoto: 'ફોટો ઉમેરો',
+  onePhoto: '1 ફોટો',
+  manyPhotos: '{n} ફોટા',
+  photo: {
+    title: 'પુરાવાનો ફોટો ઉમેરો',
+    viewTitle: 'પુરાવાનો ફોટો',
+    takePhoto: 'ફોટો પાડો',
+    chooseGallery: 'ગેલેરીમાંથી પસંદ કરો',
+    explainCamera:
+      'Dastak ને કેમેરા ફક્ત આ ફોટો પાડવા માટે જ જોઈએ છે. ફોટો આ ફોનમાં જ રહે છે.',
+    continueBtn: 'આગળ વધો',
+    notNowBtn: 'અત્યારે નહીં',
+    deniedCamera:
+      'કોઈ વાંધો નહીં. તમે તેના બદલે તમારી ગેલેરીમાંથી ફોટો પસંદ કરી શકો છો.',
+    openSettings: 'ફોન સેટિંગ્સ ખોલો',
+    shutterBtn: 'ફોટો લો',
+    usePhotoBtn: 'આ ફોટો વાપરો',
+    retakeBtn: 'ફરી લો',
+    saveFailed: 'ફોટો આ ફોનમાં સાચવી શકાયો નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
+    deleteBtn: 'આ ફોટો કાઢી નાખો',
+    deleteConfirm: 'આ ફોટો આ ફોનમાંથી કાઢી નાખવો છે? આ પાછો લાવી શકાશે નહીં.',
+    deleteCancel: 'રદ કરો',
+    deleteConfirmBtn: 'કાઢી નાખો',
+    deleteFailed: 'ફોટો કાઢી શકાયો નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
+    notFound: 'ફોટો મળ્યો નથી',
+    addedOn: 'ઉમેર્યાની તારીખ',
+  },
 };
 
 export default caseDetails;

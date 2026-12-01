@@ -26,11 +26,28 @@ jest.mock('expo-location', () => ({}));
 jest.mock('expo-clipboard', () => ({}));
 jest.mock('expo-local-authentication', () => ({}));
 jest.mock('expo-notifications', () => ({
+  SchedulableTriggerInputTypes: { DATE: 'date' },
   setNotificationHandler: jest.fn(),
+  getPermissionsAsync: jest.fn(async () => ({
+    granted: true,
+    status: 'granted',
+    canAskAgain: true,
+  })),
   cancelAllScheduledNotificationsAsync: jest.fn(async () => {}),
   scheduleNotificationAsync: jest.fn(async () => 'nid'),
 }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
+jest.setTimeout(30000);
+const mockDirDelete = jest.fn();
+jest.mock('expo-file-system', () => ({
+  Paths: { document: 'file:///doc' },
+  Directory: jest.fn((...parts) => ({
+    uri: parts.join('/'),
+    exists: true,
+    delete: mockDirDelete,
+  })),
+  File: jest.fn((...parts) => ({ uri: parts.join('/'), exists: false })),
+}));
 
 test('Delete this case prompts confirmation, removes case, navigates, and syncs reminders', async () => {
   await AsyncStorage.clear();
@@ -62,8 +79,9 @@ test('Delete this case prompts confirmation, removes case, navigates, and syncs 
   expect(buttons[1].text).toBe(t('fix.caseDetails.deleteConfirmBtn'));
 
   await act(async () => {
-    buttons[1].onPress();
+    await buttons[1].onPress();
   });
+  expect(mockDirDelete).toHaveBeenCalledTimes(1);
   expect(router.replace).toHaveBeenCalledWith('/fix/my-cases');
   expect(JSON.parse(await AsyncStorage.getItem('cases'))).toEqual([]);
   expect(spySync).toHaveBeenCalled();

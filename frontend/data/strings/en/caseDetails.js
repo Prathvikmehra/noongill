@@ -48,6 +48,33 @@ const caseDetails = {
   deleteConfirm: 'Delete this case from this phone? This cannot be undone.',
   deleteCancel: 'Cancel',
   deleteConfirmBtn: 'Delete',
+  addPhoto: 'Add photo',
+  onePhoto: '1 photo',
+  manyPhotos: '{n} photos',
+  photo: {
+    title: 'Add proof photo',
+    viewTitle: 'Proof photo',
+    takePhoto: 'Take a photo',
+    chooseGallery: 'Choose from gallery',
+    explainCamera:
+      'Dastak needs the camera only to take this photo. The photo stays on this phone.',
+    continueBtn: 'Continue',
+    notNowBtn: 'Not now',
+    deniedCamera:
+      'No problem. You can choose a photo from your gallery instead.',
+    openSettings: 'Open phone settings',
+    shutterBtn: 'Take photo',
+    usePhotoBtn: 'Use this photo',
+    retakeBtn: 'Retake',
+    saveFailed: 'Could not save the photo on this phone. Please try again.',
+    deleteBtn: 'Delete this photo',
+    deleteConfirm: 'Delete this photo from this phone? This cannot be undone.',
+    deleteCancel: 'Cancel',
+    deleteConfirmBtn: 'Delete',
+    deleteFailed: 'Could not delete the photo. Please try again.',
+    notFound: 'Photo not found',
+    addedOn: 'Added on',
+  },
 };
 
 export default caseDetails;

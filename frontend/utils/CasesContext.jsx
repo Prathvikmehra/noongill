@@ -11,6 +11,7 @@ import React, {
 } from 'react';
 import { saveData, loadData } from './storage';
 import { todayText } from './dates';
+import { removeCasePhotos } from './photos';
 
 const STORAGE_KEY = 'cases';
 const VALID_ISSUES = ['refund', 'fraud', 'bank', 'insurance'];
@@ -64,6 +65,7 @@ export function CasesProvider({ children }) {
       createdAtMs:
         typeof draft.createdAtMs === 'number' ? draft.createdAtMs : Date.now(),
       evidence: draft.evidence || {},
+      photos: Array.isArray(draft.photos) ? draft.photos : [],
       resolvedOn: draft.resolvedOn || '',
       recovered: draft.recovered || '',
     };
@@ -77,7 +79,8 @@ export function CasesProvider({ children }) {
     );
   };
 
-  const removeCase = (id) => {
+  const removeCase = async (id) => {
+    await removeCasePhotos(id);
     setCases((prev) => prev.filter((item) => item.id !== id));
   };
 

@@ -26,16 +26,12 @@ jest.mock('expo-router', () => ({
   },
   useLocalSearchParams: () => ({}),
 }));
-jest.mock('expo-contacts', () => ({
-  Contact: { presentPicker: jest.fn() },
-  getPermissionsAsync: jest.fn(),
-  requestPermissionsAsync: jest.fn(),
-}));
-jest.mock('expo-location', () => ({
-  requestForegroundPermissionsAsync: jest.fn(),
-  getLastKnownPositionAsync: jest.fn(),
-  getCurrentPositionAsync: jest.fn(),
-  Accuracy: { Balanced: 3 },
+jest.mock('expo-contacts', () => ({}));
+jest.mock('expo-location', () => ({}));
+jest.mock('expo-file-system', () => ({
+  Paths: { document: 'file:///doc' },
+  Directory: jest.fn(() => ({ exists: false, delete: jest.fn() })),
+  File: jest.fn(() => ({ uri: 'file:///doc/x', exists: false })),
 }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
 jest.mock('expo-notifications', () => ({

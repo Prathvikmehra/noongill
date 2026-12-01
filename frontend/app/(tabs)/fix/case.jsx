@@ -91,10 +91,12 @@ export default function CaseDetailsScreen() {
       <CallScript caseItem={item} step={active} />
       <Timeline active={active} loading={laddersLoading} steps={steps} />
       <EvidenceList
+        caseId={item.id}
         evidenceList={ladder ? ladder.evidence : []}
         evidenceMap={evidenceMap}
         loading={laddersLoading}
         onToggle={toggle}
+        photos={item.photos || []}
       />
       <ResolveCard item={item} onResolve={(u) => updateCase(item.id, u)} />
       <Button

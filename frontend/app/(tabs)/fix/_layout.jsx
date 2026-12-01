@@ -52,6 +52,14 @@ export default function FixStackLayout() {
         name="my-cases"
         options={{ title: t('fix.myCases.title') }}
       />
+      <Stack.Screen
+        name="photo"
+        options={{ title: t('fix.caseDetails.photo.title') }}
+      />
+      <Stack.Screen
+        name="photo-view"
+        options={{ title: t('fix.caseDetails.photo.viewTitle') }}
+      />
     </Stack>
   );
 }

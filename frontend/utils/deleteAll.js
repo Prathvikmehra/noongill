@@ -4,6 +4,7 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { cancelAllReminders } from './reminders';
+import { removeAllEvidencePhotos } from './photos';
 
 const KEEP_KEYS = ['theme', 'language'];
 
@@ -11,6 +12,8 @@ export async function deleteAllData(resetters) {
   try {
     const cancelled = await cancelAllReminders();
     if (!cancelled || !cancelled.ok) return { ok: false };
+    const removedPhotos = await removeAllEvidencePhotos();
+    if (!removedPhotos || !removedPhotos.ok) return { ok: false };
     const keys = await AsyncStorage.getAllKeys();
     const toRemove = (keys || []).filter((key) => !KEEP_KEYS.includes(key));
     if (toRemove.length > 0) {
