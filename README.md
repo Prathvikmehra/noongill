@@ -1,6 +1,6 @@
 # Dastak
 
-Dastak ("a knock on the door") is an Android-first helper app for Indian households.
+Dastak ("a knock on the door") is an offline-first Android-first helper app for Indian households.
 
 ```
        +---------------------------------------------+
@@ -18,38 +18,51 @@ Dastak ("a knock on the door") is an Android-first helper app for Indian househo
        |             |
        v             v
   [Tab: FIX]    [Tab: FIND]
-  - Next step   - Unclaimed money
-  - Escalation  - Medicine spend
-  - Checklist
-  - Scripts
+  - Escalation  - Unclaimed money
+  - Scripts     - Medicine spend
+  - Photos      - Nearby store map
 ```
 
-## Structure
+## Folder Structure (matches `git ls-files`)
 
-- `frontend/app/(tabs)/fix/`: Full offline complaint tracking and escalation workflows.
-- `frontend/app/(tabs)/find/`: Unclaimed money radar (`money.jsx`, `place.jsx`, `person.jsx`) and medicine saver (`medicine.jsx`, `medicine-form.jsx`).
-- `frontend/components/`: Accessible UI elements (`DateField.jsx`, `PeopleChips.jsx`, `MedicineCard.jsx`, `NearStoreCard.jsx`, >=48dp targets).
-- `frontend/data/strings/`: Modular English, Hindi, and Gujarati strings (`en/`, `hi/`, `gu/`).
-- `frontend/utils/`: `CasesContext`, `PeopleContext`, `MoneyContext`, `MedicineContext`, `medicineMath`, `moneySummary`, `router`, dates, money.
-- `backend/content/`: Verified source of truth for helplines, ladders, and guides.
+- `frontend/app/`: Root stack (`_layout.jsx`, `settings.jsx`, `sources.jsx`) and `(tabs)/` (`fix/` with `index`, `new-case`, `case`, `my-cases`, `photo`, `photo-view`; `find/` with `index`, `money`, `place`, `person`, `medicine`, `medicine-form`).
+- `frontend/components/`: Accessible UI cards and buttons (`CameraCapture`, `CameraPermissionView`, `PhotoPreview`, `PhotoThumbnails`, `DeleteCaseSection`, `DebugInfoCard`, `LockCard`, `LockGate`, `LockScreen`, `RemindersCard`, `NearStoreCard`, `ContactPickButton`, >=48dp touch targets).
+- `frontend/data/`: `colors.js`, `content/*.json`, and `strings/` (`en/`, `hi/`, `gu/` bundles).
+- `frontend/utils/`: Contexts (`CasesContext`, `PeopleContext`, `MoneyContext`, `MedicineContext`, `RemindersContext`, `LockContext`, `LanguageContext`, `ThemeContext`) and helpers (`photos`, `useNetwork`, `content`, `deleteAll`, `localize`, `useLocalize`, `reminders`, `reminderPlan`, `lock`, `log`, `router`, `dates`, `money`, `steps`, `draft`, `scripts`, `links`, `storage`).
+- `frontend/scripts/` & `frontend/__tests__/`: Build checks and Jest/RNTL screen tests.
+- `backend/`: `server.js`, `routes/` (`health.js`, `content.js`), `content/` (`contacts.json`, `ladders.json`, `places.json`, `keywords.json`), and `tests/` (`api.test.js`, `contentValidation.js`).
+- `docs/`: `PROJECT_BRIEF.md`, `RULES.md`, `LEARN.md`, `COURSE_MAP.md`, `PRIVACY.md`, `PREVIEW_BUILD.md`, `TRANSLATION_REVIEW.md`.
 
-## Running the Project
+## Everything you can run
 
-### Backend (Public Content Server)
-
+### Backend (`cd backend`)
 ```bash
-cd backend
 npm install
-npm test
-npm run dev
+npm test          # runs API and content validation tests
+npm run dev       # starts the local public JSON server with watch mode
 ```
 
-### Frontend (Mobile App)
-
+### Frontend (`cd frontend`)
 ```bash
-cd frontend
 npm install
-npm run check-content
-npm run lint
-npx expo start
+npm run sync-content    # copies backend/content/*.json into frontend/data/content/
+npm run lint            # runs ESLint across the whole frontend
+npm run check-content   # verifies bundled JSON matches backend/content/*.json
+npm run check-strings   # checks t(...) keys, en/hi/gu parity, and wording rules
+npm run check-contrast  # verifies lightColors and darkColors WCAG contrast ratios
+npm test                # runs all Jest + React Native Testing Library tests
+npx expo start          # launches the Expo dev server
 ```
+
+## Build an APK
+
+See [docs/PREVIEW_BUILD.md](docs/PREVIEW_BUILD.md) for EAS preview APK build, install, and phone verification steps.
+
+## Known limits
+
+- Hindi and Gujarati UI and guide translations are machine-drafted and need native-speaker review before release (see [docs/TRANSLATION_REVIEW.md](docs/TRANSLATION_REVIEW.md)).
+- Complaint drafts and `Share` letters stay in English because Indian portals accept English submissions.
+- Evidence photos stay private on this phone and cannot be attached to `Share` drafts yet (sharing image files needs an additional package).
+- Local 9:00 AM reminders use OS scheduling without exact alarms and may arrive a few minutes late.
+- Helplines and portals marked `"Not checked yet"` in `Sources and checks` may be outdated until verified against official sites.
+- App lock relies on the phone's own fingerprint, face, or PIN/pattern and cannot lock a device that has no screen lock set up.
