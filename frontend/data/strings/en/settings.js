@@ -89,6 +89,17 @@ const settings = {
   deleteConfirm: 'Delete everything',
   deleteSuccess: 'All your data was deleted.',
   deleteError: 'We could not delete everything. Please try again.',
+  sourcesTitle: 'Sources and checks',
+  sourcesButton: 'Sources and checks',
+  sourcesIntro:
+    'We check helplines and websites against official sources. Items marked not checked yet may be out of date.',
+  sourcesSummary: '{n} of {m} checked',
+  sourcesUnchecked: '{n} not checked yet',
+  sourcesPhone: 'Phone',
+  sourcesWebsite: 'Website',
+  sourcesCheckedOn: 'Checked on',
+  sourcesNotChecked: 'Not checked yet. Please confirm on the official site.',
+  sourcesOpenBtn: 'Open source',
 };
 
 export default settings;

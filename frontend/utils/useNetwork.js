@@ -22,12 +22,12 @@ export default function useNetwork() {
   useEffect(() => {
     let active = true;
     let sub;
-    getNetworkStateAsync()
-      .then((s) => {
-        if (active) setOnline(deriveOnline(s));
-      })
-      .catch(() => {});
     try {
+      getNetworkStateAsync()
+        .then((s) => {
+          if (active) setOnline(deriveOnline(s));
+        })
+        .catch(() => {});
       sub = addNetworkStateListener((s) => {
         if (active) setOnline(deriveOnline(s));
       });

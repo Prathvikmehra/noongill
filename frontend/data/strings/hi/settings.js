@@ -86,6 +86,17 @@ const settings = {
   deleteConfirm: 'सब हटाएं',
   deleteSuccess: 'आपका सारा डेटा हटा दिया गया।',
   deleteError: 'सब कुछ हट नहीं पाया। कृपया फिर कोशिश करें।',
+  sourcesTitle: 'स्रोत और जांच',
+  sourcesButton: 'स्रोत और जांच',
+  sourcesIntro:
+    'हम हेल्पलाइन और वेबसाइट की जांच आधिकारिक स्रोतों से करते हैं। जिन पर अभी जांच नहीं हुई लिखा है वे पुरानी हो सकती हैं।',
+  sourcesSummary: '{m} में से {n} की जांच हो चुकी है',
+  sourcesUnchecked: '{n} की अभी जांच नहीं हुई',
+  sourcesPhone: 'फोन',
+  sourcesWebsite: 'वेबसाइट',
+  sourcesCheckedOn: 'जांच की तारीख:',
+  sourcesNotChecked: 'अभी जांच नहीं हुई। कृपया आधिकारिक साइट पर पुष्टि करें।',
+  sourcesOpenBtn: 'स्रोत खोलें',
 };
 
 export default settings;

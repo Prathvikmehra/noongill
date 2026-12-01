@@ -41,6 +41,10 @@ function RootStack() {
           name="settings"
           options={{ title: t('common.settings') }}
         />
+        <Stack.Screen
+          name="sources"
+          options={{ title: t('settings.sourcesTitle') }}
+        />
       </Stack>
     </>
   );

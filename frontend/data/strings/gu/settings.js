@@ -87,6 +87,17 @@ const settings = {
   deleteConfirm: 'બધું દૂર કરો',
   deleteSuccess: 'તમારો બધો ડેટા દૂર થઈ ગયો.',
   deleteError: 'બધું દૂર થઈ શક્યું નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
+  sourcesTitle: 'સ્રોત અને ચકાસણી',
+  sourcesButton: 'સ્રોત અને ચકાસણી',
+  sourcesIntro:
+    'અમે હેલ્પલાઇન અને વેબસાઇટ્સની ચકાસણી સત્તાવાર સ્રોતો પરથી કરીએ છીએ. હજી ચકાસ્યું નથી તેવું લખેલી માહિતી જૂની હોઈ શકે છે.',
+  sourcesSummary: '{m} માંથી {n} ચકાસાયેલ છે',
+  sourcesUnchecked: '{n} હજી ચકાસાયા નથી',
+  sourcesPhone: 'ફોન',
+  sourcesWebsite: 'વેબસાઇટ',
+  sourcesCheckedOn: 'ચકાસ્યાની તારીખ:',
+  sourcesNotChecked: 'હજી ચકાસ્યું નથી. કૃપા કરીને સત્તાવાર સાઇટ પર ખાતરી કરો.',
+  sourcesOpenBtn: 'સ્રોત ખોલો',
 };
 
 export default settings;

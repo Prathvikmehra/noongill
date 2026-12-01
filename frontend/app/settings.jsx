@@ -71,6 +71,11 @@ export default function SettingsScreen() {
           {t('settings.privacyBody')}
         </AppText>
       </Card>
+      <Button
+        onPress={() => router.push('/sources')}
+        title={t('settings.sourcesButton')}
+        variant="quiet"
+      />
       <DeleteDataCard />
       <Button
         onPress={() => router.back()}
