@@ -22,7 +22,7 @@
 
 ## 4. Build an APK
 
-Follow [docs/PREVIEW_BUILD.md](docs/PREVIEW_BUILD.md) to build and install an EAS preview `.apk` with all native permissions and plugins included.
+Follow [docs/PREVIEW_BUILD.md](PREVIEW_BUILD.md) to build and install an EAS preview `.apk` with all native permissions and plugins included.
 
 ## 5. Glossary & New Concepts
 
