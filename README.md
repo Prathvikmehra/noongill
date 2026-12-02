@@ -31,7 +31,7 @@ Dastak ("a knock on the door") is an offline-first Android-first helper app for 
 - `frontend/utils/`: Contexts (`CasesContext`, `PeopleContext`, `MoneyContext`, `MedicineContext`, `RemindersContext`, `LockContext`, `LanguageContext`, `ThemeContext`) and helpers (`photos`, `useNetwork`, `content`, `deleteAll`, `localize`, `useLocalize`, `reminders`, `reminderPlan`, `lock`, `log`, `router`, `dates`, `money`, `steps`, `draft`, `scripts`, `links`, `storage`).
 - `frontend/scripts/` & `frontend/__tests__/`: Build checks and Jest/RNTL screen tests.
 - `backend/`: `server.js`, `routes/` (`health.js`, `content.js`), `content/` (`contacts.json`, `ladders.json`, `places.json`, `keywords.json`), and `tests/` (`api.test.js`, `contentValidation.js`).
-- `docs/`: `PROJECT_BRIEF.md`, `RULES.md`, `LEARN.md`, `COURSE_MAP.md`, `PRIVACY.md`, `PREVIEW_BUILD.md`, `TRANSLATION_REVIEW.md`.
+- `docs/`: `PROJECT_BRIEF.md`, `RULES.md`, `LEARN.md`, `COURSE_MAP.md`, `PRIVACY.md`, `PREVIEW_BUILD.md`, `OWNER_TODO.md`, `TRANSLATION_REVIEW.md`.
 
 ## Everything you can run
 
@@ -50,13 +50,14 @@ npm run lint            # runs ESLint across the whole frontend
 npm run check-content   # verifies bundled JSON matches backend/content/*.json
 npm run check-strings   # checks t(...) keys, en/hi/gu parity, and wording rules
 npm run check-contrast  # verifies lightColors and darkColors WCAG contrast ratios
+npm run check-docs      # checks markdown docs for missing files and personal paths
 npm test                # runs all Jest + React Native Testing Library tests
 npx expo start          # launches the Expo dev server
 ```
 
-## Build an APK
+## Build an APK & Owner Checklist
 
-See [docs/PREVIEW_BUILD.md](docs/PREVIEW_BUILD.md) for EAS preview APK build, install, and phone verification steps.
+See [docs/PREVIEW_BUILD.md](docs/PREVIEW_BUILD.md) for EAS preview APK build, install, and phone verification steps, and [docs/OWNER_TODO.md](docs/OWNER_TODO.md) for pre-release owner tasks (package ID, artwork, native review, license, and Play release checks).
 
 ## Known limits
 
