@@ -15,18 +15,20 @@ export function showRupees(n) {
     return '';
   }
   const num = Number(n);
-  if (isNaN(num)) return '';
+  if (!Number.isFinite(num)) return '';
   return `₹${num.toLocaleString('en-IN')}`;
 }
 
 export function parseAmount(text) {
   if (typeof text !== 'string') {
-    if (typeof text === 'number' && !isNaN(text)) return text;
+    if (typeof text === 'number' && Number.isFinite(text) && text >= 0) {
+      return text;
+    }
     return null;
   }
   // Strip currency prefixes (Rs., Rs, INR, ₹), commas, and spaces
   const cleaned = text.replace(/rs\.?|inr|[₹,\s]/gi, '');
   if (!cleaned) return null;
   const num = Number(cleaned);
-  return isNaN(num) || num < 0 ? null : num;
+  return !Number.isFinite(num) || num < 0 ? null : num;
 }

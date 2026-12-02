@@ -17,6 +17,7 @@ import { useCases } from '../utils/CasesContext';
 import { usePeople } from '../utils/PeopleContext';
 import { useMedicines } from '../utils/MedicineContext';
 import { useMoney } from '../utils/MoneyContext';
+import { useStorageStatus } from '../utils/StorageStatusContext';
 import { getLogs } from '../utils/log';
 import useNetwork from '../utils/useNetwork';
 
@@ -32,6 +33,7 @@ export default function DebugInfoCard({ version, updatedOn, sourceLabel }) {
   const { people } = usePeople();
   const { medicines } = useMedicines();
   const { records } = useMoney();
+  const { unreadableKeys } = useStorageStatus();
 
   const moneyCount = Object.values(records || {}).reduce(
     (sum, byPlace) => sum + Object.keys(byPlace || {}).length,
@@ -52,6 +54,7 @@ export default function DebugInfoCard({ version, updatedOn, sourceLabel }) {
     `${t('settings.debugLanguage')}: ${language} | ${t('settings.debugTheme')}: ${mode}`,
     `${t('settings.debugReminders')}: ${remOn ? t('settings.remindersOn') : t('settings.remindersOff')} | ${t('settings.debugLock')}: ${lockOn ? t('settings.lockOn') : t('settings.lockOff')}`,
     `${t('settings.debugCounts')}: ${cases.length} ${t('settings.debugCases')}, ${people.length} ${t('settings.debugPeople')}, ${medicines.length} ${t('settings.debugMedicines')}, ${moneyCount} ${t('settings.debugMoney')}`,
+    `${t('settings.debugUnreadable')}: ${unreadableKeys.length ? unreadableKeys.join(', ') : t('settings.debugNoLogs')}`,
     `${t('settings.debugLogs')}: ${logs.length ? logs.join(' | ') : t('settings.debugNoLogs')}`,
   ];
   const debugText = lines.join('\n');

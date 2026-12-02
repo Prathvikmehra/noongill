@@ -62,6 +62,7 @@ const settings = {
   debugMedicines: 'दवाइयां',
   debugMoney: 'पैसे के रिकॉर्ड',
   debugLogs: 'हाल की चेतावनियां',
+  debugUnreadable: 'न पढ़ी जा सकने वाली कॉपियां',
   debugNoLogs: 'कोई नहीं',
   debugNetwork: 'नेटवर्क',
   networkOnline: 'ऑनलाइन',

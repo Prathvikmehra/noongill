@@ -12,6 +12,7 @@ import Button from '../../../components/Button';
 import Field from '../../../components/Field';
 import FixStatusStrip from '../../../components/FixStatusStrip';
 import FraudShortcutCard from '../../../components/FraudShortcutCard';
+import StorageNoticeCard from '../../../components/StorageNoticeCard';
 import IssueDoors from '../../../components/IssueDoors';
 import { t } from '../../../data/strings';
 import useContent from '../../../utils/useContent';
@@ -52,6 +53,7 @@ export default function FixHomeScreen() {
 
   return (
     <Screen>
+      <StorageNoticeCard />
       <FraudShortcutCard onSaveDetails={onFraudSave} phone={cyberPhone} />
       <Card>
         <AppText bold size="title">

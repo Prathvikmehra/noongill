@@ -5,6 +5,7 @@
 import React, { useEffect } from 'react';
 import { Text } from 'react-native';
 import { ThemeProvider, useTheme } from './ThemeContext';
+import { StorageStatusProvider } from './StorageStatusContext';
 import { LanguageProvider, useLanguage } from './LanguageContext';
 import { RemindersProvider, useReminders } from './RemindersContext';
 import { LockProvider, useLock } from './LockContext';
@@ -50,23 +51,25 @@ function Probe({ ctxRef }) {
 
 export function Tree({ ctxRef, children }) {
   return (
-    <ThemeProvider>
-      <MedicineProvider>
-        <MoneyProvider>
-          <PeopleProvider>
-            <CasesProvider>
-              <RemindersProvider>
-                <LockProvider>
-                  <LanguageProvider>
-                    <Probe ctxRef={ctxRef} />
-                    {children}
-                  </LanguageProvider>
-                </LockProvider>
-              </RemindersProvider>
-            </CasesProvider>
-          </PeopleProvider>
-        </MoneyProvider>
-      </MedicineProvider>
-    </ThemeProvider>
+    <StorageStatusProvider>
+      <ThemeProvider>
+        <MedicineProvider>
+          <MoneyProvider>
+            <PeopleProvider>
+              <CasesProvider>
+                <RemindersProvider>
+                  <LockProvider>
+                    <LanguageProvider>
+                      <Probe ctxRef={ctxRef} />
+                      {children}
+                    </LanguageProvider>
+                  </LockProvider>
+                </RemindersProvider>
+              </CasesProvider>
+            </PeopleProvider>
+          </MoneyProvider>
+        </MedicineProvider>
+      </ThemeProvider>
+    </StorageStatusProvider>
   );
 }

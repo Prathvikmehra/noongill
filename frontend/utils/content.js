@@ -1,10 +1,12 @@
 // This file loads public content using a 3-tier strategy: network, saved local copy, or bundled fallback.
-// It uses expo-network to skip fetch immediately when clearly offline, fetch with 3s timeout, and storage.js.
+// It validates server responses with validateContent() before saving, logging only the content name on error.
 // It is used by the useContent hook and app screens to access up-to-date dispute and guide data.
 
 import { getNetworkStateAsync } from 'expo-network';
 import { deriveOnline } from './useNetwork';
 import { saveData, loadData } from './storage';
+import { logWarn } from './log';
+import { validateContent } from './validateContent';
 import bundledContacts from '../data/content/contacts.json';
 import bundledLadders from '../data/content/ladders.json';
 import bundledPlaces from '../data/content/places.json';
@@ -35,6 +37,12 @@ async function checkOnline() {
   }
 }
 
+async function knownContactIds() {
+  const saved = await loadData('content_contacts', null);
+  const base = saved?.items?.length ? saved.items : bundledContacts.items;
+  return new Set((base || []).map((c) => c.id).filter(Boolean));
+}
+
 export async function loadContent(name, opts) {
   const fallback = BUNDLED[name] || { items: [], updatedOn: null };
   const storageKey = `content_${name}`;
@@ -52,8 +60,15 @@ export async function loadContent(name, opts) {
       clearTimeout(timer);
       if (res.ok) {
         const data = await res.json();
-        await saveData(storageKey, data);
-        return resultOf(data, 'network');
+        const ids =
+          name === 'ladders' || name === 'places'
+            ? await knownContactIds()
+            : null;
+        if (validateContent(name, data, ids).ok) {
+          await saveData(storageKey, data);
+          return resultOf(data, 'network');
+        }
+        logWarn(`Invalid server content: ${name}`);
       }
     } catch {
       clearTimeout(timer);

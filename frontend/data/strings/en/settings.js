@@ -64,6 +64,7 @@ const settings = {
   debugMedicines: 'medicines',
   debugMoney: 'money records',
   debugLogs: 'Recent warnings',
+  debugUnreadable: 'Unreadable backups',
   debugNoLogs: 'None',
   debugNetwork: 'Network',
   networkOnline: 'online',

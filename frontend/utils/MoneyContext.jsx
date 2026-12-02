@@ -49,13 +49,15 @@ export function MoneyProvider({ children }) {
 
   const getRecord = (personId, placeId) => {
     const entry = records?.[personId]?.[placeId];
-    if (!entry) return { ...EMPTY_RECORD };
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      return { ...EMPTY_RECORD };
+    }
     return {
       status: VALID_STATUSES.includes(entry.status)
         ? entry.status
         : 'notChecked',
-      amount: entry.amount || '',
-      note: entry.note || '',
+      amount: typeof entry.amount === 'string' ? entry.amount : '',
+      note: typeof entry.note === 'string' ? entry.note : '',
       followUp: typeof entry.followUp === 'string' ? entry.followUp : '',
     };
   };

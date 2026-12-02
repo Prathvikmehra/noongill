@@ -1,32 +1,70 @@
-// This file provides safe helper functions to save and load data stored directly on the phone.
-// It uses AsyncStorage, which is a local key-value storage system for React Native apps.
-// It is used by any screen or component that needs to persist user data offline.
+// This file provides safe save and load helpers over AsyncStorage with shape verification.
+// Failed writes log the key name only and report status; corrupt reads keep one `${key}_unreadable` backup.
+// Used by all data contexts, Settings preferences, and content.js.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { logWarn } from './log';
+import { isValidShape } from './storageShape';
 
-// AsyncStorage stores data on the device without needing a remote server.
-// Everything is serialized to JSON text before saving to disk.
+const listeners = new Set();
 
-export async function saveData(key, value) {
+export function subscribeStorageStatus(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+function notifyStatus(event) {
+  for (const fn of listeners) fn(event);
+}
+
+export function notifyStorageCleared() {
+  notifyStatus({ type: 'cleared' });
+}
+
+async function keepUnreadableCopy(key, raw) {
   try {
-    const jsonValue = JSON.stringify(value);
-    await AsyncStorage.setItem(key, jsonValue);
-    return true;
-  } catch {
-    // If the storage operation fails, we log silently and return false
-    return false;
+    await AsyncStorage.setItem(`${key}_unreadable`, raw);
+  } catch (err) {
+    logWarn(`Could not save backup for "${key}": ${err?.message || err}`);
+  }
+  notifyStatus({ type: 'unreadable', key });
+}
+
+export async function saveData(key, value, opts) {
+  try {
+    const payload = opts?.raw ? String(value) : JSON.stringify(value);
+    await AsyncStorage.setItem(key, payload);
+    notifyStatus({ type: 'save', ok: true, key });
+    return { ok: true };
+  } catch (err) {
+    logWarn(`Save failed for "${key}": ${err?.message || err}`);
+    notifyStatus({ type: 'save', ok: false, key });
+    return { ok: false };
   }
 }
 
-export async function loadData(key, fallback = null) {
+export async function loadData(key, fallback = null, opts) {
+  let raw = null;
   try {
-    const jsonValue = await AsyncStorage.getItem(key);
-    if (jsonValue !== null) {
-      return JSON.parse(jsonValue);
-    }
-    return fallback;
-  } catch {
-    // If retrieval fails or parsing errors occur, return the safe fallback
+    raw = await AsyncStorage.getItem(key);
+  } catch (err) {
+    logWarn(`Read failed for "${key}": ${err?.message || err}`);
     return fallback;
   }
+  if (raw === null) return fallback;
+
+  if (opts?.raw) {
+    if (isValidShape(key, raw, true)) return raw;
+    await keepUnreadableCopy(key, raw);
+    return fallback;
+  }
+
+  try {
+    const parsed = JSON.parse(raw);
+    if (isValidShape(key, parsed, false)) return parsed;
+  } catch {
+    // Fall through to keep one unreadable backup of invalid JSON text.
+  }
+  await keepUnreadableCopy(key, raw);
+  return fallback;
 }

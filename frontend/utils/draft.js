@@ -43,9 +43,10 @@ export function buildDraft(caseItem, step, recipientName) {
     step &&
     (step.contactId === 'cybercrime-1930' ||
       step.contactId === 'cybercrime-portal');
+  const recipientText = localize(recipientName, 'en').trim();
   const recipient = isCyberStep
     ? s.cyberPortalRecipient
-    : (recipientName || '').trim() || localize(step?.who, 'en').trim();
+    : recipientText || localize(step?.who, 'en').trim();
 
   const parts = [];
   if (recipient) parts.push(fill(s.toLine, { recipient }));
@@ -67,8 +68,9 @@ export function buildDraft(caseItem, step, recipientName) {
   if (note) {
     parts.push('', s.detailsHeading, note);
   }
-  if (step && step.request) {
-    parts.push('', s.requestedActionHeading, step.request);
+  const reqText = localize(step?.request, 'en').trim();
+  if (reqText) {
+    parts.push('', s.requestedActionHeading, reqText);
   }
   parts.push('', s.thankYou);
   return parts.join('\n');

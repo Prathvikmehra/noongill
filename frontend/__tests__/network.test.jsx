@@ -76,7 +76,18 @@ test('Offline skips fetch and uses saved copy or bundled fallback', async () => 
 });
 
 test('Online fetches as before; unknown state still tries fetch with timeout', async () => {
-  const net = { items: [{ id: 'n1' }], version: 3, updatedOn: '2026-12-01' };
+  const c = {
+    id: 'n1',
+    name: 'Test',
+    phone: '1915',
+    website: null,
+    hours: null,
+    languages: null,
+    note: null,
+    verifiedOn: null,
+    verifiedAgainst: null,
+  };
+  const net = { version: 3, updatedOn: '2026-12-01', items: [c] };
   global.fetch.mockResolvedValue({ ok: true, json: async () => net });
   Network.getNetworkStateAsync.mockResolvedValueOnce({ isConnected: true });
   const onlineRes = await loadContent('contacts', {

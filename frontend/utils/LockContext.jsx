@@ -9,7 +9,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { loadData, saveData } from './storage';
 
 const STORAGE_KEY = 'lock';
 const LockContext = createContext(null);
@@ -22,15 +22,10 @@ export function LockProvider({ children }) {
 
   useEffect(() => {
     async function init() {
-      try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        const on = raw === 'true';
-        setEnabledState(on);
-        setLocked(on);
-      } catch {
-        setEnabledState(false);
-        setLocked(false);
-      }
+      const raw = await loadData(STORAGE_KEY, 'false', { raw: true });
+      const on = raw === 'true';
+      setEnabledState(on);
+      setLocked(on);
       setLoaded(true);
     }
     init();
@@ -42,9 +37,7 @@ export function LockProvider({ children }) {
       skipNextSave.current = false;
       return;
     }
-    AsyncStorage.setItem(STORAGE_KEY, enabled ? 'true' : 'false').catch(
-      () => {}
-    );
+    saveData(STORAGE_KEY, enabled ? 'true' : 'false', { raw: true });
   }, [enabled, loaded]);
 
   const setEnabled = (next) => {

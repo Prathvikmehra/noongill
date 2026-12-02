@@ -8,6 +8,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { t } from '../data/strings';
 import { ThemeProvider, useColors, useTheme } from '../utils/ThemeContext';
+import { StorageStatusProvider } from '../utils/StorageStatusContext';
 import { LanguageProvider } from '../utils/LanguageContext';
 import { RemindersProvider } from '../utils/RemindersContext';
 import { LockProvider } from '../utils/LockContext';
@@ -52,27 +53,29 @@ function RootStack() {
 
 export default function RootLayout() {
   return (
-    <ThemeProvider>
-      <MedicineProvider>
-        <MoneyProvider>
-          <PeopleProvider>
-            <CasesProvider>
-              <RemindersProvider>
-                <LockProvider>
-                  <LanguageProvider>
-                    <AppReadyGate>
-                      <RemindersSync />
-                      <LockGate>
-                        <RootStack />
-                      </LockGate>
-                    </AppReadyGate>
-                  </LanguageProvider>
-                </LockProvider>
-              </RemindersProvider>
-            </CasesProvider>
-          </PeopleProvider>
-        </MoneyProvider>
-      </MedicineProvider>
-    </ThemeProvider>
+    <StorageStatusProvider>
+      <ThemeProvider>
+        <MedicineProvider>
+          <MoneyProvider>
+            <PeopleProvider>
+              <CasesProvider>
+                <RemindersProvider>
+                  <LockProvider>
+                    <LanguageProvider>
+                      <AppReadyGate>
+                        <RemindersSync />
+                        <LockGate>
+                          <RootStack />
+                        </LockGate>
+                      </AppReadyGate>
+                    </LanguageProvider>
+                  </LockProvider>
+                </RemindersProvider>
+              </CasesProvider>
+            </PeopleProvider>
+          </MoneyProvider>
+        </MedicineProvider>
+      </ThemeProvider>
+    </StorageStatusProvider>
   );
 }

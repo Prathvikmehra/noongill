@@ -9,7 +9,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { loadData, saveData } from './storage';
 
 const STORAGE_KEY = 'reminders';
 const RemindersContext = createContext(null);
@@ -21,12 +21,8 @@ export function RemindersProvider({ children }) {
 
   useEffect(() => {
     async function init() {
-      try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        setEnabledState(raw === 'true');
-      } catch {
-        setEnabledState(false);
-      }
+      const raw = await loadData(STORAGE_KEY, 'false', { raw: true });
+      setEnabledState(raw === 'true');
       setLoaded(true);
     }
     init();
@@ -38,9 +34,7 @@ export function RemindersProvider({ children }) {
       skipNextSave.current = false;
       return;
     }
-    AsyncStorage.setItem(STORAGE_KEY, enabled ? 'true' : 'false').catch(
-      () => {}
-    );
+    saveData(STORAGE_KEY, enabled ? 'true' : 'false', { raw: true });
   }, [enabled, loaded]);
 
   const setEnabled = (next) => setEnabledState(Boolean(next));

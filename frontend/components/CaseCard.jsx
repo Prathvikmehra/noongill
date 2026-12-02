@@ -41,7 +41,7 @@ export default function CaseCard({ item, ladder, laddersLoading, onPress }) {
   return (
     <TouchableOpacity onPress={onPress} style={styles.card}>
       <View style={styles.header}>
-        <AppText bold size="subtitle">
+        <AppText bold size="subtitle" style={styles.company}>
           {item.company || t('fix.caseDetails.noCompany')}
         </AppText>
         <AppText bold size="body" style={styles.amount}>
@@ -81,6 +81,7 @@ const makeStyles = (colors) =>
       justifyContent: 'space-between',
       alignItems: 'center',
     },
+    company: { flexShrink: 1, marginRight: 8 },
     amount: { color: colors.primary },
     step: { marginTop: 6 },
     next: { marginTop: 4, color: colors.muted },

@@ -18,6 +18,10 @@ const fix = {
   },
   newCaseButton: 'Start a New Case',
   myCasesButton: 'My cases',
+  unreadableNotice:
+    'Some saved data could not be read. A copy was kept on this phone.',
+  saveFailedNotice:
+    'We could not save your last change. Please free some space on your phone and try again.',
   openCasesSingle: 'You have 1 open case',
   openCasesManyPrefix: 'You have',
   openCasesPlural: 'open cases',

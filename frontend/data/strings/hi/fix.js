@@ -17,6 +17,10 @@ const fix = {
   },
   newCaseButton: 'नया केस शुरू करें',
   myCasesButton: 'मेरे केस',
+  unreadableNotice:
+    'सहेजा गया कुछ डेटा पढ़ा नहीं जा सका। इस फोन में उसकी एक कॉपी रखी गई है।',
+  saveFailedNotice:
+    'हम आपका पिछला बदलाव सहेज नहीं सके। कृपया अपने फोन में कुछ जगह खाली करें और फिर कोशिश करें।',
   openCasesSingle: 'आपका 1 केस चल रहा है',
   openCasesManyPrefix: 'आपके',
   openCasesPlural: 'केस चल रहे हैं',
