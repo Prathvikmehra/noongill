@@ -25,6 +25,8 @@ This is the mobile application for Dastak, built with React Native and Expo Rout
 
 ## How to Run
 
+Node version: `^22.13.0 || ^24.3.0 || >=26.0.0` (tested on Node `v24.19.0`).
+
 ### Install Dependencies
 
 ```bash

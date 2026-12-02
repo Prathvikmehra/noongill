@@ -19,6 +19,8 @@ This is the public content server for Dastak. It serves verified contact helplin
 
 ## How to Run
 
+Node version: `>=20.0.0` (Node `22.13+` or `24.3+` LTS recommended; tested on Node `v24.19.0`).
+
 ### Install Dependencies
 ```bash
 npm install

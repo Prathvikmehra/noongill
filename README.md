@@ -35,6 +35,8 @@ Dastak ("a knock on the door") is an offline-first Android-first helper app for 
 
 ## Everything you can run
 
+Node version: `^22.13.0 || ^24.3.0 || >=26.0.0` (tested on Node `v24.19.0`).
+
 ### Backend (`cd backend`)
 ```bash
 npm install
@@ -52,6 +54,7 @@ npm run check-strings   # checks t(...) keys, en/hi/gu parity, and wording rules
 npm run check-contrast  # verifies lightColors and darkColors WCAG contrast ratios
 npm run check-docs      # checks markdown docs for missing files and personal paths
 npm test                # runs all Jest + React Native Testing Library tests
+npm run check-all       # runs all frontend checks, frontend tests, and backend tests
 npx expo start          # launches the Expo dev server
 ```
 
