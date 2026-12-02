@@ -46,6 +46,7 @@ export default function MedicineScreen() {
       <FlatList
         contentContainerStyle={styles.content}
         data={list}
+        initialNumToRender={10}
         keyExtractor={(med) => med.id}
         ListFooterComponent={
           <>
@@ -70,6 +71,7 @@ export default function MedicineScreen() {
             summary={summary}
           />
         }
+        maxToRenderPerBatch={10}
         renderItem={({ item: med }) => (
           <MedicineCard
             med={med}
@@ -82,6 +84,7 @@ export default function MedicineScreen() {
           />
         )}
         showsVerticalScrollIndicator={false}
+        windowSize={5}
       />
     </SafeAreaView>
   );

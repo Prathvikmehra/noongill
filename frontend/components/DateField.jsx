@@ -56,6 +56,8 @@ export default function DateField({ value, onChangeDate, label }) {
       <View style={styles.chipsRow}>
         {presets.map((p) => (
           <TouchableOpacity
+            accessibilityRole="radio"
+            accessibilityState={{ selected: !isCustom && value === p.val }}
             key={p.val}
             onPress={() => onPreset(p.val)}
             style={[
@@ -69,6 +71,8 @@ export default function DateField({ value, onChangeDate, label }) {
           </TouchableOpacity>
         ))}
         <TouchableOpacity
+          accessibilityRole="radio"
+          accessibilityState={{ selected: isCustom }}
           onPress={() => setIsCustom(true)}
           style={[styles.chip, isCustom && styles.chipActive]}
         >

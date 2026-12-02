@@ -37,7 +37,11 @@ export default function MedicineCard({ med, onPress }) {
       : '';
 
   return (
-    <TouchableOpacity onPress={onPress} style={styles.card}>
+    <TouchableOpacity
+      accessibilityRole="button"
+      onPress={onPress}
+      style={styles.card}
+    >
       <AppText bold size="subtitle">
         {med.name}
       </AppText>

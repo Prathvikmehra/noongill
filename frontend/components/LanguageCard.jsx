@@ -40,12 +40,14 @@ export default function LanguageCard() {
 
   return (
     <Card>
-      <AppText bold size="subtitle">
+      <AppText accessibilityRole="header" bold size="subtitle">
         {t('settings.languageTitle')}
       </AppText>
       <View style={styles.row}>
         {OPTIONS.map((item) => (
           <TouchableOpacity
+            accessibilityRole="radio"
+            accessibilityState={{ selected: language === item.id }}
             key={item.id}
             onPress={() => setLanguage(item.id)}
             style={[styles.chip, language === item.id && styles.active]}

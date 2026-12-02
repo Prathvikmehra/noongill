@@ -21,7 +21,12 @@ export default function CallScript({ caseItem, step }) {
 
   return (
     <Card>
-      <AppText bold size="subtitle" style={styles.title}>
+      <AppText
+        accessibilityRole="header"
+        bold
+        size="subtitle"
+        style={styles.title}
+      >
         {t('fix.caseDetails.scriptTitle')}
       </AppText>
       {lines.map((line, idx) => (

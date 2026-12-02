@@ -32,6 +32,7 @@ router.get('/:name', async (req, res) => {
     const filePath = join(CONTENT_DIR, `${name}.json`);
     const fileData = await readFile(filePath, 'utf-8');
     const jsonContent = JSON.parse(fileData);
+    res.setHeader('Cache-Control', 'public, max-age=300');
     return res.json(jsonContent);
   } catch (error) {
     return res.status(500).json({ error: 'Could not read content file' });

@@ -18,7 +18,7 @@ export default function Timeline({ steps, active, loading }) {
 
   return (
     <Card>
-      <AppText bold size="subtitle">
+      <AppText accessibilityRole="header" bold size="subtitle">
         {t('fix.caseDetails.escalationTitle')}
       </AppText>
       {loading ? (

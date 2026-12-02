@@ -8,8 +8,9 @@ import { Router } from 'express';
 // Beginners can think of it as a mini-application that handles specific URL paths.
 const router = Router();
 
-// GET /api/health returns a simple JSON object indicating normal operation
+// GET /api/health returns a simple JSON object with no-store cache headers
 router.get('/', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   res.json({ status: 'ok' });
 });
 

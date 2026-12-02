@@ -33,7 +33,7 @@ export default function UrgentBanner({ caseItem, phone }) {
     : t('fix.caseDetails.urgentEarlier');
 
   return (
-    <View style={styles.banner}>
+    <View accessibilityLiveRegion="polite" style={styles.banner}>
       <AppText bold size="body" style={styles.text}>
         {msg}
       </AppText>

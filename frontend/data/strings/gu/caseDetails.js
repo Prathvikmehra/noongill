@@ -75,6 +75,7 @@ const caseDetails = {
     deleteFailed: 'ફોટો કાઢી શકાયો નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
     notFound: 'ફોટો મળ્યો નથી',
     addedOn: 'ઉમેર્યાની તારીખ',
+    thumbLabel: 'જોડેલો ફોટો જુઓ',
   },
 };
 

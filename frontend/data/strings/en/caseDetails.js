@@ -75,6 +75,7 @@ const caseDetails = {
     deleteFailed: 'Could not delete the photo. Please try again.',
     notFound: 'Photo not found',
     addedOn: 'Added on',
+    thumbLabel: 'View attached photo',
   },
 };
 

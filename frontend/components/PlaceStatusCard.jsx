@@ -42,12 +42,14 @@ export default function PlaceStatusCard({
 
   return (
     <Card>
-      <AppText bold size="subtitle">
+      <AppText accessibilityRole="header" bold size="subtitle">
         {t('find.place.statusTitle')}
       </AppText>
       <View style={styles.chipRow}>
         {STATUS_LIST.map((key) => (
           <TouchableOpacity
+            accessibilityRole="radio"
+            accessibilityState={{ selected: status === key }}
             key={key}
             onPress={() => onStatusChange(key)}
             style={[styles.chip, status === key && styles.chipActive]}

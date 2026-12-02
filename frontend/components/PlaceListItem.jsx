@@ -25,7 +25,11 @@ export default function PlaceListItem({ place, status, onPress }) {
   const localize = useLocalize();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <TouchableOpacity onPress={onPress} style={styles.card}>
+    <TouchableOpacity
+      accessibilityRole="button"
+      onPress={onPress}
+      style={styles.card}
+    >
       <AppText bold size="subtitle">
         {localize(place.name)}
       </AppText>

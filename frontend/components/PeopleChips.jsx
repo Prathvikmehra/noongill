@@ -24,6 +24,8 @@ export default function PeopleChips({
     >
       {people.map((person) => (
         <TouchableOpacity
+          accessibilityRole="tab"
+          accessibilityState={{ selected: selectedId === person.id }}
           key={person.id}
           onPress={() => onSelect(person.id)}
           style={[styles.chip, selectedId === person.id && styles.selected]}
@@ -37,7 +39,11 @@ export default function PeopleChips({
           </AppText>
         </TouchableOpacity>
       ))}
-      <TouchableOpacity onPress={onAddPress} style={styles.addChip}>
+      <TouchableOpacity
+        accessibilityRole="button"
+        onPress={onAddPress}
+        style={styles.addChip}
+      >
         <AppText bold color={colors.primary} size="caption">
           {t('find.money.addPersonChip')}
         </AppText>

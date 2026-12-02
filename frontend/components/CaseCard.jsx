@@ -39,7 +39,11 @@ export default function CaseCard({ item, ladder, laddersLoading, onPress }) {
             : t('fix.caseDetails.lastStep');
 
   return (
-    <TouchableOpacity onPress={onPress} style={styles.card}>
+    <TouchableOpacity
+      accessibilityRole="button"
+      onPress={onPress}
+      style={styles.card}
+    >
       <View style={styles.header}>
         <AppText bold size="subtitle" style={styles.company}>
           {item.company || t('fix.caseDetails.noCompany')}

@@ -38,12 +38,14 @@ export default function ThemeCard() {
 
   return (
     <Card>
-      <AppText bold size="subtitle">
+      <AppText accessibilityRole="header" bold size="subtitle">
         {t('settings.themeTitle')}
       </AppText>
       <View style={styles.row}>
         {MODES.map((item) => (
           <TouchableOpacity
+            accessibilityRole="radio"
+            accessibilityState={{ selected: mode === item.id }}
             key={item.id}
             onPress={() => setMode(item.id)}
             style={[styles.chip, mode === item.id && styles.active]}

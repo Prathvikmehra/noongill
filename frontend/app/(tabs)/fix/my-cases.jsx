@@ -59,7 +59,12 @@ export default function MyCasesScreen() {
   const renderItem = ({ item: row }) => {
     if (row.type === 'header') {
       return (
-        <AppText bold size="subtitle" style={styles.sectionTitle}>
+        <AppText
+          accessibilityRole="header"
+          bold
+          size="subtitle"
+          style={styles.sectionTitle}
+        >
           {row.text}
         </AppText>
       );
@@ -85,6 +90,7 @@ export default function MyCasesScreen() {
       <FlatList
         contentContainerStyle={styles.content}
         data={rows}
+        initialNumToRender={10}
         keyExtractor={(row) => row.id}
         ListFooterComponent={
           <Button
@@ -96,8 +102,10 @@ export default function MyCasesScreen() {
         ListHeaderComponent={
           <MyCasesHeader count={cases.length} loaded={loaded} />
         }
+        maxToRenderPerBatch={10}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
+        windowSize={5}
       />
     </SafeAreaView>
   );

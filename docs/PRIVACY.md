@@ -12,7 +12,8 @@ All personal records stay on this device. Dastak has no user accounts and no bac
 - **Medicines (`medicines`)**: `personId`, `name` (where the user enters medicine name and dosage), `brandPrice`, `genericPrice`, `strips`, `refillEvery`, `lastRefill`, and `note`.
 - **Evidence photos (private file storage)**: Image files copied under `Paths.document/evidence/{caseId}/` via `expo-file-system`. Photos are never saved to the phone's public gallery.
 - **Settings & cached guides (`AsyncStorage`)**: `theme`, `language`, `reminders`, `lock`, plus cached public JSON (`content_contacts`, `content_ladders`, `content_places`, `content_keywords`).
-- **In-memory warnings (`utils/log.js`)**: Up to 10 short warning messages in RAM only (cleared on restart; user names, amounts, and notes are not logged).
+- **Corrupt backups & save status (`utils/storage.js`, `utils/storageShape.js`, `utils/StorageStatusContext.jsx`)**: If any stored key has unreadable JSON or the wrong shape, Dastak copies the raw text once to `${key}_unreadable` (replaced if it happens again) before falling back to defaults, shows a calm notice on the Fix home screen, and lists only those `_unreadable` key names in Settings debug info. If a write fails, `saveData` logs only the key name and error text (never stored values) and shows a calm retry message until the next save succeeds.
+- **In-memory warnings (`utils/log.js`)**: Up to 10 short warning messages in RAM only (cleared on restart; user names, amounts, references, and notes are not logged).
 
 ## 2. What Dastak sends over the internet
 
@@ -32,6 +33,6 @@ All personal records stay on this device. Dastak has no user accounts and no bac
 
 ## 5. How to delete everything and cloud backup
 
-- **Full delete (`Settings -> Delete all my data`)**: Cancels scheduled notifications, deletes `Paths.document/evidence/`, removes every `AsyncStorage` key except `theme` and `language`, and resets contexts (`utils/deleteAll.js`). Fails closed (`{ ok: false }`) if notification cancellation or folder removal fails.
+- **Full delete (`Settings -> Delete all my data`)**: Cancels scheduled notifications, deletes `Paths.document/evidence/`, removes every `AsyncStorage` key except `theme` and `language` (including any `*_unreadable` backups), and resets contexts (`utils/deleteAll.js`). Fails closed (`{ ok: false }`) if notification cancellation or folder removal fails.
 - **Single delete**: Deleting a case deletes its photo folder first and keeps the case if folder deletion fails; deleting a photo deletes its file first.
 - **Cloud backup disabled**: `android.allowBackup` is `false` in [frontend/app.json](../frontend/app.json) so Android does not back up private data to Google backups.

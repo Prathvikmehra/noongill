@@ -42,7 +42,7 @@ export default function MedicineListHeader({
       </Card>
       {list.length > 0 ? (
         <Card>
-          <AppText bold size="subtitle">
+          <AppText accessibilityRole="header" bold size="subtitle">
             {`${t('find.medicine.spendingPrefix')} ${showRupees(summary.spend)} ${t('find.medicine.perMonthSuffix')}`}
           </AppText>
           {summary.saving > 0 ? (

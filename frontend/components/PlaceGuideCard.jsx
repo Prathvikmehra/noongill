@@ -17,7 +17,7 @@ function BulletSection({ title, items, bulletStyle }) {
   if (!Array.isArray(items) || items.length === 0) return null;
   return (
     <Card>
-      <AppText bold size="subtitle">
+      <AppText accessibilityRole="header" bold size="subtitle">
         {title}
       </AppText>
       {items.map((line, index) => (

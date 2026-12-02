@@ -39,12 +39,14 @@ export default function RemindersCard() {
 
   return (
     <Card>
-      <AppText bold size="subtitle">
+      <AppText accessibilityRole="header" bold size="subtitle">
         {t('settings.remindersTitle')}
       </AppText>
       <View style={styles.row}>
         {CHOICES.map((c) => (
           <TouchableOpacity
+            accessibilityRole="radio"
+            accessibilityState={{ selected: enabled === c.value }}
             key={String(c.value)}
             onPress={() => onPick(c.value)}
             style={[styles.chip, enabled === c.value && styles.active]}

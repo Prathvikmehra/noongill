@@ -58,7 +58,7 @@ export default function DeleteDataCard() {
 
   return (
     <Card>
-      <AppText bold size="subtitle">
+      <AppText accessibilityRole="header" bold size="subtitle">
         {t('settings.deleteTitle')}
       </AppText>
       <AppText size="caption" style={styles.body}>

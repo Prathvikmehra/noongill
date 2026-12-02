@@ -34,6 +34,8 @@ export default function IssueSelector({
       <View style={styles.row}>
         {ISSUES.map((key) => (
           <TouchableOpacity
+            accessibilityRole="radio"
+            accessibilityState={{ selected: issue === key }}
             key={key}
             onPress={() => onSelectIssue(key)}
             style={[
@@ -57,6 +59,8 @@ export default function IssueSelector({
           <View style={styles.row}>
             {fraudChoices.map((f) => (
               <TouchableOpacity
+                accessibilityRole="radio"
+                accessibilityState={{ selected: fraudWhen === f.id }}
                 key={f.id}
                 onPress={() => onSelectFraudWhen(f.id)}
                 style={[styles.chip, fraudWhen === f.id && styles.chipActive]}

@@ -45,6 +45,7 @@ export default function AppText({
   color,
   bold,
   style,
+  accessibilityRole,
   children,
   ...props
 }) {
@@ -55,9 +56,13 @@ export default function AppText({
   const sizeStyle = styles[size] || styles.body;
   const textColor = color ? { color } : null;
   const fontWeight = bold ? styles.bold : null;
+  const role =
+    accessibilityRole ??
+    (size === 'title' || size === 'hero' ? 'header' : undefined);
 
   return (
     <Text
+      accessibilityRole={role}
       style={[styles.base, sizeStyle, textColor, fontWeight, style]}
       {...props}
     >

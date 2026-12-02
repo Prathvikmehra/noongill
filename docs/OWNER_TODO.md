@@ -27,11 +27,12 @@ After checking each official page, set `verifiedOn` (`"YYYY-MM-DD"`) and `verifi
 - **Pradhan Mantri Bhartiya Janaushadhi** (`website`): `https://janaushadhi.gov.in` — check portal and Kendra locator URL.
 
 ## 4. Backend, Built APK Permissions, Privacy Policy, and Devices
-- **Backend hosting**: Choose where to host `backend/` and set `EXPO_PUBLIC_API_URL` for builds (optional; the app already works offline from bundled JSON).
+- **Backend hosting & TLS**: Choose where to host `backend/` behind HTTPS/TLS and set `EXPO_PUBLIC_API_URL` for builds (optional; the app already works offline from bundled JSON).
 - **Inspect real APK permissions** (Android SDK tools in Windows PowerShell) and update [docs/PRIVACY.md](PRIVACY.md) if they differ:
   ```powershell
   & "$env:LOCALAPPDATA\Android\Sdk\build-tools\<version>\aapt2.exe" dump permissions path\to\dastak.apk
   & "$env:LOCALAPPDATA\Android\Sdk\cmdline-tools\latest\bin\apkanalyzer.bat" manifest print path\to\dastak.apk
   ```
 - **Privacy policy & Play rules**: Review [docs/PRIVACY.md](PRIVACY.md), remove the DRAFT label, host it at a public HTTPS URL, and check Google Play's current requirements on the official Play Console Help pages.
-- **Device testing ([docs/PREVIEW_BUILD.md](PREVIEW_BUILD.md))**: Test the preview `.apk` on at least two real Android phones (one 3-button nav, one gesture nav, and a 2 GB RAM phone if available).
+- **Dev/CLI audit updates**: Re-run `npm audit` periodically in `frontend/` and `backend/` and upgrade when Expo/Jest publish non-breaking updates to `glob`/`minimatch` (never run `npm audit fix --force` blindly).
+- **Device & TalkBack testing ([docs/PREVIEW_BUILD.md](PREVIEW_BUILD.md))**: Test the preview `.apk` on at least two real Android phones (3-button nav, gesture nav, 2 GB RAM if available), and walk Fix, Find, Lock, and Settings once with Android TalkBack on.

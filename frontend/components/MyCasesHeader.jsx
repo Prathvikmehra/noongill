@@ -38,7 +38,7 @@ export default function MyCasesHeader({ loaded, count }) {
         </Card>
       ) : count === 0 ? (
         <Card>
-          <AppText bold size="subtitle">
+          <AppText accessibilityRole="header" bold size="subtitle">
             {t('fix.myCases.emptyTitle')}
           </AppText>
           <AppText size="body" style={styles.emptyDesc}>

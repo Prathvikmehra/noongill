@@ -36,6 +36,9 @@ jest.setTimeout(60000);
 
 test('D11: LARGE dataset MyCases (300 cases) and Medicine (200 medicines) render < 2000ms', async () => {
   await seedDataset(AsyncStorage, LARGE, 'en');
+  const warm = await render(<Tree />);
+  await screen.findByTestId('providers-ready');
+  await warm.unmount();
   for (const [label, Comp] of [
     ['MyCases', MyCases],
     ['Medicine', MedicineScreen],

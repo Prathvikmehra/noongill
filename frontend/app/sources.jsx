@@ -55,7 +55,7 @@ export default function SourcesScreen() {
         const ok = isChecked(c);
         return (
           <Card key={c.id}>
-            <AppText bold size="subtitle">
+            <AppText accessibilityRole="header" bold size="subtitle">
               {c.name}
             </AppText>
             {c.phone ? (

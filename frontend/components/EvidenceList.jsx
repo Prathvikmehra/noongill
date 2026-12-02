@@ -36,7 +36,7 @@ export default function EvidenceList({
   return (
     <Card>
       <View style={styles.header}>
-        <AppText bold size="subtitle">
+        <AppText accessibilityRole="header" bold size="subtitle">
           {t('fix.caseDetails.evidenceTitle')}
         </AppText>
         {!loading && list.length > 0 ? (
@@ -60,6 +60,8 @@ export default function EvidenceList({
           return (
             <View key={idx}>
               <TouchableOpacity
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: Boolean(evidenceMap[key]) }}
                 onPress={() => onToggle(key)}
                 style={styles.row}
               >

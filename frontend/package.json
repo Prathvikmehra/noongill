@@ -10,6 +10,7 @@
     "sync-content": "node scripts/sync-content.js",
     "check-content": "node scripts/check-content.js",
     "check-strings": "node scripts/check-strings.js",
+    "check-literals": "node scripts/check-literals.js",
     "check-contrast": "node scripts/check-contrast.js",
     "check-docs": "node scripts/check-docs.js",
     "check-all": "node scripts/check-all.js"

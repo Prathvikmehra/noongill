@@ -54,7 +54,12 @@ export default function DoNowCard({
         </AppText>
       ) : (
         <>
-          <AppText bold size="subtitle" style={styles.who}>
+          <AppText
+            accessibilityRole="header"
+            bold
+            size="subtitle"
+            style={styles.who}
+          >
             {localize(active.who)}
           </AppText>
           <AppText size="body" style={styles.how}>

@@ -61,6 +61,7 @@ export default function CopyButton({
       testID={testID}
     >
       <AppText
+        accessibilityLiveRegion="polite"
         bold
         color={copied ? colors.success : colors.primary}
         size="body"

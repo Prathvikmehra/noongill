@@ -35,7 +35,11 @@ export default function NewCaseStrip({
         <AppText size="caption" style={styles.text}>
           {`${t('fix.newCase.soundsLikePrefix')} ${issueName(issue)}`}
         </AppText>
-        <TouchableOpacity onPress={onClearIssue} style={styles.link}>
+        <TouchableOpacity
+          accessibilityRole="button"
+          onPress={onClearIssue}
+          style={styles.link}
+        >
           <AppText bold color={colors.primary} size="caption">
             {t('fix.newCase.changeIt')}
           </AppText>
@@ -60,6 +64,7 @@ export default function NewCaseStrip({
               {`${t('fix.newCase.fraudSafetyPrefix')} ${phone} ${t('fix.newCase.fraudSafetySuffix')}`}
             </AppText>
             <TouchableOpacity
+              accessibilityRole="button"
               onPress={() => openPhone(phone)}
               style={styles.callBtn}
             >
@@ -73,14 +78,11 @@ export default function NewCaseStrip({
     );
   }
 
-  if (mode === 'unmatched') {
-    return (
-      <Card>
-        <AppText size="caption">{t('fix.newCase.pickIssueHint')}</AppText>
-      </Card>
-    );
-  }
-  return null;
+  return mode === 'unmatched' ? (
+    <Card>
+      <AppText size="caption">{t('fix.newCase.pickIssueHint')}</AppText>
+    </Card>
+  ) : null;
 }
 
 const makeStyles = (colors) =>

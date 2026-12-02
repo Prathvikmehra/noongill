@@ -40,7 +40,7 @@ export default function FindHomeScreen() {
       </Card>
 
       <Card>
-        <AppText bold size="subtitle">
+        <AppText accessibilityRole="header" bold size="subtitle">
           {t('find.radarCardTitle')}
         </AppText>
         <AppText bold size="body" style={styles.line}>
@@ -71,7 +71,7 @@ export default function FindHomeScreen() {
       </Card>
 
       <Card>
-        <AppText bold size="subtitle">
+        <AppText accessibilityRole="header" bold size="subtitle">
           {t('find.medicineCardTitle')}
         </AppText>
         <AppText size="caption" style={styles.sub}>

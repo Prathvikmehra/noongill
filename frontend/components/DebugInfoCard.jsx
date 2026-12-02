@@ -61,7 +61,7 @@ export default function DebugInfoCard({ version, updatedOn, sourceLabel }) {
 
   return (
     <Card>
-      <AppText bold size="subtitle">
+      <AppText accessibilityRole="header" bold size="subtitle">
         {t('settings.aboutAndSupportTitle')}
       </AppText>
       <AppText size="body" style={styles.bodyText}>

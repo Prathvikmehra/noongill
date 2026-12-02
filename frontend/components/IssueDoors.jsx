@@ -34,6 +34,7 @@ export default function IssueDoors({ ladders, loading, onSelect }) {
     <View style={styles.doors}>
       {ISSUES.map((item) => (
         <TouchableOpacity
+          accessibilityRole="button"
           key={item.issue}
           onPress={() => onSelect(item.issue)}
           style={styles.door}

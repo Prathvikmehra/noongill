@@ -32,6 +32,7 @@ export default function FixStatusStrip({ cases }) {
       )}
       {openCases.length > 0 && (
         <TouchableOpacity
+          accessibilityRole="button"
           onPress={() => router.push('/fix/my-cases')}
           style={styles.openCard}
         >

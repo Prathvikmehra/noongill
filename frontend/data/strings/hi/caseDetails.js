@@ -74,6 +74,7 @@ const caseDetails = {
     deleteFailed: 'फोटो हट नहीं सकी। कृपया फिर कोशिश करें।',
     notFound: 'फोटो नहीं मिली',
     addedOn: 'जोड़ने की तारीख',
+    thumbLabel: 'जुड़ी फोटो देखें',
   },
 };
 

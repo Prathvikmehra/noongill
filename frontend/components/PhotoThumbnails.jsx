@@ -21,6 +21,8 @@ export default function PhotoThumbnails({ photos, caseId, evidenceKey }) {
         <View style={styles.thumbs}>
           {list.map((p) => (
             <TouchableOpacity
+              accessibilityLabel={t('fix.caseDetails.photo.thumbLabel')}
+              accessibilityRole="button"
               key={p.id}
               onPress={() =>
                 router.push({

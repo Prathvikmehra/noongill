@@ -64,7 +64,7 @@ export default function SettingsScreen() {
         version={version}
       />
       <Card>
-        <AppText bold size="subtitle">
+        <AppText accessibilityRole="header" bold size="subtitle">
           {t('settings.privacyTitle')}
         </AppText>
         <AppText size="body" style={styles.bodyText}>

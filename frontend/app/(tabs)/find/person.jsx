@@ -61,6 +61,8 @@ export default function AddPersonScreen() {
       <View style={styles.row}>
         {RELATIONS.map((key) => (
           <TouchableOpacity
+            accessibilityRole="radio"
+            accessibilityState={{ selected: relation === key }}
             key={key}
             onPress={() => setRelation(key)}
             style={[styles.chip, relation === key && styles.chipActive]}
