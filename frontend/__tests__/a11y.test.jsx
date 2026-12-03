@@ -63,8 +63,12 @@ test('D10: roles, labels, states, and live regions work with getByRole across ke
   const counts = { button: 0, header: 0, radio: 0, checkbox: 0, tab: 0 };
 
   const vFix = await mount(<FixHome />);
-  counts.button += screen.getAllByRole('button').length;
-  counts.header += screen.getAllByRole('header').length;
+  const fixButtons = screen.getAllByRole('button').length;
+  const fixHeaders = screen.getAllByRole('header').length;
+  expect(fixButtons).toBeGreaterThanOrEqual(9);
+  expect(fixHeaders).toBeGreaterThanOrEqual(1);
+  counts.button += fixButtons;
+  counts.header += fixHeaders;
   expect(screen.getByRole('header', { name: t('fix.title') })).toBeTruthy();
   await vFix.unmount();
 
@@ -77,6 +81,7 @@ test('D10: roles, labels, states, and live regions work with getByRole across ke
     screen.getByTestId('copy-phone-btn').props.accessibilityLiveRegion
   ).toBe('polite');
   const checks = screen.getAllByRole('checkbox');
+  expect(checks.length).toBeGreaterThanOrEqual(4);
   counts.checkbox += checks.length;
   expect(checks[0].props.accessibilityState.checked).toBe(true);
   await vCase1.unmount();
@@ -88,18 +93,28 @@ test('D10: roles, labels, states, and live regions work with getByRole across ke
 
   const vMoney = await mount(<MoneyRadar />);
   const tabs = screen.getAllByRole('tab');
+  expect(tabs.length).toBeGreaterThanOrEqual(2);
   counts.tab += tabs.length;
   expect(tabs[1].props.accessibilityState.selected).toBe(true);
   await vMoney.unmount();
 
   const vSet = await mount(<SettingsScreen />);
   const radios = screen.getAllByRole('radio');
+  const setHeaders = screen.getAllByRole('header').length;
+  const setButtons = screen.getAllByRole('button').length;
+  expect(radios.length).toBeGreaterThanOrEqual(10);
+  expect(setHeaders).toBeGreaterThanOrEqual(8);
+  expect(setButtons).toBeGreaterThanOrEqual(4);
   counts.radio += radios.length;
-  counts.header += screen.getAllByRole('header').length;
-  counts.button += screen.getAllByRole('button').length;
+  counts.header += setHeaders;
+  counts.button += setButtons;
   expect(radios.some((r) => r.props.accessibilityState?.selected)).toBe(true);
   await vSet.unmount();
 
   console.log('A11Y_ROLE_COUNTS', JSON.stringify(counts));
-  expect(Object.values(counts).every((n) => n > 0)).toBe(true);
+  expect(counts.button).toBeGreaterThanOrEqual(13);
+  expect(counts.header).toBeGreaterThanOrEqual(9);
+  expect(counts.radio).toBeGreaterThanOrEqual(10);
+  expect(counts.checkbox).toBeGreaterThanOrEqual(4);
+  expect(counts.tab).toBeGreaterThanOrEqual(2);
 });

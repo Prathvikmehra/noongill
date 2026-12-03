@@ -19,3 +19,4 @@
 17. If a command runs more than 5 minutes with no output, stop it, say so, and try a smaller command; never leave a task waiting overnight.
 18. DOCUMENTS ARE CHECKED. Run npm run check-docs. A document that names a missing file or a personal path is a bug.
 19. RUN npm run check-all BEFORE SAYING DONE.
+20. EVERY TAPPABLE THING HAS A ROLE. Run npm run check-roles.

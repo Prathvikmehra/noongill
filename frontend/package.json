@@ -5,12 +5,13 @@
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
-    "test": "jest",
+    "test": "jest --maxWorkers=2",
     "lint": "eslint .",
     "sync-content": "node scripts/sync-content.js",
     "check-content": "node scripts/check-content.js",
     "check-strings": "node scripts/check-strings.js",
     "check-literals": "node scripts/check-literals.js",
+    "check-roles": "node scripts/check-roles.js",
     "check-contrast": "node scripts/check-contrast.js",
     "check-docs": "node scripts/check-docs.js",
     "check-all": "node scripts/check-all.js"

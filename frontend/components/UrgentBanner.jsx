@@ -38,7 +38,12 @@ export default function UrgentBanner({ caseItem, phone }) {
         {msg}
       </AppText>
       {phone ? (
-        <TouchableOpacity onPress={() => openPhone(phone)} style={styles.btn}>
+        <TouchableOpacity
+          accessibilityLabel={`${t('fix.caseDetails.callButtonPrefix')} ${phone}`}
+          accessibilityRole="button"
+          onPress={() => openPhone(phone)}
+          style={styles.btn}
+        >
           <AppText bold color={colors.surface} size="body">
             {`${t('fix.caseDetails.callButtonPrefix')} ${phone}`}
           </AppText>

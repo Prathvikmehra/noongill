@@ -113,5 +113,6 @@ test('D3: all 14 screens x 4 datasets x 3 languages render and press buttons', a
     }
   }
   console.log(`CRAWL_REPORT combos=${combos} presses=${presses}`);
-  expect([combos, presses > 200]).toEqual([168, true]);
+  expect(combos).toBe(168);
+  expect(presses).toBeGreaterThanOrEqual(700);
 });

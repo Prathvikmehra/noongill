@@ -35,4 +35,4 @@ After checking each official page, set `verifiedOn` (`"YYYY-MM-DD"`) and `verifi
   ```
 - **Privacy policy & Play rules**: Review [docs/PRIVACY.md](PRIVACY.md), remove the DRAFT label, host it at a public HTTPS URL, and check Google Play's current requirements on the official Play Console Help pages.
 - **Dev/CLI audit updates**: Re-run `npm audit` periodically in `frontend/` and `backend/` and upgrade when Expo/Jest publish non-breaking updates to `glob`/`minimatch` (never run `npm audit fix --force` blindly).
-- **Device & TalkBack testing ([docs/PREVIEW_BUILD.md](PREVIEW_BUILD.md))**: Test the preview `.apk` on at least two real Android phones (3-button nav, gesture nav, 2 GB RAM if available), and walk Fix, Find, Lock, and Settings once with Android TalkBack on.
+- **Device & TalkBack testing ([docs/PREVIEW_BUILD.md](PREVIEW_BUILD.md))**: Test the preview `.apk` on at least two real Android phones (3-button nav, gesture nav, 2 GB RAM if available), and turn on Android TalkBack to walk through a full fraud flow (`UrgentBanner` Call 1930 button, checklist, and resolution) as well as Fix, Find, Lock, and Settings.

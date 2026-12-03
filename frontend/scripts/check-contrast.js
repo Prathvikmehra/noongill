@@ -18,6 +18,7 @@ const PAIRS = [
   ['danger', 'surface'],
   ['danger', 'dangerSurface'],
   ['ink', 'dangerSurface'],
+  ['surface', 'danger'],
 ];
 
 // Convert one sRGB channel (0..255) into linearized luminance component

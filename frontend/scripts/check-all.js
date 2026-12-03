@@ -14,6 +14,7 @@ const STEPS = [
   ['check-content', 'npm', ['run', 'check-content']],
   ['check-strings', 'npm', ['run', 'check-strings']],
   ['check-literals', 'npm', ['run', 'check-literals']],
+  ['check-roles', 'npm', ['run', 'check-roles']],
   ['check-contrast', 'npm', ['run', 'check-contrast']],
   ['check-docs', 'npm', ['run', 'check-docs']],
   ['frontend tests', 'npm', ['test']],
