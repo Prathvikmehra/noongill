@@ -12,7 +12,7 @@ const makeStyles = (colors) =>
     base: {
       minHeight: 48,
       borderRadius: 12,
-      alignItems: 'center',
+      alignItems: 'stretch',
       justifyContent: 'center',
       paddingVertical: 12,
       paddingHorizontal: 20,
@@ -24,8 +24,8 @@ const makeStyles = (colors) =>
       borderWidth: 1,
       borderColor: colors.border,
     },
-    // flexShrink allows long Hindi/Gujarati labels to wrap cleanly onto two lines instead of clipping.
-    buttonText: { textAlign: 'center', flexShrink: 1 },
+    // Stretch text across full button width instead of shrink-wrapping on Android fonts.
+    buttonText: { alignSelf: 'stretch', textAlign: 'center' },
     disabled: { opacity: 0.5 },
   });
 
