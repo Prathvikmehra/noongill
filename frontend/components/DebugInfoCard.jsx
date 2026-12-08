@@ -5,6 +5,8 @@
 import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import Constants from 'expo-constants';
+import { router } from 'expo-router';
+import Button from './Button';
 import Card from './Card';
 import AppText from './AppText';
 import CopyButton from './CopyButton';
@@ -75,6 +77,11 @@ export default function DebugInfoCard({ version, updatedOn, sourceLabel }) {
         style={styles.copyBtn}
         testID="copy-debug-btn"
         text={debugText}
+      />
+      <Button
+        onPress={() => router.push('/textlab')}
+        title={t('settings.textLabButton')}
+        variant="quiet"
       />
     </Card>
   );

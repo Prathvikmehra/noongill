@@ -50,6 +50,7 @@ const settings = {
   aboutBody:
     'Dastak भारतीय परिवारों को शिकायतें सुलझाने और अपना पैसा वापस पाने में मदद करता है।',
   copyDebugButton: 'डीबग जानकारी कॉपी करें',
+  textLabButton: 'टेक्स्ट लेआउट जांच (डेवलपर)',
   debugVersion: 'ऐप वर्जन',
   debugContent: 'सामग्री',
   debugLanguage: 'भाषा',

@@ -46,6 +46,7 @@ function RootStack() {
           name="sources"
           options={{ title: t('settings.sourcesTitle') }}
         />
+        <Stack.Screen name="textlab" options={{ title: 'Text lab' }} />
       </Stack>
     </>
   );

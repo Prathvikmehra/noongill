@@ -52,6 +52,7 @@ const settings = {
   aboutBody:
     'Dastak helps Indian households resolve disputes and recover money.',
   copyDebugButton: 'Copy debug info',
+  textLabButton: 'Text layout test (developers)',
   debugVersion: 'App version',
   debugContent: 'Content',
   debugLanguage: 'Language',

@@ -35,6 +35,8 @@ export default function Button({
   variant = 'primary',
   style,
   disabled,
+  onLabelLayout,
+  onTextLayout,
 }) {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -51,7 +53,14 @@ export default function Button({
       onPress={onPress}
       style={[styles.base, containerStyle, disabled && styles.disabled, style]}
     >
-      <AppText bold color={textColor} size="body" style={styles.buttonText}>
+      <AppText
+        bold
+        color={textColor}
+        onLayout={onLabelLayout}
+        onTextLayout={onTextLayout}
+        size="body"
+        style={styles.buttonText}
+      >
         {title}
       </AppText>
     </TouchableOpacity>

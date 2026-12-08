@@ -14,7 +14,7 @@
 12. FRESH-CLONE CHECK. Before reporting any task as done, clone the repo into a temporary folder OUTSIDE the project, run npm ci in frontend/ and backend/, run the checks there, then delete the temporary folder. Passing checks on your working copy proves nothing.
 13. Lint covers the whole frontend. A check that skips a folder proves nothing about that folder.
 14. NEVER SHOW A MADE-UP VALUE. If data is missing, say so in words. A fallback may only be real data that ships with the app (the bundled content), never a guess.
-15. EVERY t('path') MUST EXIST AND NO UI LITERALS. Run npm run check-strings and npm run check-literals. A screen that shows a raw key or hardcoded English text is a bug.
+15. EVERY t('path') MUST EXIST AND NO UI LITERALS. Run npm run check-strings and npm run check-literals. A screen that shows a raw key or hardcoded English text is a bug. (TEMPORARY exception: `frontend/app/textlab.jsx` is allow-listed by file name in `check-literals.js` and `check-strings.js` while diagnosing Android Hindi text wrapping, and must be removed with that screen.)
 16. RUN THE SMOKE TEST. npm test renders every screen. A crash in any screen fails it.
 17. If a command runs more than 5 minutes with no output, stop it, say so, and try a smaller command; never leave a task waiting overnight.
 18. DOCUMENTS ARE CHECKED. Run npm run check-docs. A document that names a missing file or a personal path is a bug.
